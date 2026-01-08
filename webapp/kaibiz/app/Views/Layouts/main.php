@@ -65,6 +65,31 @@
             padding: 0.5rem 0;
         }
         
+        /* 모바일에서 드롭다운 메뉴 우측 정렬 */
+        @media (max-width: 991.98px) {
+            .dropdown-menu {
+                text-align: right;
+                right: 0;
+                left: auto;
+            }
+            
+            .navbar-collapse {
+                text-align: right;
+            }
+            
+            .navbar-nav {
+                align-items: flex-end;
+            }
+            
+            .nav-item {
+                text-align: right;
+            }
+            
+            .dropdown-item {
+                text-align: right;
+            }
+        }
+        
         .dropdown-item {
             padding: 0.6rem 1.5rem;
             transition: all 0.2s;
