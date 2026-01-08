@@ -204,7 +204,7 @@
                 </div>
                 
                 <div class="col-md-2 mb-4">
-                    <h6 class="fw-bold mb-3">고객지원</h6>
+                    <h6 class="fw-bold mb-3">회원지원</h6>
                     <ul class="list-unstyled">
                         <li><a href="/support">문의하기</a></li>
                         <li><a href="/resources">자료실</a></li>

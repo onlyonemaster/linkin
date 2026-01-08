@@ -1,6 +1,6 @@
 <?php
 /**
- * 고객지원 컨트롤러
+ * 회원지원 컨트롤러
  * 
  * @package    K-AIBA
  * @subpackage Controllers
@@ -59,7 +59,7 @@ class SupportController extends BaseController
         $categories = $this->inquiryService->getCategories();
 
         $this->view('Support/inquiry', [
-            'pageTitle' => '문의하기 - K-AIBA 고객지원',
+            'pageTitle' => '문의하기 - K-AIBA 회원지원',
             'result' => $result,
             'filters' => $filters,
             'categories' => $categories
@@ -78,7 +78,7 @@ class SupportController extends BaseController
         $categories = $this->inquiryService->getCategories();
 
         $this->view('Support/inquiry-form', [
-            'pageTitle' => '문의 등록 - K-AIBA 고객지원',
+            'pageTitle' => '문의 등록 - K-AIBA 회원지원',
             'categories' => $categories
         ]);
     }
@@ -132,7 +132,7 @@ class SupportController extends BaseController
         $attachments = $result['attachments'];
 
         $this->view('Support/inquiry-detail', [
-            'pageTitle' => '문의 상세 - K-AIBA 고객지원',
+            'pageTitle' => '문의 상세 - K-AIBA 회원지원',
             'inquiry' => $inquiry,
             'replies' => $replies,
             'attachments' => $attachments
@@ -166,7 +166,7 @@ class SupportController extends BaseController
         $popularFAQs = $popularResult['faqs'];
 
         $this->view('Support/faq', [
-            'pageTitle' => 'FAQ - K-AIBA 고객지원',
+            'pageTitle' => 'FAQ - K-AIBA 회원지원',
             'result' => $result,
             'faqs' => $faqs,
             'grouped' => $grouped,

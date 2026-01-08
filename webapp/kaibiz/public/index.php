@@ -177,7 +177,7 @@ $router->post('/api/battle/generate-ai-strategy/{roundId}', 'BattleController@ge
 $router->get('/battle/admin/generate-ai/{roundId}', 'BattleController@adminGenerateAI');
 
 // ============================================
-// 💬 고객지원
+// 💬 회원지원
 // ============================================
 // 문의하기
 $router->get('/support/inquiry', 'SupportController@inquiry');

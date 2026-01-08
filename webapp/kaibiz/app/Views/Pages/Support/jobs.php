@@ -13,7 +13,7 @@
             <div class="col-lg-3 mb-4">
                 <div class="support-sidebar card">
                     <div class="card-body">
-                        <h5 class="card-title">고객지원 메뉴</h5>
+                        <h5 class="card-title">회원지원 메뉴</h5>
                         <ul class="nav flex-column">
                             <li class="nav-item"><a class="nav-link" href="/support/inquiry"><i class="fas fa-question-circle"></i> 문의하기</a></li>
                             <li class="nav-item"><a class="nav-link" href="/support/faq"><i class="fas fa-info-circle"></i> FAQ</a></li>
