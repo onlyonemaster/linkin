@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신청 폼 실제 테스트</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .result.show {
+            display: block;
+        }
+        .info {
+            background: #d1ecf1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 신청 폼 실제 테스트</h1>
+        
+        <div class="info">
+            <strong>테스트 목적:</strong> 실제 웹사이트와 동일한 방식으로 신청 폼을 제출하여 데이터 저장을 확인합니다.
+        </div>
+        
+        <form id="applicationForm">
+            <div class="form-group">
+                <label for="name">이름 *</label>
+                <input type="text" id="name" name="name" value="아리 웹폼테스트" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">이메일 *</label>
+                <input type="email" id="email" name="email" value="aria_webform_test@example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">전화번호 *</label>
+                <input type="tel" id="phone" name="phone" value="010-7777-8888" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="occupation">직업/분야 *</label>
+                <select id="occupation" name="occupation" required>
+                    <option value="">선택해주세요</option>
+                    <option value="학생">학생</option>
+                    <option value="직장인">직장인</option>
+                    <option value="프리랜서">프리랜서</option>
+                    <option value="대표/사업가" selected>대표/사업가</option>
+                    <option value="강사/코치">강사/코치</option>
+                    <option value="기타">기타</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="participation_type">참여 방식 *</label>
+                <select id="participation_type" name="participation_type" required>
+                    <option value="">선택해주세요</option>
+                    <option value="1:1 맞춤 코칭" selected>1:1 맞춤 코칭</option>
+                    <option value="소그룹 화상 워크숍">소그룹 화상 워크숍</option>
+                    <option value="대그룹 온라인 강의">대그룹 온라인 강의</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="goals">학습 목표 (선택)</label>
+                <textarea id="goals" name="goals" placeholder="AI 코딩을 배워서 달성하고 싶은 목표를 자유롭게 작성해주세요.">웹 신청 폼을 통한 실제 제출 테스트입니다. 
+index.html의 신청 폼과 동일한 구조로 작성되었으며, 
+모든 필드가 정상적으로 데이터베이스에 저장되는지 확인합니다.</textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit" id="submitBtn">신청하기</button>
+        </form>
+        
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        document.getElementById('applicationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const resultDiv = document.getElementById('result');
+            const originalText = submitBtn.textContent;
+            
+            // 버튼 비활성화
+            submitBtn.disabled = true;
+            submitBtn.textContent = '신청 중...';
+            resultDiv.classList.remove('show', 'success', 'error');
+            
+            // 폼 데이터 수집
+            const formData = new FormData(this);
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                occupation: formData.get('occupation'),
+                participation_type: formData.get('participation_type'),
+                goals: formData.get('goals') || '',
+                status: 'pending'
+            };
+            
+            try {
+                // API 호출
+                const response = await fetch('/api/tables/applications', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const responseData = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.className = 'result success show';
+                    resultDiv.innerHTML = `
+                        <h3>✅ 신청이 완료되었습니다!</h3>
+                        <p><strong>신청자:</strong> ${responseData.name}</p>
+                        <p><strong>이메일:</strong> ${responseData.email}</p>
+                        <p><strong>전화번호:</strong> ${responseData.phone}</p>
+                        <p><strong>상태:</strong> ${responseData.status}</p>
+                        <p><strong>신청일시:</strong> ${new Date(responseData.created_at).toLocaleString('ko-KR')}</p>
+                        <hr>
+                        <p style="margin-top: 15px;">
+                            <strong>다음 확인 단계:</strong><br>
+                            1. 관리자 페이지에서 데이터 확인<br>
+                            2. 상태 변경 테스트<br>
+                            3. 메모 작성 테스트
+                        </p>
+                    `;
+                } else {
+                    throw new Error(responseData.message || '신청 처리 중 오류가 발생했습니다.');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.className = 'result error show';
+                resultDiv.innerHTML = `
+                    <h3>❌ 신청 실패</h3>
+                    <p>${error.message}</p>
+                    <p style="margin-top: 10px; font-size: 13px;">
+                        콘솔을 확인하거나 다시 시도해주세요.
+                    </p>
+                `;
+            } finally {
+                // 버튼 복구
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        });
+    </script>
+</body>
+</html>

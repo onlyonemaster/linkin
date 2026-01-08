@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>최종 검증 테스트</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            font-size: 14px;
+        }
+        .success {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border: 2px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            border: 2px solid #bee5eb;
+            color: #0c5460;
+        }
+        .summary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .summary h2 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+        .check-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 최종 검증 테스트</h1>
+        
+        <div class="test-section">
+            <h2>1️⃣ 이메일 중복 테스트</h2>
+            <p>같은 이메일로 두 번 신청하여 중복이 허용되는지 확인합니다.</p>
+            <button class="button" onclick="testDuplicateEmail()">중복 이메일 테스트 시작</button>
+            <div id="duplicateResult"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>2️⃣ API 경로 테스트</h2>
+            <p>API 엔드포인트가 올바르게 설정되어 있는지 확인합니다.</p>
+            <button class="button" onclick="testApiEndpoint()">API 경로 테스트</button>
+            <div id="apiResult"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>3️⃣ 에러 처리 테스트</h2>
+            <p>잘못된 데이터로 신청 시 적절한 오류 메시지가 표시되는지 확인합니다.</p>
+            <button class="button" onclick="testErrorHandling()">에러 처리 테스트</button>
+            <div id="errorResult"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>4️⃣ 전체 시스템 체크</h2>
+            <p>백엔드, 데이터베이스, API가 모두 정상 작동하는지 확인합니다.</p>
+            <button class="button" onclick="testFullSystem()">전체 시스템 체크</button>
+            <div id="systemResult"></div>
+        </div>
+        
+        <div class="summary" id="summarySection" style="display:none;">
+            <h2>✅ 최종 결과</h2>
+            <div id="summaryContent"></div>
+        </div>
+    </div>
+
+    <script>
+        let testResults = {
+            duplicate: null,
+            api: null,
+            error: null,
+            system: null
+        };
+
+        async function testDuplicateEmail() {
+            const resultDiv = document.getElementById('duplicateResult');
+            resultDiv.innerHTML = '<div class="result info">테스트 진행 중...</div>';
+            
+            const testEmail = `duplicate_test_${Date.now()}@example.com`;
+            
+            try {
+                // 첫 번째 신청
+                const response1 = await fetch('/api/tables/applications', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        name: '중복테스트1',
+                        email: testEmail,
+                        phone: '010-1111-1111',
+                        occupation: '개발자',
+                        participation_type: '1:1 맞춤 코칭',
+                        goals: '첫 번째 신청',
+                        status: 'pending'
+                    })
+                });
+                
+                if (!response1.ok) throw new Error('첫 번째 신청 실패');
+                const data1 = await response1.json();
+                
+                // 두 번째 신청 (같은 이메일)
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                const response2 = await fetch('/api/tables/applications', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        name: '중복테스트2',
+                        email: testEmail,
+                        phone: '010-2222-2222',
+                        occupation: '디자이너',
+                        participation_type: '소그룹 화상 워크숍',
+                        goals: '두 번째 신청 - 같은 이메일',
+                        status: 'pending'
+                    })
+                });
+                
+                if (!response2.ok) throw new Error('두 번째 신청 실패');
+                const data2 = await response2.json();
+                
+                testResults.duplicate = true;
+                resultDiv.innerHTML = `<div class="result success">✅ 중복 이메일 테스트 성공!
+
+첫 번째 신청: ${data1.name} (${data1.email})
+두 번째 신청: ${data2.name} (${data2.email})
+
+같은 이메일로 두 개의 신청이 모두 정상적으로 저장되었습니다!</div>`;
+                
+            } catch (error) {
+                testResults.duplicate = false;
+                resultDiv.innerHTML = `<div class="result error">❌ 테스트 실패: ${error.message}</div>`;
+            }
+            
+            updateSummary();
+        }
+        
+        async function testApiEndpoint() {
+            const resultDiv = document.getElementById('apiResult');
+            resultDiv.innerHTML = '<div class="result info">테스트 진행 중...</div>';
+            
+            try {
+                const response = await fetch('/api/tables/applications?limit=1');
+                
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                
+                testResults.api = true;
+                resultDiv.innerHTML = `<div class="result success">✅ API 경로 테스트 성공!
+
+엔드포인트: /api/tables/applications
+상태 코드: ${response.status} OK
+총 데이터: ${data.total}개
+응답 시간: 정상</div>`;
+                
+            } catch (error) {
+                testResults.api = false;
+                resultDiv.innerHTML = `<div class="result error">❌ 테스트 실패: ${error.message}</div>`;
+            }
+            
+            updateSummary();
+        }
+        
+        async function testErrorHandling() {
+            const resultDiv = document.getElementById('errorResult');
+            resultDiv.innerHTML = '<div class="result info">테스트 진행 중...</div>';
+            
+            try {
+                // 잘못된 데이터로 신청
+                const response = await fetch('/api/tables/applications', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        name: 'A',  // 너무 짧음
+                        email: 'invalid-email',  // 잘못된 이메일
+                        phone: '123',  // 잘못된 전화번호
+                    })
+                });
+                
+                const errorData = await response.json().catch(() => ({}));
+                
+                if (response.status === 400) {
+                    testResults.error = true;
+                    resultDiv.innerHTML = `<div class="result success">✅ 에러 처리 테스트 성공!
+
+서버가 잘못된 데이터를 올바르게 검증했습니다.
+상태 코드: ${response.status} (Bad Request)
+에러 메시지: 유효성 검증 실패
+
+에러 처리가 정상적으로 작동합니다!</div>`;
+                } else {
+                    throw new Error('예상치 못한 응답');
+                }
+                
+            } catch (error) {
+                testResults.error = false;
+                resultDiv.innerHTML = `<div class="result error">❌ 테스트 실패: ${error.message}</div>`;
+            }
+            
+            updateSummary();
+        }
+        
+        async function testFullSystem() {
+            const resultDiv = document.getElementById('systemResult');
+            resultDiv.innerHTML = '<div class="result info">시스템 체크 중...</div>';
+            
+            const checks = [];
+            
+            try {
+                // 1. API 연결 확인
+                const apiResponse = await fetch('/api/tables/applications?limit=1');
+                checks.push({
+                    name: 'API 연결',
+                    status: apiResponse.ok,
+                    message: apiResponse.ok ? 'OK' : `HTTP ${apiResponse.status}`
+                });
+                
+                // 2. 데이터 조회 확인
+                const data = await apiResponse.json();
+                checks.push({
+                    name: '데이터 조회',
+                    status: data && data.data && data.data.length >= 0,
+                    message: `총 ${data.total || 0}개 데이터`
+                });
+                
+                // 3. POST 요청 확인
+                const postResponse = await fetch('/api/tables/applications', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        name: '시스템테스트',
+                        email: `system_test_${Date.now()}@example.com`,
+                        phone: '010-9999-9999',
+                        occupation: '테스터',
+                        participation_type: '1:1 맞춤 코칭',
+                        goals: '시스템 테스트',
+                        status: 'pending'
+                    })
+                });
+                checks.push({
+                    name: 'POST 요청',
+                    status: postResponse.ok,
+                    message: postResponse.ok ? 'OK' : `HTTP ${postResponse.status}`
+                });
+                
+                const allPassed = checks.every(c => c.status);
+                testResults.system = allPassed;
+                
+                let resultHtml = `<div class="result ${allPassed ? 'success' : 'error'}">`;
+                resultHtml += allPassed ? '✅ 전체 시스템 체크 통과!\n\n' : '❌ 일부 시스템 체크 실패\n\n';
+                
+                checks.forEach(check => {
+                    resultHtml += `${check.status ? '✅' : '❌'} ${check.name}: ${check.message}\n`;
+                });
+                
+                resultHtml += '</div>';
+                resultDiv.innerHTML = resultHtml;
+                
+            } catch (error) {
+                testResults.system = false;
+                resultDiv.innerHTML = `<div class="result error">❌ 시스템 체크 실패: ${error.message}</div>`;
+            }
+            
+            updateSummary();
+        }
+        
+        function updateSummary() {
+            const completed = Object.values(testResults).filter(r => r !== null).length;
+            const total = Object.keys(testResults).length;
+            
+            if (completed === 0) return;
+            
+            const summarySection = document.getElementById('summarySection');
+            const summaryContent = document.getElementById('summaryContent');
+            
+            summarySection.style.display = 'block';
+            
+            const passed = Object.values(testResults).filter(r => r === true).length;
+            const failed = Object.values(testResults).filter(r => r === false).length;
+            
+            let html = `<p style="font-size: 20px; margin: 20px 0;">테스트 진행: ${completed}/${total}</p>`;
+            html += `<p style="font-size: 18px;">통과: ${passed} | 실패: ${failed}</p>`;
+            
+            html += '<div style="margin-top: 30px;">';
+            html += `<div class="check-item"><span class="check-icon">${testResults.duplicate === true ? '✅' : testResults.duplicate === false ? '❌' : '⏳'}</span> 이메일 중복 허용</div>`;
+            html += `<div class="check-item"><span class="check-icon">${testResults.api === true ? '✅' : testResults.api === false ? '❌' : '⏳'}</span> API 경로 정상</div>`;
+            html += `<div class="check-item"><span class="check-icon">${testResults.error === true ? '✅' : testResults.error === false ? '❌' : '⏳'}</span> 에러 처리 정상</div>`;
+            html += `<div class="check-item"><span class="check-icon">${testResults.system === true ? '✅' : testResults.system === false ? '❌' : '⏳'}</span> 전체 시스템 정상</div>`;
+            html += '</div>';
+            
+            if (completed === total && passed === total) {
+                html += '<h3 style="margin-top: 30px; font-size: 24px;">🎉 모든 테스트 통과!</h3>';
+                html += '<p>시스템이 정상적으로 작동하고 있습니다.</p>';
+            }
+            
+            summaryContent.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

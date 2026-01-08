@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 프롬프트 - Homemaker AI 랜딩페이지 생성</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+    
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .ai-prompt-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .ai-prompt-header {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .ai-prompt-header h1 {
+            color: #2d3748;
+            margin: 0 0 10px 0;
+            font-size: 32px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ai-prompt-header p {
+            color: #718096;
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+
+        .btn-back:hover {
+            background: #cbd5e0;
+            transform: translateY(-2px);
+        }
+
+        .btn-history {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-history:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .prompt-form-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .form-group label i {
+            color: #667eea;
+            margin-right: 8px;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Pretendard', sans-serif;
+            resize: vertical;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-hint {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .example-prompts {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .example-prompts h4 {
+            color: #2d3748;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+        }
+
+        .example-prompts ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .example-prompts li {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.8;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .example-prompts li:hover {
+            color: #667eea;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .generate-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-content h3 {
+            color: #2d3748;
+            margin: 0 0 12px 0;
+            font-size: 24px;
+        }
+
+        .loading-content p {
+            color: #718096;
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .result-modal.active {
+            display: flex;
+        }
+
+        .result-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .result-icon i {
+            font-size: 40px;
+            color: white;
+        }
+
+        .result-header h3 {
+            color: #2d3748;
+            font-size: 28px;
+            margin: 0 0 12px 0;
+        }
+
+        .result-header p {
+            color: #718096;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .result-url {
+            background: #f7fafc;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            word-break: break-all;
+        }
+
+        .result-url a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .result-url a:hover {
+            text-decoration: underline;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .result-btn {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 140px;
+        }
+
+        .btn-preview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-preview:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-close {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+
+        .btn-close:hover {
+            background: #cbd5e0;
+        }
+
+        @media (max-width: 768px) {
+            .ai-prompt-container {
+                padding: 20px 10px;
+            }
+
+            .ai-prompt-header,
+            .prompt-form-card {
+                padding: 24px;
+            }
+
+            .ai-prompt-header h1 {
+                font-size: 24px;
+            }
+
+            .result-actions {
+                flex-direction: column;
+            }
+
+            .result-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>🤖 AI가 랜딩페이지 생성 중...</h3>
+            <p>잠시만 기다려주세요.<br>약 30-60초 소요됩니다.</p>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <div class="result-header">
+                <div class="result-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h3>✨ 랜딩페이지 생성 완료!</h3>
+                <p>새로운 랜딩페이지가 성공적으로 생성되었습니다.</p>
+            </div>
+            
+            <div class="result-url">
+                <a href="" id="generatedUrl" target="_blank"></a>
+            </div>
+
+            <div class="result-actions">
+                <button class="result-btn btn-preview" onclick="openPreview()">
+                    <i class="fas fa-external-link-alt"></i>
+                    미리보기
+                </button>
+                <button class="result-btn btn-close" onclick="closeResultModal()">
+                    <i class="fas fa-times"></i>
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="ai-prompt-container">
+        <!-- Header -->
+        <div class="ai-prompt-header">
+            <h1>
+                <i class="fas fa-robot"></i>
+                AI 프롬프트 랜딩페이지 생성
+            </h1>
+            <p>원하는 랜딩페이지의 내용을 설명하면 AI가 자동으로 생성합니다</p>
+            
+            <div class="header-buttons">
+                <button class="header-btn btn-back" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                    관리자 페이지로
+                </button>
+                <button class="header-btn btn-history" onclick="viewHistory()">
+                    <i class="fas fa-history"></i>
+                    생성 기록
+                </button>
+            </div>
+        </div>
+
+        <!-- Prompt Form -->
+        <div class="prompt-form-card">
+            <form id="promptForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="promptInput">
+                        <i class="fas fa-edit"></i>
+                        랜딩페이지 생성 기획서
+                    </label>
+                    <textarea 
+                        id="promptInput" 
+                        name="prompt" 
+                        rows="12" 
+                        placeholder="예시: 
+'AI 코딩 교육 서비스' 랜딩페이지를 만들어주세요.
+
+주요 내용:
+- 타겟: 비개발자, 초보자
+- 특징: 1:1 맞춤 교육, 실전 프로젝트 중심
+- 혜택: 무료 상담, 취업 지원
+- 색상: 보라색 그라데이션
+- 스타일: 모던하고 전문적인 느낌
+
+섹션 구성:
+1. 히어로 섹션 (메인 비주얼, 신청 버튼)
+2. 특징 소개 (3-4개)
+3. 교육 과정
+4. 수강생 후기
+5. 신청 폼"
+                        required
+                    ></textarea>
+                    <p class="form-hint">
+                        💡 <strong>TIP:</strong> 타겟 고객, 서비스 특징, 원하는 색상/스타일, 섹션 구성 등을 구체적으로 작성하면 더 좋은 결과를 얻을 수 있습니다.
+                    </p>
+                </div>
+
+                <div class="example-prompts">
+                    <h4>📝 예시 프롬프트 (클릭하여 적용)</h4>
+                    <ul>
+                        <li onclick="fillExample(1)">AI 코딩 교육 서비스 랜딩페이지</li>
+                        <li onclick="fillExample(2)">온라인 마케팅 컨설팅 서비스</li>
+                        <li onclick="fillExample(3)">SaaS 제품 소개 페이지</li>
+                        <li onclick="fillExample(4)">개인 포트폴리오 웹사이트</li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="generate-btn" id="generateBtn">
+                    <i class="fas fa-magic"></i>
+                    AI로 랜딩페이지 생성하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script>
+        // 뒤로 가기
+        function goBack() {
+            window.location.href = 'admin.html';
+        }
+
+        // 생성 기록 보기 (추후 구현)
+        function viewHistory() {
+            alert('생성 기록 기능은 곧 제공될 예정입니다.');
+        }
+
+        // 예시 프롬프트 적용
+        function fillExample(num) {
+            const examples = {
+                1: `'AI 코딩 맞춤형 교육' 랜딩페이지를 만들어주세요.
+
+주요 내용:
+- 타겟: 비개발자, 초보자, 직장인
+- 특징: 1:1 맞춤 코칭, 실전 프로젝트 중심, AI 활용
+- 혜택: 무료 상담, 취업 지원, 평생 수강
+- 색상: 보라색 그라데이션 (#667eea ~ #764ba2)
+- 스타일: 모던하고 전문적이며 신뢰감 있는 디자인
+
+섹션 구성:
+1. 히어로 섹션 (강렬한 헤드라인, 신청 버튼)
+2. 문제 제기 (왜 AI 코딩이 필요한가?)
+3. 솔루션 제시 (우리의 교육 방식)
+4. 주요 특징 4가지
+5. 교육 과정 소개
+6. 수강생 후기 (3개)
+7. 신청 폼 (이름, 이메일, 전화번호)`,
+                2: `'온라인 마케팅 컨설팅' 랜딩페이지를 만들어주세요.
+
+주요 내용:
+- 타겟: 스타트업, 중소기업 대표
+- 특징: 데이터 기반 전략, ROI 보장, 전담 매니저
+- 혜택: 무료 진단, 1개월 무료 체험
+- 색상: 파란색 계열 (#4299e1)
+- 스타일: 신뢰감 있고 프로페셔널한 디자인
+
+섹션 구성:
+1. 히어로 섹션 (매출 증대 메시지)
+2. 서비스 소개
+3. 성공 사례 (Before/After)
+4. 컨설팅 프로세스
+5. 가격 플랜
+6. 문의 폼`,
+                3: `'SaaS 프로젝트 관리 툴' 소개 페이지를 만들어주세요.
+
+주요 내용:
+- 타겟: 개발팀, 프로젝트 매니저
+- 특징: 실시간 협업, AI 자동화, 다양한 통합
+- 혜택: 14일 무료 체험, 24/7 지원
+- 색상: 민트/청록색 (#38b2ac)
+- 스타일: 깔끔하고 미니멀한 SaaS 스타일
+
+섹션 구성:
+1. 히어로 섹션 (제품 스크린샷)
+2. 주요 기능 4가지
+3. 통합 서비스 (Slack, GitHub 등)
+4. 고객사 로고
+5. 가격표
+6. 무료 체험 신청`,
+                4: `'웹 개발자 포트폴리오' 웹사이트를 만들어주세요.
+
+주요 내용:
+- 타겟: 채용 담당자, 클라이언트
+- 특징: 깔끔한 프로젝트 쇼케이스, 인터랙티브 디자인
+- 스킬: React, Node.js, AWS, UI/UX
+- 색상: 다크 모드 (#1a202c 배경)
+- 스타일: 모던하고 세련된 포트폴리오
+
+섹션 구성:
+1. 인트로 (이름, 직업, 한 줄 소개)
+2. About Me (사진, 소개, 스킬)
+3. 프로젝트 쇼케이스 (4-5개)
+4. 경력 사항
+5. 연락처 폼`
+            };
+
+            document.getElementById('promptInput').value = examples[num];
+        }
+
+        // 폼 제출 처리
+        async function handleSubmit(event) {
+            event.preventDefault();
+
+            const prompt = document.getElementById('promptInput').value.trim();
+            if (!prompt) {
+                alert('프롬프트를 입력해주세요.');
+                return;
+            }
+
+            // 로딩 표시
+            showLoading();
+            disableForm();
+
+            try {
+                // API 호출
+                const apiUrl = window.API_CONFIG 
+                    ? window.API_CONFIG.API_BASE_URL + '/ai/generate-landing'
+                    : '/homemaker/api/ai/generate-landing';
+
+                console.log('🚀 API 호출:', apiUrl);
+                console.log('📝 프롬프트:', prompt);
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${sessionStorage.getItem('homemakerAdminToken')}`
+                    },
+                    body: JSON.stringify({
+                        prompt: prompt,
+                        target_file: 'index001.html'
+                    })
+                });
+
+                const data = await response.json();
+                console.log('📦 응답 데이터:', data);
+
+                if (!response.ok) {
+                    throw new Error(data.message || '생성에 실패했습니다.');
+                }
+
+                if (data.success) {
+                    // 성공
+                    showResult(data.url);
+                } else {
+                    throw new Error(data.message || '생성에 실패했습니다.');
+                }
+
+            } catch (error) {
+                console.error('❌ 오류:', error);
+                hideLoading();
+                enableForm();
+                alert('랜딩페이지 생성 중 오류가 발생했습니다.\n\n' + error.message);
+            }
+        }
+
+        // 로딩 표시/숨김
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+
+        // 결과 모달 표시
+        function showResult(url) {
+            hideLoading();
+            enableForm();
+            
+            const fullUrl = url.startsWith('http') ? url : `https://aicod.kiam.kr${url}`;
+            document.getElementById('generatedUrl').href = fullUrl;
+            document.getElementById('generatedUrl').textContent = fullUrl;
+            document.getElementById('resultModal').classList.add('active');
+        }
+
+        // 결과 모달 닫기
+        function closeResultModal() {
+            document.getElementById('resultModal').classList.remove('active');
+            // 폼 초기화 (선택사항)
+            // document.getElementById('promptForm').reset();
+        }
+
+        // 미리보기 열기
+        function openPreview() {
+            const url = document.getElementById('generatedUrl').href;
+            window.open(url, '_blank');
+        }
+
+        // 폼 활성화/비활성화
+        function disableForm() {
+            document.getElementById('generateBtn').disabled = true;
+            document.getElementById('promptInput').disabled = true;
+        }
+
+        function enableForm() {
+            document.getElementById('generateBtn').disabled = false;
+            document.getElementById('promptInput').disabled = false;
+        }
+
+        // 인증 확인
+        function checkAuth() {
+            const isAuth = sessionStorage.getItem('homemakerAdminAuth') === 'true';
+            const token = sessionStorage.getItem('homemakerAdminToken');
+            
+            if (!isAuth || !token) {
+                alert('로그인이 필요합니다.');
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+
+        // 페이지 로드 시 인증 확인
+        window.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            console.log('✅ AI 프롬프트 페이지 로드 완료');
+        });
+    </script>
+</body>
+</html>

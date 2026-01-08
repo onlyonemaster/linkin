@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI코딩 공개강좌 신청서</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B5CF6;
+            --primary-light: #A78BFA;
+            --primary-dark: #7C3AED;
+            --accent: #EC4899;
+            --gradient: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            --gradient-hover: linear-gradient(135deg, #7C3AED 0%, #DB2777 100%);
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b4e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #ffffff;
+        }
+
+        .form-container {
+            background: linear-gradient(180deg, #1a1a1a 0%, #2a2a2a 100%);
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-header h1 {
+            font-size: clamp(24px, 5vw, 36px);
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .form-header p {
+            font-size: clamp(14px, 2.5vw, 16px);
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 10px;
+        }
+
+        .form-group label .required {
+            color: var(--accent);
+            margin-left: 5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            border-radius: 15px;
+            color: #ffffff;
+            font-size: 16px;
+            font-family: 'Noto Sans KR', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            background: rgba(139, 92, 246, 0.15);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #888888;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        #regionField {
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .submit-btn:hover {
+            background: var(--gradient-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.2));
+            border: 2px solid #22c55e;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .success-message h3 {
+            color: #22c55e;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: #cccccc;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .info-box h3 {
+            color: var(--primary-light);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            color: #cccccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 10px;
+        }
+
+        .info-box ul li {
+            padding: 8px 0;
+            color: #dddddd;
+            font-size: 14px;
+        }
+
+        .info-box ul li::before {
+            content: "✓ ";
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .form-header h1 {
+                font-size: 24px;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            .submit-btn {
+                padding: 15px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>🎓 AI코딩 공개강좌 신청</h1>
+            <p>2025년 처음 나온 바이브코딩으로<br>누구나 쉽게 서비스를 만들고 수익화까지!</p>
+        </div>
+
+        <div class="info-box">
+            <h3>📅 강의 일정</h3>
+            <ul>
+                <li>2025년 12월 15일(월) 저녁 7시 (30명)</li>
+                <li>2025년 12월 17일(수) 저녁 7시 (30명)</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>📍 장소</h3>
+            <p>서울벤처대학원대학교 202호 (선정릉역 2번출구)<br>
+            <strong>지방 거주자:</strong> 화상 줌 주소 배포 (신청 시 지역 기재)</p>
+        </div>
+
+        <form id="applicationForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+                <label>이름 <span class="required">*</span></label>
+                <input type="text" name="name" placeholder="홍길동" required>
+            </div>
+
+            <div class="form-group">
+                <label>연락처 <span class="required">*</span></label>
+                <input type="tel" name="phone" placeholder="010-1234-5678" required>
+            </div>
+
+            <div class="form-group">
+                <label>이메일 <span class="required">*</span></label>
+                <input type="email" name="email" placeholder="example@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>참여 방법 <span class="required">*</span></label>
+                <select id="participationMethod" name="participation_method" required>
+                    <option value="">선택하세요</option>
+                    <option value="현장 참석">현장 참석 (서울)</option>
+                    <option value="화상(줌)">화상 줌 (지방)</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="regionField">
+                <label>지역 <span class="required">*</span></label>
+                <input type="text" id="regionInput" name="region" placeholder="예: 부산, 대구, 광주 등">
+            </div>
+
+            <div class="form-group">
+                <label>관심 분야 (선택)</label>
+                <textarea name="interest" placeholder="AI 코딩에 대해 궁금한 점이나 만들고 싶은 서비스를 자유롭게 작성해주세요."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">🚀 신청하기</button>
+        </form>
+
+        <div id="successMessage" class="success-message">
+            <h3>✅ 신청이 완료되었습니다!</h3>
+            <p>곧 카톡 또는 문자로 자세한 안내를 보내드리겠습니다.<br>감사합니다! 🎉</p>
+        </div>
+    </div>
+
+    <script>
+        // 참여 방법 선택 시 지역 필드 표시/숨김
+        const participationMethod = document.getElementById('participationMethod');
+        const regionField = document.getElementById('regionField');
+        const regionInput = document.getElementById('regionInput');
+
+        participationMethod.addEventListener('change', function() {
+            if (this.value === '화상(줌)') {
+                regionField.style.display = 'block';
+                regionInput.required = true;
+            } else {
+                regionField.style.display = 'none';
+                regionInput.required = false;
+                regionInput.value = '';
+            }
+        });
+
+        // 신청 폼 제출 처리
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = {
+                name: formData.get('name'),
+                phone: formData.get('phone'),
+                email: formData.get('email'),
+                participation_method: formData.get('participation_method'),
+                region: formData.get('region') || '-',
+                interest: formData.get('interest') || '-',
+                timestamp: new Date().toLocaleString('ko-KR')
+            };
+            
+            // 콘솔에 데이터 출력 (개발용)
+            console.log('📝 신청 정보:', data);
+            
+            // 성공 메시지 표시
+            document.getElementById('successMessage').classList.add('show');
+            
+            // 폼 숨기기
+            document.getElementById('applicationForm').style.display = 'none';
+            
+            // 실제 프로덕션에서는 여기에 서버로 데이터를 전송하는 코드 추가
+            // 예: 
+            /*
+            fetch('/api/apply', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                console.log('Success:', result);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('신청 중 오류가 발생했습니다. 다시 시도해주세요.');
+            });
+            */
+            
+            // 5초 후 폼 리셋 및 다시 표시 (개발/테스트용)
+            setTimeout(() => {
+                document.getElementById('successMessage').classList.remove('show');
+                document.getElementById('applicationForm').style.display = 'block';
+                event.target.reset();
+                regionField.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

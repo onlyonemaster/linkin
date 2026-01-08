@@ -1,0 +1,330 @@
+{
+    "timestamp": "2026-01-03 23:03:14",
+    "summary": {
+        "total": 39,
+        "passed": 5,
+        "failed": 0,
+        "warnings": 0,
+        "success_rate": 12.8
+    },
+    "tests": [
+        {
+            "category": "대시보드",
+            "page": "통계",
+            "test": "회원 수",
+            "status": "PASS",
+            "message": "4명",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "대시보드",
+            "page": "통계",
+            "test": "정책사업 수",
+            "status": "PASS",
+            "message": "3건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "대시보드",
+            "page": "통계",
+            "test": "비즈니스 프로젝트 수",
+            "status": "PASS",
+            "message": "4건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "대시보드",
+            "page": "자동수집",
+            "test": "활성 소스 수",
+            "status": "PASS",
+            "message": "4개",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "대시보드",
+            "page": "자동수집",
+            "test": "대기 데이터",
+            "status": "PASS",
+            "message": "42건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "대시보드",
+            "page": "자동수집",
+            "test": "오늘 수집 로그",
+            "status": true,
+            "message": "4건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "회원관리",
+            "page": "목록",
+            "test": "회원 데이터 조회",
+            "status": true,
+            "message": "4명 조회",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "회원관리",
+            "page": "필터",
+            "test": "역할별 필터 (admin)",
+            "status": true,
+            "message": "0명",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "회원관리",
+            "page": "필터",
+            "test": "역할별 필터 (super_admin)",
+            "status": true,
+            "message": "1명",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "회원관리",
+            "page": "필터",
+            "test": "상태별 필터 (active)",
+            "status": true,
+            "message": "4명",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "회원관리",
+            "page": "상세",
+            "test": "회원 상세 조회",
+            "status": true,
+            "message": "ID: 1",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "정책사업",
+            "page": "목록",
+            "test": "정책사업 목록 조회",
+            "status": true,
+            "message": "3건 조회",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "정책사업",
+            "page": "필터",
+            "test": "상태 필터 (open)",
+            "status": true,
+            "message": "3건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "정책사업",
+            "page": "필터",
+            "test": "상태 필터 (closed)",
+            "status": true,
+            "message": "0건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "정책사업",
+            "page": "상세",
+            "test": "정책사업 상세 조회",
+            "status": true,
+            "message": "ID: 1",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "비즈니스",
+            "page": "목록",
+            "test": "프로젝트 목록 조회",
+            "status": true,
+            "message": "4건 조회",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "비즈니스",
+            "page": "상세",
+            "test": "프로젝트 상세 조회",
+            "status": true,
+            "message": "ID: 1",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "결제",
+            "page": "목록",
+            "test": "결제 데이터 조회",
+            "status": true,
+            "message": "0건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "정산",
+            "page": "목록",
+            "test": "정산 데이터 조회",
+            "status": true,
+            "message": "0건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "AI시스템",
+            "page": "AI로그",
+            "test": "로그 데이터 조회",
+            "status": true,
+            "message": "0건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "AI시스템",
+            "page": "AI비용",
+            "test": "기능별 통계",
+            "status": true,
+            "message": "0개 기능",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "정책소스",
+            "test": "소스 목록 조회",
+            "status": true,
+            "message": "4개",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "정책소스",
+            "test": "활성 소스",
+            "status": true,
+            "message": "4개",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "정책소스",
+            "test": "타입별 통계",
+            "status": true,
+            "message": "2개 타입",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "정책소스",
+            "test": "소스 '중소벤처기업부' 성공률",
+            "status": true,
+            "message": "100%",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "정책소스",
+            "test": "소스 'K-Startup' 성공률",
+            "status": true,
+            "message": "100%",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "정책소스",
+            "test": "소스 'NIPA (정보통신산업진흥원)' 성공률",
+            "status": true,
+            "message": "100%",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "정책소스",
+            "test": "소스 '정부24' 성공률",
+            "status": true,
+            "message": "100%",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "수집데이터",
+            "test": "데이터 조회",
+            "status": true,
+            "message": "42건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "수집데이터",
+            "test": "상태: pending",
+            "status": true,
+            "message": "42건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "수집데이터",
+            "test": "상태: analyzing",
+            "status": true,
+            "message": "0건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "수집데이터",
+            "test": "상태: analyzed",
+            "status": true,
+            "message": "0건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "수집데이터",
+            "test": "상태: duplicate",
+            "status": true,
+            "message": "0건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "수집데이터",
+            "test": "소스별 통계",
+            "status": true,
+            "message": "4개 소스",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "핀매칭",
+            "test": "신청 목록 조회",
+            "status": true,
+            "message": "1건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "핀매칭",
+            "test": "상태: active",
+            "status": true,
+            "message": "1건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "핀매칭",
+            "test": "상태: paused",
+            "status": true,
+            "message": "0건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "핀매칭",
+            "test": "상태: cancelled",
+            "status": true,
+            "message": "0건",
+            "timestamp": "2026-01-03 23:03:14"
+        },
+        {
+            "category": "자동수집",
+            "page": "핀매칭",
+            "test": "매칭 결과",
+            "status": true,
+            "message": "0건",
+            "timestamp": "2026-01-03 23:03:14"
+        }
+    ],
+    "errors": [],
+    "warnings": [
+        "결제 데이터가 없습니다",
+        "정산 데이터가 없습니다",
+        "AI 사용 로그가 없습니다"
+    ]
+}

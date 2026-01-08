@@ -1,0 +1,117 @@
+{
+    "timestamp": "2026-01-03 11:02:36",
+    "summary": {
+        "total": 12,
+        "pass": 6,
+        "fail": 6,
+        "success_rate": 50
+    },
+    "tests": [
+        {
+            "test": "정책사업 목록 조회 (기본)",
+            "status": "pass",
+            "message": "활성 정책사업 0건 조회 성공",
+            "details": {
+                "total": "0"
+            }
+        },
+        {
+            "test": "정책사업 목록 조회 (페이징)",
+            "status": "error",
+            "message": "SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organization' in 'SELECT'"
+        },
+        {
+            "test": "정책사업 검색 (키워드: '창업')",
+            "status": "pass",
+            "message": "키워드 '창업' 검색 결과 0건",
+            "details": {
+                "total": "0"
+            }
+        },
+        {
+            "test": "정책사업 필터링 (카테고리)",
+            "status": "pass",
+            "message": "카테고리별 정책사업 수 조회 성공 (0개 카테고리)",
+            "details": []
+        },
+        {
+            "test": "정책사업 필터링 (지원 유형)",
+            "status": "error",
+            "message": "SQLSTATE[42S22]: Column not found: 1054 Unknown column 'support_type' in 'SELECT'"
+        },
+        {
+            "test": "정책사업 정렬 (마감일 임박순)",
+            "status": "error",
+            "message": "SQLSTATE[42S22]: Column not found: 1054 Unknown column 'application_end_date' in 'SELECT'"
+        },
+        {
+            "test": "정책사업 상세 정보 조회",
+            "status": "fail",
+            "message": "조회할 정책사업이 없습니다",
+            "details": null
+        },
+        {
+            "test": "정책사업 AI 분석 결과 조회",
+            "status": "error",
+            "message": "SQLSTATE[42S22]: Column not found: 1054 Unknown column 'par.policy_project_id' in 'ON'"
+        },
+        {
+            "test": "정책사업 조회수 증가 기능",
+            "status": "error",
+            "message": "SQLSTATE[42S22]: Column not found: 1054 Unknown column 'views' in 'SELECT'"
+        },
+        {
+            "test": "핀매칭 신청 폼 필수 필드 검증",
+            "status": "pass",
+            "message": "모든 필수 필드 존재 확인 (9개)",
+            "details": {
+                "required": [
+                    "user_id",
+                    "company_name",
+                    "business_number",
+                    "contact_name",
+                    "contact_phone",
+                    "contact_email",
+                    "company_info",
+                    "needs_info",
+                    "interest_info"
+                ],
+                "missing": []
+            }
+        },
+        {
+            "test": "핀매칭 신청 데이터 삽입",
+            "status": "pass",
+            "message": "핀매칭 신청 삽입 성공 (ID: 2)",
+            "details": {
+                "inserted_id": "2",
+                "data": {
+                    "id": "2",
+                    "user_id": "1",
+                    "company_name": "테스트 회사",
+                    "business_number": "123-45-67890",
+                    "contact_name": "테스트 담당자",
+                    "contact_phone": "010-1234-5678",
+                    "contact_email": "test@example.com",
+                    "company_info": "{\"industry\":\"\\uc18c\\ud504\\ud2b8\\uc6e8\\uc5b4 \\uac1c\\ubc1c\",\"employee_count\":10,\"established_year\":2020}",
+                    "needs_info": "{\"funding_needed\":true,\"amount\":50000000,\"purpose\":\"\\uc81c\\ud488 \\uac1c\\ubc1c\"}",
+                    "interest_info": "{\"categories\":[\"\\ucc3d\\uc5c5\\uc9c0\\uc6d0\",\"\\uae30\\uc220\\uac1c\\ubc1c\"],\"keywords\":[\"AI\",\"\\ube45\\ub370\\uc774\\ud130\"]}",
+                    "status": "active",
+                    "is_paid": "0",
+                    "last_matched_at": null,
+                    "match_count": "0",
+                    "created_at": "2026-01-03 20:02:36",
+                    "updated_at": "2026-01-03 20:02:36"
+                }
+            }
+        },
+        {
+            "test": "핀매칭 신청 내역 조회",
+            "status": "pass",
+            "message": "핀매칭 신청 내역 1건 조회 성공",
+            "details": {
+                "total": "1"
+            }
+        }
+    ]
+}

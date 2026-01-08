@@ -1,0 +1,17 @@
+# 백업 폴더
+backups/
+
+# 임시 파일
+*.backup
+*.bak
+*.tmp
+
+# 로그 파일
+*.log
+
+# 민감한 정보가 포함된 설정 파일 (선택사항)
+# tables/applicants.php
+
+# 캐시 파일
+cache/
+*.cache

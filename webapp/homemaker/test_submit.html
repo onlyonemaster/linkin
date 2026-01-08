@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>신청 폼 테스트</title>
+</head>
+<body>
+    <h1>신청 폼 테스트</h1>
+    <div id="status"></div>
+    <button onclick="submitTest()">신청 테스트 실행</button>
+    <div id="result"></div>
+    
+    <script src="js/config.js"></script>
+    <script>
+        async function submitTest() {
+            const statusDiv = document.getElementById('status');
+            const resultDiv = document.getElementById('result');
+            
+            statusDiv.innerHTML = '테스트 실행 중...';
+            resultDiv.innerHTML = '';
+            
+            const testData = {
+                name: '테스트 ' + Date.now(),
+                email: 'test_' + Date.now() + '@example.com',
+                phone: '010-9999-' + Math.floor(1000 + Math.random() * 9000),
+                occupation: '대표/사업가',
+                participation_type: '1:1 맞춤 코칭',
+                goals: '테스트 신청입니다',
+                status: 'pending'
+            };
+            
+            try {
+                const apiUrl = window.API_CONFIG 
+                    ? `${window.API_CONFIG.API_BASE_URL}/tables/applications`
+                    : '/api/tables/applications';
+                
+                statusDiv.innerHTML += '<br>API URL: ' + apiUrl;
+                statusDiv.innerHTML += '<br>데이터: ' + JSON.stringify(testData);
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                const result = await response.json();
+                
+                statusDiv.innerHTML += '<br>응답 상태: ' + response.status;
+                resultDiv.innerHTML = '<h3>응답:</h3><pre>' + JSON.stringify(result, null, 2) + '</pre>';
+                
+                if (response.ok) {
+                    statusDiv.innerHTML += '<br><strong style="color: green;">✅ 신청 성공!</strong>';
+                } else {
+                    statusDiv.innerHTML += '<br><strong style="color: red;">❌ 신청 실패</strong>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML += '<br><strong style="color: red;">오류 발생: ' + error.message + '</strong>';
+            }
+        }
+    </script>
+</body>
+</html>

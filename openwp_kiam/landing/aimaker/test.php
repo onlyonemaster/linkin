@@ -1,0 +1,9 @@
+<?php
+echo json_encode([
+    'REQUEST_URI' => $_SERVER['REQUEST_URI'],
+    'SCRIPT_NAME' => $_SERVER['SCRIPT_NAME'],
+    'SCRIPT_FILENAME' => $_SERVER['SCRIPT_FILENAME'],
+    'REQUEST_METHOD' => $_SERVER['REQUEST_METHOD'],
+    'QUERY_STRING' => $_SERVER['QUERY_STRING'] ?? 'none'
+]);
+?>

@@ -1,0 +1,1 @@
+import{a as i}from"./axios-BlHFhbuz.js";const e={getWishlist:()=>i.get("/wishlist"),addItem:t=>i.post("/wishlist/items",{product_id:t}),removeItem:t=>i.delete(`/wishlist/items/${t}`),checkItem:t=>i.get(`/wishlist/items/${t}/check`),clearWishlist:()=>i.delete("/wishlist")};export{e as w};

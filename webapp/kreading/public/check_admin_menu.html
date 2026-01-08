@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자 메뉴 디버깅</title>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .debug-box {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #1e40af;
+            border-bottom: 2px solid #1e40af;
+            padding-bottom: 10px;
+        }
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1e3a8a;
+        }
+        .btn-danger {
+            background: #dc2626;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-box">
+        <h2>🔍 관리자 메뉴 디버깅 도구</h2>
+        <p>이 페이지는 관리자 메뉴가 표시되지 않는 문제를 진단합니다.</p>
+    </div>
+
+    <div class="debug-box">
+        <h2>1️⃣ localStorage 확인</h2>
+        <div id="localStorageCheck"></div>
+        <button onclick="checkLocalStorage()">다시 확인</button>
+    </div>
+
+    <div class="debug-box">
+        <h2>2️⃣ 조건 체크</h2>
+        <div id="conditionCheck"></div>
+    </div>
+
+    <div class="debug-box">
+        <h2>3️⃣ 해결 방법</h2>
+        <button onclick="clearAndRelogin()">localStorage 완전 삭제 후 재로그인</button>
+        <button onclick="location.reload(true)" class="btn-danger">강력 새로고침</button>
+    </div>
+
+    <script>
+        function checkLocalStorage() {
+            const localStorageDiv = document.getElementById('localStorageCheck');
+            const conditionDiv = document.getElementById('conditionCheck');
+            
+            // localStorage 확인
+            const adminToken = localStorage.getItem('admin_token');
+            const adminUser = localStorage.getItem('admin_user');
+            const userToken = localStorage.getItem('user_token');
+            const userInfo = localStorage.getItem('user_info');
+            
+            let html = '<h3>저장된 데이터:</h3>';
+            html += '<pre>';
+            html += `admin_token: ${adminToken ? '✅ 있음' : '❌ 없음'}\n`;
+            html += `admin_user: ${adminUser ? '✅ 있음' : '❌ 없음'}\n`;
+            html += `user_token: ${userToken ? '✅ 있음' : '❌ 없음'}\n`;
+            html += `user_info: ${userInfo ? '✅ 있음' : '❌ 없음'}\n`;
+            html += '</pre>';
+            
+            // admin_user 파싱
+            if (adminUser) {
+                try {
+                    const user = JSON.parse(adminUser);
+                    html += '<h3>admin_user 내용:</h3>';
+                    html += '<pre>' + JSON.stringify(user, null, 2) + '</pre>';
+                    
+                    // 조건 체크
+                    const isAdmin = user.role === 'admin' || user.role === 'super_admin';
+                    let conditionHtml = '<h3>조건 체크 결과:</h3>';
+                    conditionHtml += `<div class="status ${user.role ? 'success' : 'error'}">`;
+                    conditionHtml += `role 값: ${user.role || '❌ 없음'}\n`;
+                    conditionHtml += `</div>`;
+                    
+                    conditionHtml += `<div class="status ${isAdmin ? 'success' : 'error'}">`;
+                    conditionHtml += `관리자 메뉴 표시 여부: ${isAdmin ? '✅ 표시해야 함' : '❌ 표시 안됨'}\n`;
+                    conditionHtml += `</div>`;
+                    
+                    conditionHtml += '<h3>조건식:</h3>';
+                    conditionHtml += '<pre>';
+                    conditionHtml += `user.role === 'admin': ${user.role === 'admin'}\n`;
+                    conditionHtml += `user.role === 'super_admin': ${user.role === 'super_admin'}\n`;
+                    conditionHtml += `최종 결과 (admin || super_admin): ${isAdmin}\n`;
+                    conditionHtml += '</pre>';
+                    
+                    if (!isAdmin) {
+                        conditionHtml += '<div class="status error">';
+                        conditionHtml += '⚠️ 문제: role 값이 "admin" 또는 "super_admin"이 아닙니다!\n';
+                        conditionHtml += '해결: localStorage를 삭제하고 다시 로그인하세요.';
+                        conditionHtml += '</div>';
+                    } else {
+                        conditionHtml += '<div class="status success">';
+                        conditionHtml += '✅ role 값이 올바릅니다!\n';
+                        conditionHtml += '만약 메뉴가 안 보인다면 브라우저 캐시 문제입니다.\n';
+                        conditionHtml += 'Ctrl+Shift+R (Mac: Cmd+Shift+R)로 강력 새로고침 하세요.';
+                        conditionHtml += '</div>';
+                    }
+                    
+                    conditionDiv.innerHTML = conditionHtml;
+                } catch (e) {
+                    html += '<div class="status error">❌ admin_user 파싱 오류: ' + e.message + '</div>';
+                }
+            } else {
+                html += '<div class="status error">❌ admin_user가 localStorage에 없습니다!</div>';
+                html += '<p>→ 로그인이 필요합니다.</p>';
+            }
+            
+            localStorageDiv.innerHTML = html;
+        }
+        
+        function clearAndRelogin() {
+            if (confirm('localStorage를 완전히 삭제하고 로그인 페이지로 이동하시겠습니까?')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                alert('localStorage가 삭제되었습니다. 로그인 페이지로 이동합니다.');
+                window.location.href = '/admin/auth/login';
+            }
+        }
+        
+        // 페이지 로드 시 자동 체크
+        checkLocalStorage();
+    </script>
+</body>
+</html>

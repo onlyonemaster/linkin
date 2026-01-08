@@ -1,0 +1,471 @@
+<?php
+/**
+ * CEO 클럽 - AI 브리핑 페이지
+ * 
+ * @author 아리 (AI Developer)
+ * @date 2026-01-04
+ * @version 2.0 - 레이아웃 시스템 통합
+ */
+
+// 브리핑 데이터 (컨트롤러에서 전달)
+$briefing = $briefing ?? null;
+?>
+
+<style>
+    body {
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= htmlspecialchars($pageTitle) ?></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+        
+        .briefing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .briefing-header {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .briefing-type-badge {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+        
+        .daily-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .weekly-badge {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        
+        .briefing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        
+        .news-item {
+            padding: 1rem;
+            border-left: 4px solid #667eea;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .news-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .relevance-score {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .score-high {
+            background: #11998e;
+            color: white;
+        }
+        
+        .score-medium {
+            background: #ffa502;
+            color: white;
+        }
+        
+        .score-low {
+            background: #a8c0ff;
+            color: white;
+        }
+        
+        .policy-update {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .policy-update:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+        }
+        
+        .update-type-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .type-new {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .type-deadline {
+            background: #ff6b6b;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        
+        .type-matched {
+            background: #667eea;
+            color: white;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        .trend-card {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .trend-impact-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .impact-high {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .impact-medium {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .impact-low {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .insight-item {
+            padding: 1rem;
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+        
+        .recommendation-item {
+            padding: 1rem;
+            background: #d1ecf1;
+            border-left: 4px solid #0dcaf0;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+        
+        .summary-headline {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+        
+        .key-point {
+            padding: 0.75rem;
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .action-item {
+            padding: 0.75rem;
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .reading-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #f8f9fa;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            color: #666;
+        }
+    </style>
+</style>
+
+<div class="container mt-4">
+    <div class="briefing-container">
+        <!-- 헤더 -->
+        <div class="briefing-header">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <span class="briefing-type-badge <?= $briefing['briefing_type'] === 'daily' ? 'daily-badge' : 'weekly-badge' ?>">
+                        <?= $briefing['briefing_type'] === 'daily' ? '📅 일일 브리핑' : '📊 주간 브리핑' ?>
+                    </span>
+                    <h1 class="mt-3 mb-2">AI 브리핑</h1>
+                    <p class="text-muted mb-0">
+                        생성일시: <?= date('Y년 m월 d일 H시 i분', strtotime($briefing['generated_at'])) ?>
+                    </p>
+                </div>
+                <div class="text-end">
+                    <div class="reading-time">
+                        <i class="bi bi-clock"></i>
+                        <span>예상 읽기 시간: <?= $briefing['metadata']['reading_time_minutes'] ?>분</span>
+                    </div>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-primary" onclick="window.print()">
+                            <i class="bi bi-printer"></i> 인쇄
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="shareByEmail()">
+                            <i class="bi bi-envelope"></i> 이메일
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 요약 -->
+        <div class="briefing-card">
+            <div class="section-title">
+                <div class="section-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                    <i class="bi bi-star"></i>
+                </div>
+                <span>핵심 요약</span>
+            </div>
+            
+            <div class="summary-headline">
+                <?= htmlspecialchars($briefing['sections']['summary']['headline']) ?>
+            </div>
+            
+            <h5 class="mb-3"><i class="bi bi-check-circle text-primary"></i> 핵심 포인트</h5>
+            <?php foreach ($briefing['sections']['summary']['key_points'] as $point): ?>
+            <div class="key-point">
+                <i class="bi bi-arrow-right-circle me-2"></i>
+                <?= htmlspecialchars($point) ?>
+            </div>
+            <?php endforeach; ?>
+            
+            <h5 class="mt-4 mb-3"><i class="bi bi-lightning text-warning"></i> 액션 아이템</h5>
+            <?php foreach ($briefing['sections']['summary']['action_items'] as $action): ?>
+            <div class="action-item">
+                <i class="bi bi-exclamation-circle me-2"></i>
+                <?= htmlspecialchars($action) ?>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        
+        <!-- 뉴스 -->
+        <?php if (!empty($briefing['sections']['news'])): ?>
+        <div class="briefing-card">
+            <div class="section-title">
+                <div class="section-icon" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white;">
+                    <i class="bi bi-newspaper"></i>
+                </div>
+                <span>관심사 관련 뉴스 (<?= count($briefing['sections']['news']) ?>건)</span>
+            </div>
+            
+            <?php foreach ($briefing['sections']['news'] as $news): ?>
+            <div class="news-item">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="mb-0"><?= htmlspecialchars($news['title']) ?></h6>
+                    <span class="relevance-score <?= $news['relevance_score'] >= 0.8 ? 'score-high' : ($news['relevance_score'] >= 0.6 ? 'score-medium' : 'score-low') ?>">
+                        관련도 <?= round($news['relevance_score'] * 100) ?>%
+                    </span>
+                </div>
+                <p class="text-muted mb-2"><?= htmlspecialchars($news['summary']) ?></p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted">
+                        <i class="bi bi-building"></i> <?= htmlspecialchars($news['source']) ?> |
+                        <i class="bi bi-clock"></i> <?= date('Y-m-d H:i', strtotime($news['published_at'])) ?>
+                    </small>
+                    <a href="<?= htmlspecialchars($news['url']) ?>" target="_blank" class="btn btn-sm btn-outline-primary">
+                        원문 보기 <i class="bi bi-box-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+        
+        <!-- 정책 업데이트 -->
+        <?php if (!empty($briefing['sections']['policy_updates'])): ?>
+        <div class="briefing-card">
+            <div class="section-title">
+                <div class="section-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                    <i class="bi bi-clipboard-data"></i>
+                </div>
+                <span>정책 업데이트 (<?= count($briefing['sections']['policy_updates']) ?>건)</span>
+            </div>
+            
+            <?php foreach ($briefing['sections']['policy_updates'] as $policy): ?>
+            <div class="policy-update">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <span class="update-type-badge type-<?= strtolower($policy['update_type']) ?>">
+                            <?php
+                            $typeLabels = [
+                                'NEW' => '🆕 신규',
+                                'DEADLINE_APPROACHING' => '🔥 마감임박',
+                                'MATCHED' => '✨ 추천'
+                            ];
+                            echo $typeLabels[$policy['update_type']] ?? $policy['update_type'];
+                            ?>
+                        </span>
+                        <span class="badge bg-secondary ms-2"><?= htmlspecialchars($policy['agency_name']) ?></span>
+                        <span class="badge bg-info ms-1"><?= htmlspecialchars($policy['business_type']) ?></span>
+                    </div>
+                    <?php if (isset($policy['days_left'])): ?>
+                    <span class="text-danger fw-bold">
+                        D-<?= $policy['days_left'] ?>
+                    </span>
+                    <?php endif; ?>
+                </div>
+                <h6 class="mb-2"><?= htmlspecialchars($policy['title']) ?></h6>
+                <p class="text-muted mb-2"><?= htmlspecialchars($policy['summary']) ?></p>
+                <div class="d-flex gap-2">
+                    <a href="/ceo-club/policy/<?= $policy['policy_id'] ?>" class="btn btn-sm btn-primary">
+                        상세보기
+                    </a>
+                    <button class="btn btn-sm btn-outline-success" onclick="applyPolicy(<?= $policy['policy_id'] ?>)">
+                        신청하기
+                    </button>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+        
+        <!-- 트렌드 -->
+        <?php if (!empty($briefing['sections']['trends'])): ?>
+        <div class="briefing-card">
+            <div class="section-title">
+                <div class="section-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white;">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <span>업계 트렌드 (<?= count($briefing['sections']['trends']) ?>건)</span>
+            </div>
+            
+            <?php foreach ($briefing['sections']['trends'] as $trend): ?>
+            <div class="trend-card">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="text-white mb-0"><?= htmlspecialchars($trend['title']) ?></h5>
+                    <span class="trend-impact-badge impact-<?= strtolower($trend['impact']) ?>">
+                        영향도: <?= $trend['impact'] === 'high' ? '상' : ($trend['impact'] === 'medium' ? '중' : '하') ?>
+                    </span>
+                </div>
+                <p class="mb-2"><?= htmlspecialchars($trend['description']) ?></p>
+                <div class="d-flex flex-wrap gap-2">
+                    <?php foreach ($trend['keywords'] as $keyword): ?>
+                    <span class="badge bg-light text-dark"><?= htmlspecialchars($keyword) ?></span>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+        
+        <!-- AI 인사이트 -->
+        <?php if (!empty($briefing['sections']['ai_insights'])): ?>
+        <div class="briefing-card">
+            <div class="section-title">
+                <div class="section-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <i class="bi bi-lightbulb"></i>
+                </div>
+                <span>AI 인사이트</span>
+            </div>
+            
+            <h5 class="mb-3"><i class="bi bi-stars text-warning"></i> 핵심 인사이트</h5>
+            <?php foreach ($briefing['sections']['ai_insights']['key_insights'] as $insight): ?>
+            <div class="insight-item">
+                <i class="bi bi-check2-circle me-2"></i>
+                <?= htmlspecialchars($insight) ?>
+            </div>
+            <?php endforeach; ?>
+            
+            <h5 class="mt-4 mb-3"><i class="bi bi-trophy text-success"></i> 기회 요소</h5>
+            <?php foreach ($briefing['sections']['ai_insights']['opportunities'] as $opportunity): ?>
+            <div class="recommendation-item">
+                <i class="bi bi-arrow-up-circle me-2"></i>
+                <?= htmlspecialchars($opportunity) ?>
+            </div>
+            <?php endforeach; ?>
+            
+            <?php if (!empty($briefing['sections']['ai_insights']['warnings'])): ?>
+            <h5 class="mt-4 mb-3"><i class="bi bi-exclamation-triangle text-danger"></i> 주의사항</h5>
+            <?php foreach ($briefing['sections']['ai_insights']['warnings'] as $warning): ?>
+            <div class="alert alert-warning mb-2">
+                <i class="bi bi-info-circle me-2"></i>
+                <?= htmlspecialchars($warning) ?>
+            </div>
+            <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
+    </div>
+
+    <script>
+        function applyPolicy(policyId) {
+            if (confirm('이 정책에 신청하시겠습니까?')) {
+                window.location.href = `/ceo-club/policy/${policyId}/apply`;
+            }
+        }
+        
+        function shareByEmail() {
+            const subject = encodeURIComponent('CEO 클럽 AI 브리핑');
+            const body = encodeURIComponent('CEO 클럽 AI 브리핑을 확인하세요: ' + window.location.href);
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+    </script>
+</div>

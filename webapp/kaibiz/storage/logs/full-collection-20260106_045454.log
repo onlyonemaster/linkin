@@ -1,0 +1,21 @@
+Loading config file: app
+
+====================================================================================================
+정책사업 전체 수집 시작
+====================================================================================================
+
+[ConfigLoader] Loaded 22 system settings
+[ConfigLoader] Loaded 35 active policy sources
+🎯 수집 목표: 35개 소스 × 3건 = 최대 105건
+⏱️  예상 소요 시간: 1-2시간
+📊 수집 모드: 하이브리드 검증 (URL 패턴 + HTML 구조)
+
+PHP Fatal error:  Uncaught Error: Call to undefined method App\Services\MasterCollector::collectAll() in /var/www/webapp/kaibiz/bin/run-full-collection.php:46
+Stack trace:
+#0 {main}
+  thrown in /var/www/webapp/kaibiz/bin/run-full-collection.php on line 46
+
+Fatal error: Uncaught Error: Call to undefined method App\Services\MasterCollector::collectAll() in /var/www/webapp/kaibiz/bin/run-full-collection.php:46
+Stack trace:
+#0 {main}
+  thrown in /var/www/webapp/kaibiz/bin/run-full-collection.php on line 46

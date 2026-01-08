@@ -1,0 +1,50 @@
+  thrown in /var/www/webapp/aimemo/api/v1/subscription/upgrade.php on line 7
+[01-Jan-2026 16:03:14 UTC] Upgrade API - Session ID: d9cjc5ecibuso7ofvrij3h8vrs
+[01-Jan-2026 16:03:14 UTC] Upgrade API - User ID: null
+--
+[01-Jan-2026 16:48:06 UTC] Upgrade API - User ID: null
+[01-Jan-2026 16:48:06 UTC] Upgrade API - Session data: []
+[01-Jan-2026 16:48:21 UTC] Upgrade API - Session ID: n8f55g7qrp1k2sujrlt9o8cqp3
+[01-Jan-2026 16:48:21 UTC] Upgrade API - User ID: null
+[01-Jan-2026 16:48:21 UTC] Upgrade API - Session data: []
+[01-Jan-2026 16:50:33 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function getDBConnection() in /var/www/webapp/aimemo/api/v1/auth/login.php:48
+Stack trace:
+#0 {main}
+  thrown in /var/www/webapp/aimemo/api/v1/auth/login.php on line 48
+[01-Jan-2026 16:50:55 UTC] Database Connection Error: SQLSTATE[HY000] [1045] Access denied for user 'root'@'localhost' (using password: NO)
+[01-Jan-2026 16:50:55 UTC] Login error: 데이터베이스 연결 실패
+--
+[01-Jan-2026 20:24:28 UTC] Upgrade API - Session data: {"user_id":2,"username":"\ud14c\uc2a4\ud2b8\uc720\uc800","email":"testuser@example.com","role":"user","logged_in":true,"login_time":1767299068}
+[01-Jan-2026 20:36:53 UTC] Login success: user_id=2, email=testuser@example.com, session_id=rftlt7cks9celklm96kbj1606b
+[01-Jan-2026 20:36:53 UTC] Upgrade API - Session ID: rftlt7cks9celklm96kbj1606b
+[01-Jan-2026 20:36:53 UTC] Upgrade API - User ID: 2
+[01-Jan-2026 20:36:53 UTC] Upgrade API - Session data: {"user_id":2,"username":"\ud14c\uc2a4\ud2b8\uc720\uc800","email":"testuser@example.com","role":"user","logged_in":true,"login_time":1767299813}
+[02-Jan-2026 20:32:33 Asia/Seoul] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 262144 bytes) in /var/www/webapp/kaibiz/config/bootstrap.php on line 72
+[02-Jan-2026 20:32:39 Asia/Seoul] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 262144 bytes) in /var/www/webapp/kaibiz/config/bootstrap.php on line 72
+[02-Jan-2026 20:33:27 Asia/Seoul] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 262144 bytes) in /var/www/webapp/kaibiz/config/bootstrap.php on line 72
+[02-Jan-2026 20:33:36 Asia/Seoul] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 262144 bytes) in /var/www/webapp/kaibiz/config/bootstrap.php on line 72
+[02-Jan-2026 20:55:39 Asia/Seoul] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 262144 bytes) in /var/www/webapp/kaibiz/config/bootstrap.php on line 72
+[02-Jan-2026 20:56:11 Asia/Seoul] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 262144 bytes) in /var/www/webapp/kaibiz/config/bootstrap.php on line 79
+[02-Jan-2026 20:56:29 Asia/Seoul] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 262144 bytes) in /var/www/webapp/kaibiz/config/bootstrap.php on line 85
+[02-Jan-2026 20:56:46 Asia/Seoul] Loading config file: app
+[02-Jan-2026 20:56:46 Asia/Seoul] Loading config file: database
+[02-Jan-2026 20:56:46 Asia/Seoul] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 262144 bytes) in /var/www/webapp/kaibiz/config/bootstrap.php on line 85
+[02-Jan-2026 20:57:28 Asia/Seoul] Loading config file: app
+[02-Jan-2026 20:57:34 Asia/Seoul] Loading config file: app
+[02-Jan-2026 20:57:35 Asia/Seoul] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 262144 bytes) in /var/www/webapp/kaibiz/config/bootstrap.php on line 85
+[02-Jan-2026 20:58:02 Asia/Seoul] Loading config file: app
+[02-Jan-2026 20:58:16 Asia/Seoul] Loading config file: app
+[02-Jan-2026 20:59:41 Asia/Seoul] Loading config file: app
+[02-Jan-2026 20:59:41 Asia/Seoul] Router initialized: METHOD=HEAD, URI=/, REQUEST_URI=/
+[02-Jan-2026 20:59:41 Asia/Seoul] Router dispatch: method=HEAD, uri=/, total_routes=62
+[02-Jan-2026 20:59:41 Asia/Seoul] Router: No match found for URI=/
+[02-Jan-2026 20:59:49 Asia/Seoul] Loading config file: app
+[02-Jan-2026 20:59:49 Asia/Seoul] Router initialized: METHOD=GET, URI=/, REQUEST_URI=/
+[02-Jan-2026 20:59:49 Asia/Seoul] Router dispatch: method=GET, uri=/, total_routes=62
+[02-Jan-2026 20:59:49 Asia/Seoul] Router matched: path=/, pattern=#^/$#
+[02-Jan-2026 20:59:49 Asia/Seoul] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 262144 bytes) in /var/www/webapp/kaibiz/config/bootstrap.php on line 85
+[02-Jan-2026 21:00:15 Asia/Seoul] Loading config file: app
+[02-Jan-2026 21:00:15 Asia/Seoul] Router initialized: METHOD=GET, URI=/, REQUEST_URI=/
+[02-Jan-2026 21:00:15 Asia/Seoul] Router dispatch: method=GET, uri=/, total_routes=62
+[02-Jan-2026 21:00:15 Asia/Seoul] Router matched: path=/, pattern=#^/$#
+[02-Jan-2026 21:06:59 Asia/Seoul] Loading config file: app

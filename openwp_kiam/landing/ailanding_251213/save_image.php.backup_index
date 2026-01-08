@@ -1,0 +1,132 @@
+<?php
+header("Content-Type: application/json; charset=utf-8");
+
+// 메모리 제한 증가
+ini_set('memory_limit', '512M');
+ini_set('pcre.backtrack_limit', '50000000');
+
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    http_response_code(405);
+    echo json_encode(["success" => false, "message" => "POST 요청만 허용"]);
+    exit;
+}
+
+$input = json_decode(file_get_contents("php://input"), true);
+
+if (!$input || !isset($input["imageData"]) || !isset($input["imageId"])) {
+    http_response_code(400);
+    echo json_encode(["success" => false, "message" => "필수 파라미터 부족"]);
+    exit;
+}
+
+$imageData = $input["imageData"];
+$imageId = $input["imageId"];
+
+// Base64에서 MIME 타입과 데이터 분리
+if (preg_match("/^data:([a-zA-Z0-9\/\-\+]+);base64,(.+)$/", $imageData, $matches)) {
+    $mimeType = $matches[1];
+    $base64Data = $matches[2];
+} else {
+    http_response_code(400);
+    echo json_encode(["success" => false, "message" => "잘못된 Base64 형식"]);
+    exit;
+}
+
+$mimeToExt = ["image/jpeg" => "jpg", "image/png" => "png", "image/gif" => "gif", "image/webp" => "webp"];
+$ext = $mimeToExt[$mimeType] ?? "jpg";
+
+$uploadDir = __DIR__ . "/img/";
+if (!is_dir($uploadDir)) {
+    mkdir($uploadDir, 0755, true);
+}
+
+$fileName = $imageId . "_" . time() . "." . $ext;
+$filePath = $uploadDir . $fileName;
+$fileUrl = "/landing/ailanding_251213/img/" . $fileName;
+
+$imageBytes = base64_decode($base64Data, true);
+if ($imageBytes === false) {
+    http_response_code(400);
+    echo json_encode(["success" => false, "message" => "Base64 디코드 실패"]);
+    exit;
+}
+
+if (!file_put_contents($filePath, $imageBytes)) {
+    http_response_code(500);
+    echo json_encode(["success" => false, "message" => "파일 저장 실패"]);
+    exit;
+}
+
+chmod($filePath, 0644);
+
+// 사용자 페이지(index.html) 업데이트
+$userPagePath = __DIR__ . "/index.html";
+$userPageUpdated = false;
+
+if (file_exists($userPagePath)) {
+    $content = file_get_contents($userPagePath);
+    
+    // data-image-id 위치 찾기
+    $searchStr = 'data-image-id="' . $imageId . '"';
+    $divPos = strpos($content, $searchStr);
+
+    if ($divPos !== false) {
+        // div 이후의 첫 번째 <img 태그 찾기
+        $imgStart = strpos($content, '<img', $divPos);
+        
+        if ($imgStart !== false) {
+            // src=" 시작 위치 찾기
+            $srcStart = strpos($content, 'src="', $imgStart);
+            
+            if ($srcStart !== false && $srcStart < $imgStart + 100) {
+                $srcStart += 5; // 'src="' 길이
+                
+                // src 값 끝 위치 찾기 (다음 " 찾기)
+                $srcEnd = strpos($content, '"', $srcStart);
+                
+                if ($srcEnd !== false) {
+                    // 새로운 콘텐츠 생성
+                    $newContent = substr($content, 0, $srcStart) . $fileUrl . substr($content, $srcEnd);
+                    
+                    // 파일 저장
+                    if (file_put_contents($userPagePath, $newContent) !== false) {
+                        $userPageUpdated = true;
+                    }
+                }
+            }
+        }
+    }
+
+    // instructor-image의 경우 background-image 업데이트
+    if ($imageId === "instructor-image" && !$userPageUpdated) {
+        $content = file_get_contents($userPagePath);
+        $searchStr = 'class="instructor-image"';
+        $pos = strpos($content, $searchStr);
+
+        if ($pos !== false) {
+            $urlStart = strpos($content, 'background-image: url(', $pos);
+            if ($urlStart !== false && $urlStart < $pos + 200) {
+                $urlStart += strlen('background-image: url(');
+                $urlEnd = strpos($content, ')', $urlStart);
+                if ($urlEnd !== false) {
+                    $newContent = substr($content, 0, $urlStart) . $fileUrl . substr($content, $urlEnd);
+                    if (file_put_contents($userPagePath, $newContent) !== false) {
+                        $userPageUpdated = true;
+                    }
+                }
+            }
+        }
+    }
+}
+
+echo json_encode([
+    "success" => true,
+    "message" => "이미지가 저장되었습니다",
+    "data" => [
+        "fileName" => $fileName,
+        "fileUrl" => $fileUrl,
+        "imageId" => $imageId,
+        "userPageUpdated" => $userPageUpdated
+    ]
+]);
+?>

@@ -1,0 +1,347 @@
+{
+    "timestamp": "2026-01-03 11:05:55",
+    "summary": {
+        "total": 30,
+        "pass": 30,
+        "fail": 0,
+        "success_rate": 100
+    },
+    "tests": [
+        {
+            "test": "정책사업 목록 조회",
+            "status": "pass",
+            "message": "전체 정책사업 3건 조회 성공",
+            "details": {
+                "total": "3"
+            }
+        },
+        {
+            "test": "활성 상태 정책사업 조회",
+            "status": "pass",
+            "message": "접수 중인 정책사업 3건 조회 성공",
+            "details": {
+                "total": "3"
+            }
+        },
+        {
+            "test": "정책사업 페이징 기능",
+            "status": "pass",
+            "message": "페이지 1 조회 성공 (3건)",
+            "details": {
+                "count": 3
+            }
+        },
+        {
+            "test": "키워드 검색 기능",
+            "status": "pass",
+            "message": "키워드 '지원' 검색 결과 3건",
+            "details": {
+                "total": "3"
+            }
+        },
+        {
+            "test": "카테고리 필터링 기능",
+            "status": "pass",
+            "message": "카테고리별 정책사업 집계 성공 (0개 카테고리)",
+            "details": {
+                "count": 0
+            }
+        },
+        {
+            "test": "마감 임박 정책사업 정렬",
+            "status": "pass",
+            "message": "마감 임박 정책사업 조회 성공 (3건)",
+            "details": {
+                "count": 3
+            }
+        },
+        {
+            "test": "정책사업 상세 정보 조회",
+            "status": "pass",
+            "message": "정책사업 ID 1 상세 정보 조회 성공",
+            "details": {
+                "id": "1",
+                "title": "AI 스타트업 육성 프로그램 2026",
+                "has_description": true
+            }
+        },
+        {
+            "test": "정책사업 AI 분석 결과 조회",
+            "status": "pass",
+            "message": "AI 분석 결과 없음 (미분석)",
+            "details": {
+                "policy_id": "1",
+                "has_analysis": false,
+                "relevance_score": null
+            }
+        },
+        {
+            "test": "정책사업 조회수 증가 기능",
+            "status": "pass",
+            "message": "조회수 증가 성공 (4 → 5)",
+            "details": {
+                "old": "4",
+                "new": "5"
+            }
+        },
+        {
+            "test": "핀매칭 신청 폼 필수 필드 검증",
+            "status": "pass",
+            "message": "모든 필수 필드 존재 확인 (9개)",
+            "details": {
+                "required": 9,
+                "missing": 0
+            }
+        },
+        {
+            "test": "핀매칭 신청 데이터 삽입",
+            "status": "pass",
+            "message": "핀매칭 신청 삽입 성공 (ID: 6)",
+            "details": {
+                "inserted_id": "6"
+            }
+        },
+        {
+            "test": "핀매칭 신청 내역 조회",
+            "status": "pass",
+            "message": "핀매칭 신청 내역 1건 조회 성공",
+            "details": {
+                "total": "1"
+            }
+        },
+        {
+            "test": "정책 소스 목록 조회",
+            "status": "pass",
+            "message": "정책 소스 4개 조회 성공",
+            "details": {
+                "count": 4,
+                "sources": [
+                    {
+                        "id": "2",
+                        "name": "K-Startup",
+                        "type": "crawling",
+                        "url": "https:\/\/www.k-startup.go.kr\/",
+                        "config": null,
+                        "keywords": "[\"창업지원\", \"스타트업\", \"지원사업\"]",
+                        "is_active": "1",
+                        "collect_interval": "86400",
+                        "last_collected_at": null,
+                        "success_count": "0",
+                        "fail_count": "0",
+                        "created_at": "2026-01-03 19:09:55",
+                        "updated_at": "2026-01-03 19:09:55"
+                    },
+                    {
+                        "id": "3",
+                        "name": "NIPA (정보통신산업진흥원)",
+                        "type": "crawling",
+                        "url": "https:\/\/www.nipa.kr\/",
+                        "config": null,
+                        "keywords": "[\"ICT\", \"AI\", \"정보통신\", \"지원사업\"]",
+                        "is_active": "1",
+                        "collect_interval": "86400",
+                        "last_collected_at": null,
+                        "success_count": "0",
+                        "fail_count": "0",
+                        "created_at": "2026-01-03 19:09:55",
+                        "updated_at": "2026-01-03 19:09:55"
+                    },
+                    {
+                        "id": "4",
+                        "name": "정부24",
+                        "type": "search",
+                        "url": "https:\/\/www.gov.kr\/",
+                        "config": null,
+                        "keywords": "[\"사업공고\", \"지원사업\"]",
+                        "is_active": "1",
+                        "collect_interval": "86400",
+                        "last_collected_at": null,
+                        "success_count": "0",
+                        "fail_count": "0",
+                        "created_at": "2026-01-03 19:09:55",
+                        "updated_at": "2026-01-03 19:09:55"
+                    },
+                    {
+                        "id": "1",
+                        "name": "중소벤처기업부",
+                        "type": "crawling",
+                        "url": "https:\/\/www.mss.go.kr\/",
+                        "config": null,
+                        "keywords": "[\"중소기업\", \"벤처기업\", \"지원사업\", \"R&D\"]",
+                        "is_active": "1",
+                        "collect_interval": "86400",
+                        "last_collected_at": null,
+                        "success_count": "0",
+                        "fail_count": "0",
+                        "created_at": "2026-01-03 19:09:55",
+                        "updated_at": "2026-01-03 19:09:55"
+                    }
+                ]
+            }
+        },
+        {
+            "test": "정책 소스 활성화 상태 확인",
+            "status": "pass",
+            "message": "활성 소스: 4개, 비활성 소스: 0개",
+            "details": {
+                "active": "4",
+                "inactive": 0
+            }
+        },
+        {
+            "test": "정책 소스 수집 타입 분포",
+            "status": "pass",
+            "message": "수집 타입별 분포 조회 성공 (2개 타입)",
+            "details": {
+                "types": [
+                    {
+                        "type": "crawling",
+                        "count": "3"
+                    },
+                    {
+                        "type": "search",
+                        "count": "1"
+                    }
+                ]
+            }
+        },
+        {
+            "test": "수집 데이터 목록 조회",
+            "status": "pass",
+            "message": "수집 데이터 2건 조회 성공",
+            "details": {
+                "total": "2"
+            }
+        },
+        {
+            "test": "수집 데이터 상태별 통계",
+            "status": "pass",
+            "message": "상태별 수집 데이터 집계 성공 (1개 상태)",
+            "details": {
+                "statuses": [
+                    {
+                        "status": "pending",
+                        "count": "2"
+                    }
+                ]
+            }
+        },
+        {
+            "test": "중복 데이터 확인 (URL Hash)",
+            "status": "pass",
+            "message": "중복 데이터 0건 발견",
+            "details": {
+                "duplicates": 0
+            }
+        },
+        {
+            "test": "AI 분석 결과 목록 조회",
+            "status": "pass",
+            "message": "AI 분석 결과 0건 조회 성공",
+            "details": {
+                "total": "0"
+            }
+        },
+        {
+            "test": "AI 분석 관련성 점수 통계",
+            "status": "pass",
+            "message": "AI 분석 통계: 평균 점수 0점, 관련 정책 건",
+            "details": {
+                "total": "0",
+                "avg_score": null,
+                "min_score": null,
+                "max_score": null,
+                "relevant_count": null
+            }
+        },
+        {
+            "test": "AI 모델별 사용 통계",
+            "status": "pass",
+            "message": "AI 모델 사용 통계 조회 성공 (0개 모델)",
+            "details": {
+                "models": []
+            }
+        },
+        {
+            "test": "핀매칭 신청 목록 조회",
+            "status": "pass",
+            "message": "핀매칭 신청 1건 조회 성공",
+            "details": {
+                "count": 1
+            }
+        },
+        {
+            "test": "핀매칭 신청 상태별 통계",
+            "status": "pass",
+            "message": "상태별 신청 통계 조회 성공 (1개 상태)",
+            "details": {
+                "statuses": [
+                    {
+                        "status": "active",
+                        "count": "1"
+                    }
+                ]
+            }
+        },
+        {
+            "test": "핀매칭 결과 통계",
+            "status": "pass",
+            "message": "핀매칭 결과 0건, 평균 점수 0점",
+            "details": {
+                "total_results": "0",
+                "avg_score": null,
+                "sent_count": "0",
+                "viewed_count": "0"
+            }
+        },
+        {
+            "test": "정책 소스 로드 기능",
+            "status": "pass",
+            "message": "활성 정책 소스 4개 로드 성공",
+            "details": {
+                "count": 4
+            }
+        },
+        {
+            "test": "수집 로그 기록 기능",
+            "status": "pass",
+            "message": "수집 로그 없음 (첫 실행 전)",
+            "details": false
+        },
+        {
+            "test": "AI Analyzer 서비스 확인",
+            "status": "pass",
+            "message": "DeepSeek API 설정 완료",
+            "details": {
+                "api_key_exists": true,
+                "api_url_exists": true
+            }
+        },
+        {
+            "test": "대기 중인 AI 분석 데이터 확인",
+            "status": "pass",
+            "message": "대기 중인 분석 데이터 2건",
+            "details": {
+                "pending_count": "2"
+            }
+        },
+        {
+            "test": "활성 핀매칭 신청 확인",
+            "status": "pass",
+            "message": "활성 핀매칭 신청 1건",
+            "details": {
+                "active_count": "1"
+            }
+        },
+        {
+            "test": "SMS 로그 기록 확인",
+            "status": "pass",
+            "message": "SMS 로그 총 0건 (발송 성공: , 실패: )",
+            "details": {
+                "total": "0",
+                "sent_count": null,
+                "failed_count": null
+            }
+        }
+    ]
+}

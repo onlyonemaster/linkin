@@ -1,0 +1,5 @@
+PHP Warning:  require_once(/var/www/webapp/kaibiz/bin/../vendor/autoload.php): Failed to open stream: No such file or directory in /var/www/webapp/kaibiz/bin/collect-all-v2.php on line 20
+PHP Fatal error:  Uncaught Error: Failed opening required '/var/www/webapp/kaibiz/bin/../vendor/autoload.php' (include_path='.:/usr/share/pear:/usr/share/php') in /var/www/webapp/kaibiz/bin/collect-all-v2.php:20
+Stack trace:
+#0 {main}
+  thrown in /var/www/webapp/kaibiz/bin/collect-all-v2.php on line 20

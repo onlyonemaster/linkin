@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script>
+window.handleImageUpload = async function(event, imageId) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    if (!file.type.startsWith("image/")) {
+        alert("이미지 파일만 업로드 가능합니다.");
+        return;
+    }
+    
+    const fileSizeMB = file.size / 1024 / 1024;
+    if (fileSizeMB > 10) {
+        alert("파일이 너무 큽니다. 최대 10MB까지 업로드 가능합니다.");
+        return;
+    }
+    
+    const container = document.querySelector("[data-image-id=\"" + imageId + "\"]");
+    if (!container) return;
+    
+    const overlay = container.querySelector(".image-upload-overlay p");
+    const originalText = overlay ? overlay.textContent : "";
+    if (overlay) overlay.textContent = "업로드 중...";
+    
+    try {
+        console.log("이미지 업로드 시작:", file.name, "섹션:", imageId);
+        
+        const formData = new FormData();
+        formData.append("image", file);
+        formData.append("section_id", imageId);
+        formData.append("alt_text", "");
+        
+        const response = await fetch("/landing/aimaker/upload", {
+            method: "POST",
+            body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            console.log("이미지 업로드 성공:", data.data);
+            
+            const imageUrl = 'https://openwp.kiam.kr' + data.data.url;
+            const img = container.querySelector("img");
+            if (img) {
+                img.src = imageUrl;
+                img.style.display = "block";
+            }
+            
+            const overlay = container.querySelector(".image-upload-overlay");
+            if (overlay) {
+                overlay.style.display = "none";
+            }
+            
+            alert("이미지가 성공적으로 업로드되었습니다!");
+        } else {
+            throw new Error(data.error || "업로드 실패");
+        }
+    } catch (error) {
+        console.error("이미지 업로드 오류:", error);
+        alert("업로드 중 오류가 발생했습니다: " + error.message);
+        if (overlay) overlay.textContent = originalText;
+    }
+};
+</script>
+
+    
+
+    
+
+
+    
+    <meta charset="UTF-8">
+    <title>이미지 업로드 테스트</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="file"],
+        input[type="text"],
+        button {
+            padding: 10px;
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #preview {
+            max-width: 300px;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        #response {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+    <script>
+        // handleImageUpload를 서버 업로드 버전으로 정의
+</head>
+<body>
+    <h1>이미지 업로드 테스트</h1>
+    
+    <form id="uploadForm">
+        <div class="form-group">
+            <label for="image">이미지 파일:</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="sectionId">섹션 ID:</label>
+            <input type="text" id="sectionId" name="section_id" value="test-section" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="altText">대체 텍스트:</label>
+            <input type="text" id="altText" name="alt_text" value="테스트 이미지" required>
+        </div>
+        
+        <button type="submit">업로드</button>
+    </form>
+    
+    <div id="preview"></div>
+    <div id="response"></div>
+
+    <script>
+        document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const imageInput = document.getElementById('image');
+            const sectionIdInput = document.getElementById('sectionId');
+            const altTextInput = document.getElementById('altText');
+            const previewDiv = document.getElementById('preview');
+            const responseDiv = document.getElementById('response');
+            
+            // 미리보기 표시
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewDiv.innerHTML = '<img src="' + e.target.result + '" style="max-width: 100%;">';
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+            
+            // FormData 생성
+            const formData = new FormData();
+            formData.append('image', imageInput.files[0]);
+            formData.append('section_id', sectionIdInput.value);
+            formData.append('alt_text', altTextInput.value);
+            
+            try {
+                responseDiv.textContent = '업로드 중...';
+                
+                const response = await fetch('/landing/aimaker/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                responseDiv.textContent = JSON.stringify(result, null, 2);
+                
+                if (result.success) {
+                    alert('업로드 성공!\n\n서버 URL: ' + result.data.url);
+                }
+            } catch (error) {
+                responseDiv.textContent = '오류: ' + error.message;
+            }
+        });
+    </script>
+</body>
+</html>

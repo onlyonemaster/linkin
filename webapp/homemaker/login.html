@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자 로그인 - AI 코딩 맞춤형 교육</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-background);
+            padding: var(--space-6);
+        }
+        
+        .login-box {
+            background: var(--background-3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-12);
+            max-width: 450px;
+            width: 100%;
+            box-shadow: var(--shadow-2xl);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: var(--space-10);
+        }
+        
+        .login-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-6);
+            font-size: 40px;
+        }
+        
+        .login-header h1 {
+            font-size: var(--text-3xl);
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .login-header p {
+            color: var(--text-secondary);
+            font-size: var(--text-base);
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+        
+        .form-group label {
+            font-weight: var(--font-medium);
+            color: var(--text-primary);
+            font-size: var(--text-base);
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-wrapper i {
+            position: absolute;
+            left: var(--space-4);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: var(--text-lg);
+        }
+        
+        .form-group input {
+            background: var(--background-4);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: var(--space-4) var(--space-5) var(--space-4) var(--space-12);
+            font-size: var(--text-base);
+            color: var(--text-primary);
+            font-family: var(--font-primary);
+            transition: var(--transition);
+            width: 100%;
+        }
+        
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--background-3);
+            box-shadow: 0 0 0 3px rgba(255,107,53,0.1);
+        }
+        
+        .login-button {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: var(--space-5);
+            font-size: var(--text-lg);
+            font-weight: var(--font-bold);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-primary);
+            margin-top: var(--space-4);
+        }
+        
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-primary-lg);
+        }
+        
+        .login-button:active {
+            transform: translateY(0);
+        }
+        
+        .login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .error-message {
+            background: rgba(255,107,107,0.1);
+            border: 1px solid var(--danger);
+            border-radius: var(--radius-md);
+            padding: var(--space-4);
+            color: var(--danger);
+            font-size: var(--text-sm);
+            display: none;
+            align-items: center;
+            gap: var(--space-3);
+        }
+        
+        .error-message.show {
+            display: flex;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: var(--space-8);
+        }
+        
+        .back-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: var(--text-base);
+            transition: var(--transition);
+        }
+        
+        .back-link a:hover {
+            color: var(--primary-light);
+        }
+        
+        .demo-info {
+            background: rgba(255,193,7,0.1);
+            border: 1px solid rgba(255,193,7,0.3);
+            border-radius: var(--radius-md);
+            padding: var(--space-4);
+            margin-top: var(--space-6);
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+        
+        .demo-info strong {
+            color: var(--warning);
+            display: block;
+            margin-bottom: var(--space-2);
+        }
+        
+        .demo-credentials {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1);
+            font-family: monospace;
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="login-icon">🔐</div>
+                <h1>관리자 로그인</h1>
+                <p>AI 코딩 맞춤형 교육 관리 시스템</p>
+            </div>
+            
+            <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorText"></span>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">아이디</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            placeholder="관리자 아이디 입력" 
+                            required
+                            autocomplete="username"
+                        >
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">비밀번호</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="비밀번호 입력" 
+                            required
+                            autocomplete="current-password"
+                        >
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-button" id="loginButton">
+                    <i class="fas fa-sign-in-alt"></i> 로그인
+                </button>
+            </form>
+            
+            <!-- 데모 계정 정보 -->
+            <div class="demo-info">
+                <strong>🎯 데모 계정 정보</strong>
+                <div class="demo-credentials">
+                    <span>아이디: admin</span>
+                    <span>비밀번호: admin2025!</span>
+                </div>
+            </div>
+            
+            <div class="back-link">
+                <a href="index.html">
+                    <i class="fas fa-arrow-left"></i> 메인 페이지로 돌아가기
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 관리자 계정 정보 (실제 운영 시에는 서버에서 관리해야 합니다)
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'admin2025!'
+        };
+        
+        // 로그인 폼 제출 처리
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            const loginButton = document.getElementById('loginButton');
+            
+            // 에러 메시지 숨기기
+            errorMessage.classList.remove('show');
+            
+            // 버튼 비활성화
+            loginButton.disabled = true;
+            loginButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 로그인 중...';
+            
+            // 로그인 처리 - API 호출
+            const apiUrl = window.API_CONFIG 
+                ? `${window.API_CONFIG.API_BASE_URL}/auth/login`
+                : '/homemaker/api/auth/login';
+                
+            fetch(apiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('로그인 실패');
+                }
+                return response.json();
+            })
+            .then(data => {
+                // 로그인 성공
+                sessionStorage.setItem('homemakerAdminAuth', 'true');
+                sessionStorage.setItem('homemakerAdminUsername', username);
+                sessionStorage.setItem('homemakerLoginTime', new Date().getTime());
+                sessionStorage.setItem('homemakerAdminToken', data.token);
+                
+                // 관리자 페이지로 리다이렉트
+                window.location.href = 'admin.html';
+            })
+            .catch(error => {
+                // 로그인 실패
+                errorText.textContent = '아이디 또는 비밀번호가 올바르지 않습니다.';
+                errorMessage.classList.add('show');
+                
+                // 버튼 복구
+                loginButton.disabled = false;
+                loginButton.innerHTML = '<i class="fas fa-sign-in-alt"></i> 로그인';
+                
+                // 비밀번호 필드 초기화
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+            });
+        });
+        
+        // Enter 키 처리
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+            }
+        });
+        
+        // 이미 로그인된 경우 관리자 페이지로 리다이렉트
+        if (sessionStorage.getItem('homemakerAdminAuth') === 'true') {
+            window.location.href = 'admin.html';
+        }
+    </script>
+</body>
+</html>

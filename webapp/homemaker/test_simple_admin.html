@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>간단한 관리자 테스트</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .success { color: green; padding: 10px; background: #d4edda; border-radius: 4px; margin: 10px 0; }
+        .error { color: red; padding: 10px; background: #f8d7da; border-radius: 4px; margin: 10px 0; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>관리자 데이터 확인 테스트</h1>
+    <div id="result">로딩 중...</div>
+    
+    <script src="js/config.js"></script>
+    <script>
+        async function test() {
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                // 간단한 API 호출 (sort 파라미터 없이)
+                const apiUrl = window.API_CONFIG 
+                    ? `${window.API_CONFIG.API_BASE_URL}/tables/applications?limit=10`
+                    : '/api/tables/applications?limit=10';
+                
+                resultDiv.innerHTML = `<p>API 호출: ${apiUrl}</p>`;
+                
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            ✅ 데이터 로드 성공!<br>
+                            총 ${data.total}개의 신청 중 최근 ${data.data.length}개 표시
+                        </div>
+                        <table>
+                            <tr>
+                                <th>#</th><th>이름</th><th>이메일</th><th>전화번호</th><th>신청일시</th>
+                            </tr>
+                            ${data.data.map((item, i) => `
+                                <tr>
+                                    <td>${i+1}</td>
+                                    <td>${item.name}</td>
+                                    <td>${item.email}</td>
+                                    <td>${item.phone}</td>
+                                    <td>${new Date(item.created_at).toLocaleString('ko-KR')}</td>
+                                </tr>
+                            `).join('')}
+                        </table>
+                    `;
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">❌ 오류: ${error.message}</div>
+                `;
+            }
+        }
+        
+        test();
+    </script>
+</body>
+</html>
