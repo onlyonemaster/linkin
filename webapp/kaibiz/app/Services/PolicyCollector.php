@@ -121,7 +121,8 @@ class PolicyCollector
     private function crawlWebsite(array $source): array
     {
         $items = [];
-        $url = $source['url'];
+        // policy_list_url이 있으면 우선 사용, 없으면 url 사용
+        $url = !empty($source['policy_list_url']) ? $source['policy_list_url'] : $source['url'];
         $keywords = json_decode($source['keywords'] ?? '[]', true);
 
         // HTML 가져오기

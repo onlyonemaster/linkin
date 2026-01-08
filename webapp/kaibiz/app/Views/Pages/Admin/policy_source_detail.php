@@ -59,14 +59,32 @@
                         </div>
                         
                         <div class="col-12">
-                            <label class="text-muted small">URL</label>
+                            <label class="text-muted small">메인 URL</label>
                             <p class="text-white mb-0">
                                 <a href="<?= htmlspecialchars($source['url']) ?>" target="_blank" class="text-primary">
-                                    <?= htmlspecialchars($source['url']) ?>
+                                    🏠 <?= htmlspecialchars($source['url']) ?>
                                     <i class="bi bi-box-arrow-up-right"></i>
                                 </a>
                             </p>
                         </div>
+                        
+                        <?php if (!empty($source['policy_list_url'])): ?>
+                        <div class="col-12">
+                            <label class="text-muted small">정책 리스트 페이지 URL <span class="badge bg-info">AI 수집용</span></label>
+                            <p class="text-white mb-0">
+                                <a href="<?= htmlspecialchars($source['policy_list_url']) ?>" target="_blank" class="text-success">
+                                    📋 <?= htmlspecialchars($source['policy_list_url']) ?>
+                                    <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                            </p>
+                            <?php if (!empty($source['list_url_found_at']) && !empty($source['list_url_confidence'])): ?>
+                            <small class="text-muted">
+                                발견일: <?= date('Y-m-d H:i', strtotime($source['list_url_found_at'])) ?> | 
+                                신뢰도: <?= $source['list_url_confidence'] ?>%
+                            </small>
+                            <?php endif; ?>
+                        </div>
+                        <?php endif; ?>
                         
                         <div class="col-md-6">
                             <label class="text-muted small">상태</label>
