@@ -54,8 +54,14 @@ $router->get('/member/password/reset', 'MemberController@resetPasswordForm');
 $router->post('/member/password/reset', 'MemberController@resetPassword');
 
 // ============================================
-// 📋 정책사업
+// 📋 정책사업 (크롤링 데이터 기반 - v3.0)
 // ============================================
+$router->get('/policies', 'PolicyController@index');
+$router->get('/policies/list', 'PolicyController@list');
+$router->get('/policies/{id}', 'PolicyController@detail');
+$router->get('/api/policies/{id}/url', 'PolicyController@getOriginalUrl');
+
+// 레거시 라우트 (호환성)
 $router->get('/policy', 'PolicyController@index');
 $router->get('/policy/list', 'PolicyController@list');
 $router->get('/policy/apply', 'PolicyController@applyList'); // 신청 가능한 정책사업 목록
