@@ -183,6 +183,30 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/community">커뮤니티</a>
                     </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-trophy"></i> AI vs CEO
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/battle"><i class="bi bi-house"></i> 메인</a></li>
+                            <li><a class="dropdown-item" href="/battle/submit"><i class="bi bi-pencil-square"></i> 전략 제출</a></li>
+                            <li><a class="dropdown-item" href="/battle/vote"><i class="bi bi-hand-thumbs-up"></i> 투표하기</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/battle/leaderboard"><i class="bi bi-bar-chart"></i> 리더보드</a></li>
+                            <li><a class="dropdown-item" href="/battle/my-stats"><i class="bi bi-graph-up"></i> 내 전적</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-headset"></i> 고객지원
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/support/inquiry"><i class="bi bi-question-circle"></i> 문의하기</a></li>
+                            <li><a class="dropdown-item" href="/support/faq"><i class="bi bi-info-circle"></i> FAQ</a></li>
+                            <li><a class="dropdown-item" href="/support/notices"><i class="bi bi-megaphone"></i> 공지사항</a></li>
+                            <li><a class="dropdown-item" href="/support/jobs"><i class="bi bi-briefcase"></i> 채용</a></li>
+                        </ul>
+                    </li>
                     
                     <?php if ($currentUser): ?>
                         <li class="nav-item dropdown">
