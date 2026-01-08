@@ -283,6 +283,10 @@ $router->post('/admin/policy-sources/{id}/toggle', 'AdminController@policySource
 $router->post('/admin/policy-sources/{id}/collect', 'AdminController@policySourceCollect');
 $router->post('/admin/policy-sources/{id}/delete', 'AdminController@policySourceDelete');
 
+// 전체 소스 대상 작업
+$router->post('/admin/policy-sources/find-all-list-urls', 'AdminController@findAllListUrls');
+$router->post('/admin/policy-sources/collect-samples', 'AdminController@collectSamples');
+
 $router->get('/admin/policy-collection', 'AdminController@policyCollection');
 $router->get('/admin/policy-collection/{id}', 'AdminController@policyCollectionDetail');
 $router->post('/admin/policy-collection/{id}/analyze', 'AdminController@policyCollectionAnalyze');

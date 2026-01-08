@@ -14,6 +14,12 @@
                     <p class="text-muted">자동 수집할 정책사업 소스를 관리합니다</p>
                 </div>
                 <div>
+                    <button onclick="findAllListUrls()" class="btn btn-info me-2">
+                        <i class="bi bi-search"></i> 리스트 URL 자동 발견
+                    </button>
+                    <button onclick="collectSamples()" class="btn btn-success me-2">
+                        <i class="bi bi-download"></i> 샘플 수집 (각 3개)
+                    </button>
                     <a href="/admin/policy-sources/create" class="btn btn-primary">
                         <i class="bi bi-plus-circle"></i> 소스 추가
                     </a>
@@ -257,6 +263,104 @@ function collectSource(sourceId) {
     .catch(err => {
         console.error(err);
         alert('오류가 발생했습니다');
+    });
+}
+
+// 모든 소스의 리스트 URL 자동 발견
+function findAllListUrls() {
+    if (!confirm('모든 소스에서 정책사업 리스트 URL을 자동으로 찾습니다.\n\n이 작업은 몇 분이 소요될 수 있습니다.\n진행하시겠습니까?')) {
+        return;
+    }
+    
+    // 로딩 표시
+    const originalText = event.target.innerHTML;
+    event.target.disabled = true;
+    event.target.innerHTML = '<i class="bi bi-hourglass-split"></i> 처리중...';
+    
+    fetch('/admin/policy-sources/find-all-list-urls', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': '<?= $_SESSION['csrf_token'] ?? '' ?>'
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        event.target.disabled = false;
+        event.target.innerHTML = originalText;
+        
+        if (data.success) {
+            let message = data.message + '\n\n';
+            if (data.data && data.data.details) {
+                message += '상세 결과:\n';
+                data.data.details.forEach(item => {
+                    if (item.status === 'found') {
+                        message += `✅ ${item.name}: ${item.url} (신뢰도 ${item.confidence}%)\n`;
+                    } else {
+                        message += `❌ ${item.name}: 실패\n`;
+                    }
+                });
+            }
+            alert(message);
+            location.reload();
+        } else {
+            alert('오류: ' + data.message);
+        }
+    })
+    .catch(err => {
+        event.target.disabled = false;
+        event.target.innerHTML = originalText;
+        console.error(err);
+        alert('오류가 발생했습니다: ' + err.message);
+    });
+}
+
+// 샘플 수집 (각 소스별 3개)
+function collectSamples() {
+    if (!confirm('모든 활성 소스에서 샘플을 수집합니다 (각 소스당 3개).\n\n이 작업은 10-15분이 소요될 수 있습니다.\n진행하시겠습니까?')) {
+        return;
+    }
+    
+    // 로딩 표시
+    const originalText = event.target.innerHTML;
+    event.target.disabled = true;
+    event.target.innerHTML = '<i class="bi bi-hourglass-split"></i> 수집중...';
+    
+    fetch('/admin/policy-sources/collect-samples', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': '<?= $_SESSION['csrf_token'] ?? '' ?>'
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        event.target.disabled = false;
+        event.target.innerHTML = originalText;
+        
+        if (data.success) {
+            let message = data.message + '\n\n';
+            if (data.data && data.data.details) {
+                message += '소스별 수집 결과:\n';
+                data.data.details.forEach(item => {
+                    if (item.status === 'success') {
+                        message += `✅ ${item.source_name}: 발견 ${item.found}개, 신규 ${item.new}개, 중복 ${item.duplicate}개\n`;
+                    } else {
+                        message += `❌ ${item.source_name}: ${item.error || '실패'}\n`;
+                    }
+                });
+            }
+            alert(message);
+            location.reload();
+        } else {
+            alert('오류: ' + data.message);
+        }
+    })
+    .catch(err => {
+        event.target.disabled = false;
+        event.target.innerHTML = originalText;
+        console.error(err);
+        alert('오류가 발생했습니다: ' + err.message);
     });
 }
 </script>

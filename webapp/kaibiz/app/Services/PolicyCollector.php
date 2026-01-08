@@ -154,7 +154,12 @@ class PolicyCollector
             }
         }
 
-        return array_slice($items, 0, 50);  // 최대 50개로 제한
+        // 샘플 모드인 경우 제한
+        $limit = isset($source['sample_mode']) && $source['sample_mode'] 
+            ? ($source['sample_limit'] ?? 3) 
+            : 50;
+        
+        return array_slice($items, 0, $limit);
     }
 
     /**

@@ -901,6 +901,180 @@ class AdminController extends BaseController {
     }
     
     /**
+     * 모든 소스의 리스트 URL 자동 발견
+     * POST /admin/policy-sources/find-all-list-urls
+     */
+    public function findAllListUrls(): void {
+        $this->requireAdmin();
+        
+        set_time_limit(600); // 10분
+        
+        try {
+            // 리스트 URL이 없는 활성 소스 조회
+            $sources = $this->db->table('policy_sources')
+                ->whereRaw("(policy_list_url IS NULL OR policy_list_url = '')")
+                ->where('is_active', 1)
+                ->get();
+            
+            if (empty($sources)) {
+                $this->json([
+                    'success' => true,
+                    'message' => '모든 활성 소스에 리스트 URL이 설정되어 있습니다',
+                    'found' => 0,
+                    'failed' => 0
+                ]);
+                return;
+            }
+            
+            $config = new \App\Services\ConfigLoader();
+            $crawler = new \App\Services\ContentCrawler($config);
+            $finder = new \App\Services\PolicyListFinder($config, $crawler);
+            
+            $results = [
+                'total' => count($sources),
+                'found' => 0,
+                'failed' => 0,
+                'details' => []
+            ];
+            
+            foreach ($sources as $source) {
+                try {
+                    $result = $finder->findPolicyListPage($source);
+                    
+                    if ($result && $result['url']) {
+                        // DB 업데이트
+                        $this->db->table('policy_sources')
+                            ->where('id', $source['id'])
+                            ->update([
+                                'policy_list_url' => $result['url'],
+                                'list_url_found_at' => date('Y-m-d H:i:s'),
+                                'list_url_confidence' => $result['confidence'] ?? 70
+                            ]);
+                        
+                        $results['found']++;
+                        $results['details'][] = [
+                            'name' => $source['name'],
+                            'url' => $result['url'],
+                            'confidence' => $result['confidence'] ?? 70,
+                            'status' => 'found'
+                        ];
+                        
+                        $this->logActivity('find_list_url', 'policy_source', $source['id'],
+                            "리스트 URL 발견: {$result['url']} (신뢰도: {$result['confidence']}%)");
+                    } else {
+                        $results['failed']++;
+                        $results['details'][] = [
+                            'name' => $source['name'],
+                            'status' => 'failed'
+                        ];
+                    }
+                    
+                    // API 제한 방지
+                    sleep(2);
+                    
+                } catch (\Exception $e) {
+                    $results['failed']++;
+                    $results['details'][] = [
+                        'name' => $source['name'],
+                        'status' => 'error',
+                        'error' => $e->getMessage()
+                    ];
+                }
+            }
+            
+            $this->json([
+                'success' => true,
+                'message' => "리스트 URL 발견 완료: 성공 {$results['found']}개, 실패 {$results['failed']}개",
+                'data' => $results
+            ]);
+            
+        } catch (\Exception $e) {
+            $this->json([
+                'success' => false,
+                'message' => '리스트 URL 발견 중 오류: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+    
+    /**
+     * 샘플 수집 (각 소스별 3개)
+     * POST /admin/policy-sources/collect-samples
+     */
+    public function collectSamples(): void {
+        $this->requireAdmin();
+        
+        set_time_limit(900); // 15분
+        
+        try {
+            // 활성 소스 중 리스트 URL이 있는 것만
+            $sources = $this->db->table('policy_sources')
+                ->whereRaw("policy_list_url IS NOT NULL AND policy_list_url != ''")
+                ->where('is_active', 1)
+                ->orderBy('id')
+                ->get();
+            
+            if (empty($sources)) {
+                $this->json([
+                    'success' => false,
+                    'message' => '수집 가능한 소스가 없습니다'
+                ]);
+                return;
+            }
+            
+            $collector = new \App\Services\PolicyCollector();
+            
+            $results = [
+                'total_sources' => count($sources),
+                'total_collected' => 0,
+                'total_duplicates' => 0,
+                'details' => []
+            ];
+            
+            foreach ($sources as $source) {
+                try {
+                    // 샘플 3개만 수집하도록 제한
+                    $source['sample_mode'] = true;
+                    $source['sample_limit'] = 3;
+                    
+                    $result = $collector->collectFromSource($source);
+                    
+                    $results['total_collected'] += $result['items_new'];
+                    $results['total_duplicates'] += $result['items_duplicate'];
+                    $results['details'][] = [
+                        'source_name' => $source['name'],
+                        'found' => $result['items_found'],
+                        'new' => $result['items_new'],
+                        'duplicate' => $result['items_duplicate'],
+                        'status' => $result['status']
+                    ];
+                    
+                    // API 제한 방지
+                    sleep(1);
+                    
+                } catch (\Exception $e) {
+                    $results['details'][] = [
+                        'source_name' => $source['name'],
+                        'status' => 'error',
+                        'error' => $e->getMessage()
+                    ];
+                }
+            }
+            
+            $this->json([
+                'success' => true,
+                'message' => "샘플 수집 완료: 총 {$results['total_collected']}개 수집, {$results['total_duplicates']}개 중복",
+                'data' => $results
+            ]);
+            
+        } catch (\Exception $e) {
+            $this->json([
+                'success' => false,
+                'message' => '샘플 수집 중 오류: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+    
+    /**
      * 수집 데이터 목록
      */
     public function policyCollection(): void {
