@@ -1,6 +1,4 @@
 <?php
-$pageTitle = '채용 - K-AIBA';
-ob_start();
 ?>
 <div class="jobs-page">
     <div class="page-header">
@@ -108,4 +106,4 @@ ob_start();
 .job-card .card-title a { color: #333; text-decoration: none; }
 .job-card .card-title a:hover { color: #667eea; }
 </style>
-<?php $content = ob_get_clean(); require_once __DIR__ . '/../../Layouts/default.php'; ?>
+

@@ -9,8 +9,6 @@
  * @date       2026-01-08
  */
 
-$pageTitle = 'FAQ - K-AIBA 고객지원';
-ob_start();
 ?>
 
 <div class="faq-page">
@@ -304,6 +302,4 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <?php
-$content = ob_get_clean();
-require_once __DIR__ . '/../../Layouts/default.php';
 ?>

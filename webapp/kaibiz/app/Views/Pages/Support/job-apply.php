@@ -1,6 +1,4 @@
 <?php
-$pageTitle = '지원하기 - ' . htmlspecialchars($job['title']);
-ob_start();
 ?>
 <div class="job-apply-page"><div class="container py-5">
 <h2 class="mb-4"><i class="fas fa-paper-plane"></i> 입사 지원</h2>
@@ -63,4 +61,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-<?php $content = ob_get_clean(); require_once __DIR__ . '/../../Layouts/default.php'; ?>
+

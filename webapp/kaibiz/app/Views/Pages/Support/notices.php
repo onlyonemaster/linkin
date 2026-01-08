@@ -2,8 +2,6 @@
 /**
  * 공지사항 목록 페이지
  */
-$pageTitle = '공지사항 - K-AIBA';
-ob_start();
 ?>
 <div class="notices-page">
     <div class="page-header">
@@ -96,4 +94,4 @@ ob_start();
 .notice-card .card-title a { color: #333; text-decoration: none; }
 .notice-card .card-title a:hover { color: #667eea; }
 </style>
-<?php $content = ob_get_clean(); require_once __DIR__ . '/../../Layouts/default.php'; ?>
+

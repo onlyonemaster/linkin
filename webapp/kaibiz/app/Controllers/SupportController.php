@@ -16,7 +16,7 @@ use App\Services\FAQService;
 use App\Services\NoticeService;
 use App\Services\JobService;
 
-class SupportController
+class SupportController extends BaseController
 {
     private InquiryService $inquiryService;
     private FAQService $faqService;
@@ -58,7 +58,12 @@ class SupportController
         // 카테고리 목록
         $categories = $this->inquiryService->getCategories();
 
-        require_once __DIR__ . '/../Views/Pages/Support/inquiry.php';
+        $this->view('Support/inquiry', [
+            'pageTitle' => '문의하기 - K-AIBA 고객지원',
+            'result' => $result,
+            'filters' => $filters,
+            'categories' => $categories
+        ]);
     }
 
     /**
@@ -72,7 +77,10 @@ class SupportController
         // 카테고리 목록
         $categories = $this->inquiryService->getCategories();
 
-        require_once __DIR__ . '/../Views/Pages/Support/inquiry-form.php';
+        $this->view('Support/inquiry-form', [
+            'pageTitle' => '문의 등록 - K-AIBA 고객지원',
+            'categories' => $categories
+        ]);
     }
 
     /**
@@ -123,7 +131,12 @@ class SupportController
         $replies = $result['replies'];
         $attachments = $result['attachments'];
 
-        require_once __DIR__ . '/../Views/Pages/Support/inquiry-detail.php';
+        $this->view('Support/inquiry-detail', [
+            'pageTitle' => '문의 상세 - K-AIBA 고객지원',
+            'inquiry' => $inquiry,
+            'replies' => $replies,
+            'attachments' => $attachments
+        ]);
     }
 
     // =====================================================================
@@ -152,7 +165,16 @@ class SupportController
         $popularResult = $this->faqService->getPopularFAQs(5);
         $popularFAQs = $popularResult['faqs'];
 
-        require_once __DIR__ . '/../Views/Pages/Support/faq.php';
+        $this->view('Support/faq', [
+            'pageTitle' => 'FAQ - K-AIBA 고객지원',
+            'result' => $result,
+            'faqs' => $faqs,
+            'grouped' => $grouped,
+            'categories' => $categories,
+            'popularFAQs' => $popularFAQs,
+            'category' => $category,
+            'search' => $search
+        ]);
     }
 
     /**
@@ -199,7 +221,14 @@ class SupportController
         $categoriesResult = $this->noticeService->getCategoryCounts();
         $categories = $categoriesResult['categories'];
 
-        require_once __DIR__ . '/../Views/Pages/Support/notices.php';
+        $this->view('Support/notices', [
+            'pageTitle' => '공지사항 - K-AIBA',
+            'result' => $result,
+            'notices' => $notices,
+            'pagination' => $pagination,
+            'pinnedNotices' => $pinnedNotices,
+            'categories' => $categories
+        ]);
     }
 
     /**
@@ -222,7 +251,12 @@ class SupportController
         $prev = $result['prev'];
         $next = $result['next'];
 
-        require_once __DIR__ . '/../Views/Pages/Support/notice-detail.php';
+        $this->view('Support/notice-detail', [
+            'pageTitle' => htmlspecialchars($notice['title']) . ' - 공지사항',
+            'notice' => $notice,
+            'prev' => $prev,
+            'next' => $next
+        ]);
     }
 
     // =====================================================================
@@ -256,7 +290,14 @@ class SupportController
         // 통계
         $stats = $this->jobService->getStatistics();
 
-        require_once __DIR__ . '/../Views/Pages/Support/jobs.php';
+        $this->view('Support/jobs', [
+            'pageTitle' => '채용 - K-AIBA',
+            'result' => $result,
+            'jobs' => $jobs,
+            'pagination' => $pagination,
+            'urgentJobs' => $urgentJobs,
+            'stats' => $stats
+        ]);
     }
 
     /**
@@ -279,7 +320,11 @@ class SupportController
         $job = $result['job'];
         $relatedJobs = $result['related_jobs'];
 
-        require_once __DIR__ . '/../Views/Pages/Support/job-detail.php';
+        $this->view('Support/job-detail', [
+            'pageTitle' => htmlspecialchars($job['title']) . ' - 채용',
+            'job' => $job,
+            'relatedJobs' => $relatedJobs
+        ]);
     }
 
     /**
@@ -302,7 +347,10 @@ class SupportController
 
         $job = $result['job'];
 
-        require_once __DIR__ . '/../Views/Pages/Support/job-apply.php';
+        $this->view('Support/job-apply', [
+            'pageTitle' => '지원하기 - ' . htmlspecialchars($job['title']),
+            'job' => $job
+        ]);
     }
 
     /**
@@ -361,7 +409,10 @@ class SupportController
         $result = $this->jobService->getMyApplications($userId);
         $applications = $result['applications'];
 
-        require_once __DIR__ . '/../Views/Pages/Support/my-applications.php';
+        $this->view('Support/my-applications', [
+            'pageTitle' => '내 지원 내역 - K-AIBA',
+            'applications' => $applications
+        ]);
     }
 
     // =====================================================================

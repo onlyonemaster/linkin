@@ -1,6 +1,4 @@
 <?php
-$pageTitle = htmlspecialchars($notice['title']) . ' - 공지사항';
-ob_start();
 ?>
 <div class="notice-detail-page">
     <div class="container py-5">
@@ -44,4 +42,4 @@ ob_start();
 .notice-content { line-height: 1.8; font-size: 1.05rem; min-height: 300px; }
 .notice-meta { font-size: 0.95rem; }
 </style>
-<?php $content = ob_get_clean(); require_once __DIR__ . '/../../Layouts/default.php'; ?>
+

@@ -29,7 +29,7 @@ class BattleService {
      */
     public function getCurrentRound() {
         try {
-            $round = $this->db->query("SELECT * FROM view_current_round LIMIT 1");
+            $round = $this->db->execute("SELECT * FROM view_current_round LIMIT 1");
             
             if (empty($round)) {
                 return null;
@@ -155,7 +155,7 @@ class BattleService {
             }
             
             // 중복 제출 체크
-            $existing = $this->db->query("
+            $existing = $this->db->execute("
                 SELECT id FROM battle_strategies 
                 WHERE round_id = ? AND user_id = ? AND status != 'draft'
                 LIMIT 1
@@ -197,7 +197,7 @@ class BattleService {
             ]);
             
             // XP 보상
-            $this->db->query("
+            $this->db->execute("
                 UPDATE users 
                 SET xp = COALESCE(xp, 0) + 100 
                 WHERE id = ?
@@ -276,7 +276,7 @@ class BattleService {
             }
             
             // 본인 전략 체크
-            $ownStrategy = $this->db->query("
+            $ownStrategy = $this->db->execute("
                 SELECT id FROM battle_strategies 
                 WHERE id = ? AND user_id = ?
                 LIMIT 1
@@ -298,7 +298,7 @@ class BattleService {
             $voteType = $strategy['is_ai_strategy'] ? 'ai' : 'human';
             
             // 중복 투표 체크 (UPDATE 또는 INSERT)
-            $existing = $this->db->query("
+            $existing = $this->db->execute("
                 SELECT id FROM battle_votes 
                 WHERE round_id = ? AND voter_user_id = ?
                 LIMIT 1
@@ -306,7 +306,7 @@ class BattleService {
             
             if (!empty($existing)) {
                 // 기존 투표 업데이트
-                $this->db->query("
+                $this->db->execute("
                     UPDATE battle_votes 
                     SET strategy_id = ?, vote_type = ?, updated_at = NOW()
                     WHERE round_id = ? AND voter_user_id = ?
@@ -324,7 +324,7 @@ class BattleService {
                 ]);
                 
                 // XP 보상
-                $this->db->query("
+                $this->db->execute("
                     UPDATE users 
                     SET xp = COALESCE(xp, 0) + 10 
                     WHERE id = ?
@@ -355,7 +355,7 @@ class BattleService {
      */
     public function getRoundStrategies($roundId) {
         try {
-            $strategies = $this->db->query("
+            $strategies = $this->db->execute("
                 SELECT 
                     s.*,
                     u.username,
@@ -414,7 +414,7 @@ class BattleService {
      */
     public function getLeaderboard($limit = 10) {
         try {
-            $leaderboard = $this->db->query("
+            $leaderboard = $this->db->execute("
                 SELECT * FROM view_battle_leaderboard 
                 LIMIT ?
             ", [$limit]);

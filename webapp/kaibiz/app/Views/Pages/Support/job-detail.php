@@ -1,6 +1,4 @@
 <?php
-$pageTitle = htmlspecialchars($job['title']) . ' - 채용';
-ob_start();
 ?>
 <div class="job-detail-page"><div class="container py-5">
 <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">홈</a></li><li class="breadcrumb-item"><a href="/support/jobs">채용</a></li><li class="breadcrumb-item active"><?= htmlspecialchars(mb_strimwidth($job['title'], 0, 30, '...')) ?></li></ol></nav>
@@ -27,4 +25,4 @@ ob_start();
 <?php endif; ?>
 </div></div>
 <style>.job-section { line-height: 1.8; padding: 1rem; background-color: #f8f9fa; border-radius: 0.25rem; }</style>
-<?php $content = ob_get_clean(); require_once __DIR__ . '/../../Layouts/default.php'; ?>
+
