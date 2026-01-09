@@ -17,7 +17,6 @@ class AIController extends BaseController {
         // JSON 입력 처리
         $input = json_decode(file_get_contents('php://input'), true);
         $message = $input['message'] ?? $this->input('message');
-        $context = $input['context'] ?? $this->input('context', []);
         $sessionId = $input['session_id'] ?? $this->input('session_id');
         $page = $input['page'] ?? $this->input('page', 'home');
         
@@ -33,9 +32,8 @@ class AIController extends BaseController {
             $sessionId = uniqid('chat_', true);
         }
         
-        // 페이지별 컨텍스트 추가
-        $context['page'] = $page;
-        $context['session_id'] = $sessionId;
+        // 대화 이력은 빈 배열로 (추후 세션에서 불러올 수 있음)
+        $context = [];
         
         $result = $aiService->chat($message, $userId, $context);
         
@@ -49,14 +47,14 @@ class AIController extends BaseController {
                 'response' => $result['content'], // 하위 호환성
                 'session_id' => $sessionId,
                 'suggestions' => $suggestions,
-                'tokens' => $result['tokens'],
-                'cost' => $result['cost'],
+                'tokens' => $result['tokens'] ?? 0,
+                'cost' => $result['cost'] ?? 0,
             ]);
         } else {
             $this->json([
                 'success' => false,
                 'message' => 'AI 응답 생성에 실패했습니다',
-                'error' => $result['error'],
+                'error' => $result['error'] ?? 'Unknown error',
             ], 500);
         }
     }
