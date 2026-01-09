@@ -58,12 +58,14 @@ $router->post('/member/password/reset', 'MemberController@resetPassword');
 // ============================================
 $router->get('/policies', 'PolicyController@index');
 $router->get('/policies/list', 'PolicyController@list');
+$router->get('/policies/{id}/clean', 'PolicyController@getCleanContent'); // 본문만 추출 (신규)
 $router->get('/policies/{id}', 'PolicyController@detail');
 $router->get('/api/policies/{id}/url', 'PolicyController@getOriginalUrl');
 
 // 레거시 라우트 (호환성)
 $router->get('/policy', 'PolicyController@index');
 $router->get('/policy/list', 'PolicyController@list');
+$router->get('/policy/{id}/clean', 'PolicyController@getCleanContent'); // 본문만 추출 (신규)
 $router->get('/policy/apply', 'PolicyController@applyList'); // 신청 가능한 정책사업 목록
 $router->get('/policy/my-applications', 'PolicyController@myApplications');
 $router->get('/policy/apply/{id}', 'PolicyController@applyForm'); // {id} 라우트보다 먼저 배치

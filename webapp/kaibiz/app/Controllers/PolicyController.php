@@ -149,4 +149,257 @@ class PolicyController extends BaseController {
             'title' => $policy['title'],
         ]);
     }
+    
+    /**
+     * 정책사업 원본 페이지의 본문만 추출하여 표시 (헤더/푸터 제거)
+     * 서버사이드 프록시 방식
+     */
+    public function getCleanContent(string $id): void {
+        // 정책 조회
+        $policy = $this->db->table('policy_raw_data')
+            ->where('id', $id)
+            ->first();
+        
+        if (!$policy) {
+            http_response_code(404);
+            echo '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body><h1>정책을 찾을 수 없습니다</h1></body></html>';
+            return;
+        }
+        
+        $url = $policy['original_url'];
+        
+        // User-Agent 설정하여 원본 페이지 가져오기
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'GET',
+                'header' => "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36\r\n" .
+                           "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\r\n" .
+                           "Accept-Language: ko-KR,ko;q=0.9,en;q=0.8\r\n",
+                'timeout' => 30,
+            ],
+            'ssl' => [
+                'verify_peer' => false,
+                'verify_peer_name' => false,
+            ]
+        ]);
+        
+        $html = @file_get_contents($url, false, $context);
+        
+        if ($html === false) {
+            http_response_code(500);
+            echo '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body><h1>페이지를 불러올 수 없습니다</h1><p>원본 사이트에 접속할 수 없습니다.</p></body></html>';
+            return;
+        }
+        
+        // 본문만 추출 (헤더/푸터 제거)
+        $cleanHtml = $this->extractMainContent($html, $url);
+        
+        // HTML 응답
+        header('Content-Type: text/html; charset=UTF-8');
+        echo $cleanHtml;
+    }
+    
+    /**
+     * HTML에서 본문 영역만 추출 (헤더/푸터 제거)
+     */
+    private function extractMainContent(string $html, string $baseUrl): string {
+        // DOMDocument로 파싱
+        libxml_use_internal_errors(true);
+        $dom = new \DOMDocument();
+        $dom->loadHTML('<?xml encoding="utf-8" ?>' . $html);
+        libxml_clear_errors();
+        
+        $xpath = new \DOMXPath($dom);
+        
+        // 1. 불필요한 요소 제거 (헤더, 네비게이션, 푸터 등)
+        $removeSelectors = [
+            '//header',
+            '//nav',
+            '//footer',
+            '//*[contains(@class, "header")]',
+            '//*[contains(@class, "gnb")]',
+            '//*[contains(@class, "lnb")]',
+            '//*[contains(@class, "snb")]',
+            '//*[contains(@class, "footer")]',
+            '//*[contains(@class, "top-menu")]',
+            '//*[contains(@class, "bottom-menu")]',
+            '//*[contains(@class, "side-menu")]',
+            '//*[@id="header"]',
+            '//*[@id="nav"]',
+            '//*[@id="footer"]',
+            '//*[@id="gnb"]',
+            '//*[@id="lnb"]',
+            '//*[contains(@class, "skip")]',
+            '//*[contains(@class, "util")]',
+        ];
+        
+        foreach ($removeSelectors as $selector) {
+            $nodes = $xpath->query($selector);
+            foreach ($nodes as $node) {
+                if ($node->parentNode) {
+                    $node->parentNode->removeChild($node);
+                }
+            }
+        }
+        
+        // 2. 본문 영역 찾기 (우선순위: 특정 클래스 → body 전체)
+        $mainContentSelectors = [
+            '//*[contains(@class, "board_view_wrap")]',
+            '//*[contains(@class, "view-content")]',
+            '//*[contains(@class, "content-area")]',
+            '//*[contains(@class, "main-content")]',
+            '//main',
+            '//article',
+            '//*[@id="content"]',
+            '//*[@id="contents"]',
+        ];
+        
+        $mainContent = null;
+        foreach ($mainContentSelectors as $selector) {
+            $nodes = $xpath->query($selector);
+            if ($nodes->length > 0) {
+                $mainContent = $nodes->item(0);
+                break;
+            }
+        }
+        
+        // 본문을 찾지 못하면 body 전체 사용
+        if (!$mainContent) {
+            $mainContent = $dom->getElementsByTagName('body')->item(0);
+        }
+        
+        // 3. 상대 경로를 절대 경로로 변환
+        $this->convertRelativeUrls($dom, $baseUrl);
+        
+        // 4. 본문 HTML 추출
+        $bodyContent = '';
+        if ($mainContent) {
+            foreach ($mainContent->childNodes as $child) {
+                $bodyContent .= $dom->saveHTML($child);
+            }
+        } else {
+            $bodyContent = '<p>본문을 찾을 수 없습니다.</p>';
+        }
+        
+        // 5. head 태그 내용 추출 (CSS 등)
+        $headContent = '';
+        $head = $dom->getElementsByTagName('head')->item(0);
+        if ($head) {
+            foreach ($head->childNodes as $child) {
+                // link, style 태그만 포함
+                if ($child->nodeType === XML_ELEMENT_NODE && 
+                    ($child->nodeName === 'link' || $child->nodeName === 'style' || $child->nodeName === 'meta')) {
+                    $headContent .= $dom->saveHTML($child);
+                }
+            }
+        }
+        
+        // 6. 최종 HTML 생성
+        $style = '<style>
+            body { 
+                max-width: 1200px; 
+                margin: 20px auto; 
+                padding: 20px;
+                font-family: inherit;
+                background: #fff;
+            }
+            .board_view_wrap,
+            .view-content,
+            .content-area,
+            main,
+            article {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            /* 스크립트 오류 숨김 */
+            .error { display: none; }
+        </style>';
+        
+        return '<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>' . htmlspecialchars($this->input('title', '정책사업 상세')) . '</title>
+    ' . $headContent . '
+    ' . $style . '
+</head>
+<body>
+    ' . $bodyContent . '
+</body>
+</html>';
+    }
+    
+    /**
+     * 상대 경로를 절대 경로로 변환
+     */
+    private function convertRelativeUrls(\DOMDocument $dom, string $baseUrl): void {
+        $parsedUrl = parse_url($baseUrl);
+        $baseScheme = $parsedUrl['scheme'] ?? 'https';
+        $baseHost = $parsedUrl['host'] ?? '';
+        $basePath = dirname($parsedUrl['path'] ?? '/');
+        
+        // 이미지
+        foreach ($dom->getElementsByTagName('img') as $img) {
+            $src = $img->getAttribute('src');
+            if ($src) {
+                $img->setAttribute('src', $this->resolveUrl($src, $baseScheme, $baseHost, $basePath));
+            }
+        }
+        
+        // 링크
+        foreach ($dom->getElementsByTagName('a') as $a) {
+            $href = $a->getAttribute('href');
+            if ($href) {
+                $a->setAttribute('href', $this->resolveUrl($href, $baseScheme, $baseHost, $basePath));
+                $a->setAttribute('target', '_blank'); // 새 탭에서 열기
+            }
+        }
+        
+        // CSS
+        foreach ($dom->getElementsByTagName('link') as $link) {
+            if ($link->getAttribute('rel') === 'stylesheet') {
+                $href = $link->getAttribute('href');
+                if ($href) {
+                    $link->setAttribute('href', $this->resolveUrl($href, $baseScheme, $baseHost, $basePath));
+                }
+            }
+        }
+        
+        // JavaScript
+        foreach ($dom->getElementsByTagName('script') as $script) {
+            $src = $script->getAttribute('src');
+            if ($src) {
+                $script->setAttribute('src', $this->resolveUrl($src, $baseScheme, $baseHost, $basePath));
+            }
+        }
+    }
+    
+    /**
+     * URL 해석 (상대 경로 → 절대 경로)
+     */
+    private function resolveUrl(string $url, string $scheme, string $host, string $path): string {
+        // 빈 URL이거나 특수 프로토콜
+        if (empty($url) || strpos($url, 'data:') === 0 || strpos($url, 'javascript:') === 0 || $url === '#') {
+            return $url;
+        }
+        
+        // 이미 절대 경로 (http:// 또는 https://)
+        if (strpos($url, 'http://') === 0 || strpos($url, 'https://') === 0) {
+            return $url;
+        }
+        
+        // 프로토콜 상대 경로 (//example.com/...)
+        if (strpos($url, '//') === 0) {
+            return $scheme . ':' . $url;
+        }
+        
+        // 루트 상대 경로 (/path/to/resource)
+        if (strpos($url, '/') === 0) {
+            return $scheme . '://' . $host . $url;
+        }
+        
+        // 상대 경로 (path/to/resource)
+        return $scheme . '://' . $host . $path . '/' . $url;
+    }
 }

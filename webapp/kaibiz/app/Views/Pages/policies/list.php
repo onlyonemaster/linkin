@@ -124,7 +124,7 @@
                                 
                                 <!-- 액션 버튼 -->
                                 <div class="d-grid">
-                                    <button onclick="openPolicyModal('<?= $policy['original_url'] ?>', '<?= htmlspecialchars(addslashes($policy['title'])) ?>')" 
+                                    <button onclick="openPolicyModal('<?= $policy['original_url'] ?>', '<?= htmlspecialchars(addslashes($policy['title'])) ?>', '<?= $policy['id'] ?>')" 
                                             class="btn btn-outline-primary">
                                         <i class="bi bi-eye"></i> 상세보기
                                     </button>
@@ -222,8 +222,8 @@
 </style>
 
 <script>
-// 정책사업 상세보기 모달 열기
-function openPolicyModal(url, title) {
+// 정책사업 상세보기 모달 열기 (본문만 표시)
+function openPolicyModal(originalUrl, title, policyId) {
     const modal = new bootstrap.Modal(document.getElementById('policyModal'));
     const iframe = document.getElementById('policyIframe');
     const modalTitle = document.getElementById('policyModalTitle');
@@ -231,8 +231,11 @@ function openPolicyModal(url, title) {
     // 제목 설정
     modalTitle.textContent = title;
     
+    // 본문만 추출된 프록시 URL 사용
+    const cleanUrl = '/policies/' + policyId + '/clean';
+    
     // iframe에 URL 로드
-    iframe.src = url;
+    iframe.src = cleanUrl;
     
     // 모달 열기
     modal.show();
@@ -240,6 +243,6 @@ function openPolicyModal(url, title) {
     // 모달 닫힐 때 iframe 초기화
     document.getElementById('policyModal').addEventListener('hidden.bs.modal', function () {
         iframe.src = '';
-    });
+    }, { once: true }); // 한 번만 실행
 }
 </script>
