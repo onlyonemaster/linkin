@@ -95,10 +95,15 @@
                                     $summary = preg_replace('/JSON\.parse/i', '', $summary);
                                     $summary = preg_replace('/function\s*\(/', '', $summary);
                                     $summary = preg_replace('/\[?\{\s*["\']?\w+["\']?\s*:\s*["\']?\w+["\']?/', '', $summary);
-                                    $summary = preg_replace('/menuCode|menuNm|upperMenuCode|menuUrl|ppupYn/i', '', $summary);
+                                    $summary = preg_replace('/menuCode|menuNm|upperMenuCode|menuUrl|ppupYn|cnt/i', '', $summary);
+                                    
+                                    // ( 민원 null null N cnt 4 같은 패턴 제거
+                                    $summary = preg_replace('/\(\s*\w+\s+null\s+null\s+\w+\s+\w+\s+\d+/', '', $summary);
+                                    $summary = preg_replace('/\(\s*[가-힣]+\s+null/', '', $summary);
+                                    $summary = preg_replace('/null\s+null/', '', $summary);
                                     
                                     // 연속된 따옴표, 공백, 특수문자 정리
-                                    $summary = preg_replace('/["\';,:\[\]\{\}]+/', ' ', $summary);
+                                    $summary = preg_replace('/["\';,:\[\]\{\}\(\)]+/', ' ', $summary);
                                     $summary = preg_replace('/\s+/', ' ', $summary);
                                     $summary = trim($summary);
                                     ?>
