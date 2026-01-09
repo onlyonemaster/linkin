@@ -798,6 +798,72 @@ class AdminController extends BaseController {
     }
     
     /**
+     * 정책 소스 수정 폼
+     */
+    public function policySourceEditForm(int $id): void {
+        $this->requireAdmin();
+        
+        $source = $this->db->table('policy_sources')
+            ->where('id', $id)
+            ->first();
+        
+        if (!$source) {
+            $this->redirect('/admin/policy-sources');
+            return;
+        }
+        
+        $this->view('Admin.policy_source_edit', [
+            'pageTitle' => '정책 소스 수정',
+            'source' => $source,
+        ], 'admin');
+    }
+    
+    /**
+     * 정책 소스 수정 처리
+     */
+    public function policySourceUpdate(int $id): void {
+        $this->requireAdmin();
+        
+        $source = $this->db->table('policy_sources')
+            ->where('id', $id)
+            ->first();
+        
+        if (!$source) {
+            $this->json(['success' => false, 'message' => '정책 소스를 찾을 수 없습니다'], 404);
+            return;
+        }
+        
+        // 입력 데이터 검증
+        $data = [
+            'name' => $_POST['name'] ?? '',
+            'type' => $_POST['type'] ?? '',
+            'url' => $_POST['url'] ?? '',
+            'policy_list_url' => $_POST['policy_list_url'] ?? '',
+            'description' => $_POST['description'] ?? '',
+        ];
+        
+        // 필수 필드 검증
+        if (empty($data['name']) || empty($data['policy_list_url'])) {
+            $this->json(['success' => false, 'message' => '이름과 정책 리스트 URL은 필수입니다'], 400);
+            return;
+        }
+        
+        // 업데이트
+        $updated = $this->db->table('policy_sources')
+            ->where('id', $id)
+            ->update($data);
+        
+        if ($updated !== false) {
+            $this->logActivity('update_policy_source', 'policy_source', $id, 
+                "정책 소스 수정: {$data['name']}");
+            
+            $this->json(['success' => true, 'message' => '정책 소스가 수정되었습니다']);
+        } else {
+            $this->json(['success' => false, 'message' => '정책 소스 수정에 실패했습니다'], 500);
+        }
+    }
+    
+    /**
      * 정책 소스 활성화/비활성화 토글
      */
     public function policySourceToggle(int $id): void {

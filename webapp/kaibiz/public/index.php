@@ -287,6 +287,7 @@ $router->get('/admin/policy-sources', 'AdminController@policySources');
 $router->get('/admin/policy-sources/create', 'AdminController@policySourceCreateForm');
 $router->post('/admin/policy-sources/create', 'AdminController@policySourceCreate');
 $router->get('/admin/policy-sources/{id}', 'AdminController@policySourceDetail');
+$router->get('/admin/policy-sources/{id}/edit', 'AdminController@policySourceEditForm');
 $router->post('/admin/policy-sources/{id}/update', 'AdminController@policySourceUpdate');
 $router->post('/admin/policy-sources/{id}/toggle', 'AdminController@policySourceToggle');
 $router->post('/admin/policy-sources/{id}/collect', 'AdminController@policySourceCollect');
