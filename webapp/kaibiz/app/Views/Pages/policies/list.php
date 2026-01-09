@@ -219,6 +219,26 @@
 .modal-fullscreen .modal-body {
     height: calc(100vh - 60px);
 }
+
+/* 정책 모달이 채팅창보다 위에 표시되도록 */
+#policyModal {
+    z-index: 10050 !important;
+}
+
+#policyModal .modal-backdrop {
+    z-index: 10049 !important;
+}
+
+/* 모바일에서 모달이 전체 화면을 차지 */
+@media (max-width: 768px) {
+    #policyModal .modal-fullscreen {
+        z-index: 10050;
+    }
+    
+    #policyModal .modal-body {
+        height: calc(100vh - 56px);
+    }
+}
 </style>
 
 <script>

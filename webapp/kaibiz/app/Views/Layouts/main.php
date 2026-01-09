@@ -150,6 +150,15 @@
         footer a:hover {
             color: var(--secondary);
         }
+        
+        /* Bootstrap Modal과 Chatbot의 z-index 충돌 방지 */
+        .modal-backdrop.show {
+            z-index: 10049 !important;
+        }
+        
+        .modal.show {
+            z-index: 10050 !important;
+        }
     </style>
 </head>
 <body>

@@ -297,15 +297,21 @@
             
             @media (max-width: 768px) {
                 .chatbot-window {
-                    width: calc(100vw - 20px);
-                    height: calc(100vh - 120px);
-                    right: 10px;
-                    bottom: 100px;
+                    width: calc(100vw - 40px);
+                    height: 500px;
+                    max-height: 70vh;
+                    right: 20px;
+                    bottom: 90px;
+                    z-index: 9999;
                 }
                 
                 .chatbot-toggle-btn {
                     right: 20px;
                     bottom: 20px;
+                    width: 50px;
+                    height: 50px;
+                    font-size: 20px;
+                    z-index: 9998;
                 }
             }
         `;
