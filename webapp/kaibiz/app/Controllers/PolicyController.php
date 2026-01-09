@@ -211,7 +211,7 @@ class PolicyController extends BaseController {
         
         $xpath = new \DOMXPath($dom);
         
-        // 1. 불필요한 요소 제거 (헤더, 네비게이션, 푸터 등)
+        // 1. 불필요한 요소 제거 (헤더, 네비게이션, 푸터, 관련글 등)
         $removeSelectors = [
             '//header',
             '//nav',
@@ -231,6 +231,17 @@ class PolicyController extends BaseController {
             '//*[@id="lnb"]',
             '//*[contains(@class, "skip")]',
             '//*[contains(@class, "util")]',
+            // 관련글/다음글/이전글 섹션 제거 (고용노동부)
+            '//*[contains(@class, "prevnext")]',
+            '//*[contains(@class, "prev-next")]',
+            '//*[contains(@class, "relate")]',
+            '//*[contains(@class, "related")]',
+            '//*[contains(@class, "relation")]',
+            '//*[contains(@class, "board_relate")]',
+            '//*[contains(@class, "board-relate")]',
+            '//*[@id="relate"]',
+            '//*[@id="related"]',
+            '//*[@id="prevnext"]',
         ];
         
         foreach ($removeSelectors as $selector) {
