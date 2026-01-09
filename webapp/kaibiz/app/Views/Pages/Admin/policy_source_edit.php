@@ -63,11 +63,20 @@ $submitText = $isEdit ? '수정' : '추가';
 
                             <!-- URL -->
                             <div class="col-12">
-                                <label class="form-label text-white">URL <span class="text-danger">*</span></label>
+                                <label class="form-label text-white">URL</label>
                                 <input type="url" name="url" class="form-control bg-dark text-white border-secondary" 
                                        value="<?= htmlspecialchars($source['url'] ?? '') ?>" 
-                                       placeholder="https://example.com" required>
+                                       placeholder="https://example.com">
                                 <small class="text-muted">수집할 페이지 또는 API 엔드포인트 URL</small>
+                            </div>
+
+                            <!-- 정책 리스트 URL -->
+                            <div class="col-12">
+                                <label class="form-label text-white">정책 리스트 URL <span class="text-danger">*</span></label>
+                                <input type="url" name="policy_list_url" class="form-control bg-dark text-white border-secondary" 
+                                       value="<?= htmlspecialchars($source['policy_list_url'] ?? '') ?>" 
+                                       placeholder="https://example.com/policies/list" required>
+                                <small class="text-muted">정책 목록을 수집할 실제 페이지 URL (필수)</small>
                             </div>
 
                             <!-- 키워드 -->
