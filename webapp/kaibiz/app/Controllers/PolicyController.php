@@ -247,6 +247,7 @@ class PolicyController extends BaseController {
             '//*[contains(@class, "board-btns")]',
             '//*[contains(@class, "btn_list")]',
             '//*[contains(@class, "blist")]',
+            '//button[contains(@class, "blist")]',  // 목록 버튼 (button.btn.blist)
             '//*[contains(@class, "move_top")]',
             '//*[contains(@class, "btn_top")]',
         ];

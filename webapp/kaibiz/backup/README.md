@@ -28,16 +28,16 @@ backup/
 
 ## 📦 최신 백업 정보
 
-**백업 일시**: 2026-01-06 01:12:18  
-**백업 크기**: 7.1M  
-**백업 경로**: `/var/www/webapp/kaibiz/backup/backup_20260106_011216/`
+**백업 일시**: 2026-01-08 22:14:25  
+**백업 크기**: 7.2M  
+**백업 경로**: `/var/www/webapp/kaibiz/backup/backup_20260108_221425/`
 
 ### 포함된 내용
-1. **데이터베이스** (312K)
+1. **데이터베이스** (293K)
    - 전체 테이블 스키마 및 데이터
-   - users, projects, payments, ceo_club 등
+   - users, projects, payments, ceo_club, policy_sources 등
 
-2. **소스 코드** (6.5M)
+2. **소스 코드** (6.9M)
    - PHP 애플리케이션 코드
    - 뷰 템플릿, 컨트롤러, 모델
    - 공개 자산 (CSS, JS, 이미지)
@@ -46,13 +46,28 @@ backup/
    - 환경 변수 (.env)
    - PHP 설정 파일 (config/*.php)
    - Apache VirtualHost 설정
-   - SSL 인증서 (전체 도메인)
+   - SSL 인증서
 
 ---
 
 ## 🔄 복원 방법
 
-### 1️⃣ 전체 시스템 복원
+### 1️⃣ 전체 시스템 복원 (간편 방법)
+
+**롤백 스크립트 사용** (권장):
+```bash
+# 최신 백업으로 롤백
+bash /var/www/webapp/kaibiz/backup/latest/ROLLBACK.sh
+
+# 특정 백업으로 롤백
+bash /var/www/webapp/kaibiz/backup/backup_20260108_221425/ROLLBACK.sh
+```
+
+**⚠️ 주의**: 롤백 스크립트는 현재 시스템을 완전히 백업 시점으로 복원합니다!
+
+---
+
+### 2️⃣ 수동 복원 (고급)
 
 #### 데이터베이스 복원
 ```bash
@@ -60,7 +75,7 @@ backup/
 cd /var/www/webapp/kaibiz/backup/latest
 
 # 데이터베이스 복원
-mysql -u root -p kaibizdb < database/kaibizdb_full.sql
+mysql -u kaibiz -p kaibizdb < database/kaibizdb_full.sql
 ```
 
 #### 소스 코드 복원
@@ -146,7 +161,17 @@ sudo chown -R root:root /var/www/webapp/kaibiz/backup
 
 | 백업 일시 | 크기 | 타입 | 비고 |
 |-----------|------|------|------|
+| 2026-01-08 22:14 | 7.2M | 전체 | **[최신]** 정책 소스 자동화 기능 추가 |
 | 2026-01-06 01:12 | 7.1M | 전체 | 관리자 이메일 변경 후 |
+
+### 2026-01-08 백업 변경사항
+1. ✅ 모바일 햄버거 메뉴 우측 정렬 구현
+2. ✅ '고객지원' → '회원지원' 용어 변경 (8개 파일)
+3. ✅ 정책 소스 URL 개선 (policy_list_url 우선 사용)
+4. ✅ 정책 소스 리스트 URL 자동 발견 기능 추가
+5. ✅ 샘플 수집 기능 추가 (각 소스당 3개)
+6. ✅ Admin 계정 user_id 변경 (user1 → admin)
+7. ✅ 정책 수집 데이터 전체 삭제
 
 ---
 
@@ -189,5 +214,5 @@ ls -lh backup/latest/config/
 
 ---
 
-**마지막 업데이트**: 2026-01-06  
+**마지막 업데이트**: 2026-01-08  
 **작성자**: 아리 (AI 개발자)
