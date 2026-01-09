@@ -86,14 +86,23 @@
                                 <!-- 요약 정보 -->
                                 <?php if (!empty($policy['summary']) && strlen(trim($policy['summary'])) > 0): ?>
                                     <?php 
-                                    // JavaScript 코드 필터링
-                                    $summary = strip_tags($policy['summary']);
+                                    // HTML 엔티티 디코딩 후 JavaScript 코드 필터링
+                                    $summary = html_entity_decode($policy['summary'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                                    $summary = strip_tags($summary);
+                                    
+                                    // JavaScript 패턴 제거
                                     $summary = preg_replace('/var\s+\w+\s*=/', '', $summary);
-                                    $summary = preg_replace('/JSON\.parse/', '', $summary);
+                                    $summary = preg_replace('/JSON\.parse/i', '', $summary);
                                     $summary = preg_replace('/function\s*\(/', '', $summary);
+                                    $summary = preg_replace('/\[?\{\s*["\']?\w+["\']?\s*:\s*["\']?\w+["\']?/', '', $summary);
+                                    $summary = preg_replace('/menuCode|menuNm|upperMenuCode|menuUrl|ppupYn/i', '', $summary);
+                                    
+                                    // 연속된 따옴표, 공백, 특수문자 정리
+                                    $summary = preg_replace('/["\';,:\[\]\{\}]+/', ' ', $summary);
+                                    $summary = preg_replace('/\s+/', ' ', $summary);
                                     $summary = trim($summary);
                                     ?>
-                                    <?php if (strlen($summary) > 10): ?>
+                                    <?php if (strlen($summary) > 20): ?>
                                         <p class="card-text text-muted small mb-3">
                                             <?= htmlspecialchars(mb_substr($summary, 0, 100)) ?>
                                             <?= mb_strlen($summary) > 100 ? '...' : '' ?>
