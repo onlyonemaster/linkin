@@ -318,34 +318,62 @@ window.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// 폼 제출 전 키워드 처리
+// 폼 제출 처리 (AJAX)
 document.getElementById('sourceForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // 기본 폼 제출 막기
+    
     // 키워드 텍스트를 배열로 변환
     const keywordsText = document.querySelector('textarea[name="keywords_text"]').value;
     const keywordsArray = keywordsText.split(',').map(k => k.trim()).filter(k => k.length > 0);
     
-    // hidden input 생성하여 JSON 배열 전송
-    const keywordsInput = document.createElement('input');
-    keywordsInput.type = 'hidden';
-    keywordsInput.name = 'keywords';
-    keywordsInput.value = JSON.stringify(keywordsArray);
-    this.appendChild(keywordsInput);
-    
     // config JSON 처리
     const configJson = document.querySelector('textarea[name="config_json"]').value;
+    let configData = null;
     if (configJson.trim()) {
         try {
-            JSON.parse(configJson); // 유효성 검사
-            const configInput = document.createElement('input');
-            configInput.type = 'hidden';
-            configInput.name = 'config';
-            configInput.value = configJson;
-            this.appendChild(configInput);
-        } catch (e) {
+            configData = JSON.parse(configJson); // 유효성 검사
+        } catch (err) {
             alert('기타 설정의 JSON 형식이 올바르지 않습니다.');
-            e.preventDefault();
             return false;
         }
     }
+    
+    // FormData 수집
+    const formData = new FormData(this);
+    formData.set('keywords', JSON.stringify(keywordsArray));
+    if (configData) {
+        formData.set('config', configJson);
+    }
+    
+    // 제출 버튼 비활성화
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> 처리중...';
+    
+    // AJAX 제출
+    fetch(this.action, {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+        
+        if (data.success) {
+            alert(data.message);
+            // 목록 페이지로 이동
+            window.location.href = '/admin/policy-sources';
+        } else {
+            alert('오류: ' + data.message);
+        }
+    })
+    .catch(err => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+        console.error(err);
+        alert('오류가 발생했습니다.');
+    });
 });
 </script>
