@@ -242,6 +242,13 @@ class PolicyController extends BaseController {
             '//*[@id="relate"]',
             '//*[@id="related"]',
             '//*[@id="prevnext"]',
+            // 목록 버튼 및 기타 네비게이션 제거
+            '//*[contains(@class, "board_btns")]',
+            '//*[contains(@class, "board-btns")]',
+            '//*[contains(@class, "btn_list")]',
+            '//*[contains(@class, "blist")]',
+            '//*[contains(@class, "move_top")]',
+            '//*[contains(@class, "btn_top")]',
         ];
         
         foreach ($removeSelectors as $selector) {
@@ -322,6 +329,14 @@ class PolicyController extends BaseController {
                 width: 100% !important;
                 max-width: 100% !important;
             }
+            /* Remix Icon 폰트가 제대로 표시되도록 */
+            .ri-download-2-line::before,
+            .ri-eye-line::before,
+            i[class^="ri-"]::before {
+                font-family: "remixicon" !important;
+                font-style: normal;
+                -webkit-font-smoothing: antialiased;
+            }
             /* 스크립트 오류 숨김 */
             .error { display: none; }
         </style>';
@@ -332,6 +347,8 @@ class PolicyController extends BaseController {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>' . htmlspecialchars($this->input('title', '정책사업 상세')) . '</title>
+    <!-- Remix Icon for download/view icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
     ' . $headContent . '
     ' . $style . '
 </head>
