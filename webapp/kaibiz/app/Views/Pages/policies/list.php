@@ -84,26 +84,38 @@
                                 </h5>
                                 
                                 <!-- 요약 정보 -->
-                                <?php if ($policy['summary']): ?>
-                                    <p class="card-text text-muted small mb-3">
-                                        <?= htmlspecialchars(mb_substr($policy['summary'], 0, 100)) ?>
-                                        <?= mb_strlen($policy['summary']) > 100 ? '...' : '' ?>
-                                    </p>
+                                <?php if (!empty($policy['summary']) && strlen(trim($policy['summary'])) > 0): ?>
+                                    <?php 
+                                    // JavaScript 코드 필터링
+                                    $summary = strip_tags($policy['summary']);
+                                    $summary = preg_replace('/var\s+\w+\s*=/', '', $summary);
+                                    $summary = preg_replace('/JSON\.parse/', '', $summary);
+                                    $summary = preg_replace('/function\s*\(/', '', $summary);
+                                    $summary = trim($summary);
+                                    ?>
+                                    <?php if (strlen($summary) > 10): ?>
+                                        <p class="card-text text-muted small mb-3">
+                                            <?= htmlspecialchars(mb_substr($summary, 0, 100)) ?>
+                                            <?= mb_strlen($summary) > 100 ? '...' : '' ?>
+                                        </p>
+                                    <?php endif; ?>
                                 <?php endif; ?>
                                 
                                 <!-- 메타 정보 -->
                                 <div class="small text-muted mb-3">
                                     <?php if ($policy['start_date'] || $policy['end_date']): ?>
                                         <div class="mb-1">
-                                            <i class="bi bi-calendar-event"></i> 
+                                            <i class="bi bi-calendar-range"></i> 
+                                            <strong>기간:</strong> 
                                             <?php if ($policy['start_date']): ?>
                                                 <?= date('Y-m-d', strtotime($policy['start_date'])) ?>
-                                            <?php endif; ?>
-                                            <?php if ($policy['start_date'] && $policy['end_date']): ?>
-                                                ~
+                                            <?php else: ?>
+                                                미정
                                             <?php endif; ?>
                                             <?php if ($policy['end_date']): ?>
-                                                <?= date('Y-m-d', strtotime($policy['end_date'])) ?>
+                                                ~ <?= date('Y-m-d', strtotime($policy['end_date'])) ?>
+                                            <?php elseif ($policy['start_date']): ?>
+                                                ~ 상시
                                             <?php endif; ?>
                                         </div>
                                     <?php endif; ?>
@@ -117,14 +129,14 @@
                                     <?php endif; ?>
                                     
                                     <div>
-                                        <i class="bi bi-clock-history"></i> 
-                                        수집일: <?= date('Y-m-d', strtotime($policy['collected_at'])) ?>
+                                        <i class="bi bi-calendar-check"></i> 
+                                        공고일: <?= date('Y-m-d', strtotime($policy['collected_at'])) ?>
                                     </div>
                                 </div>
                                 
                                 <!-- 액션 버튼 -->
                                 <div class="d-grid">
-                                    <button onclick="openPolicyModal('<?= $policy['original_url'] ?>', '<?= htmlspecialchars(addslashes($policy['title'])) ?>', '<?= $policy['id'] ?>')" 
+                                    <button onclick="openPolicyModal('<?= htmlspecialchars($policy['original_url'], ENT_QUOTES) ?>', '<?= htmlspecialchars($policy['title'], ENT_QUOTES) ?>', '<?= $policy['id'] ?>')" 
                                             class="btn btn-outline-primary">
                                         <i class="bi bi-eye"></i> 상세보기
                                     </button>
