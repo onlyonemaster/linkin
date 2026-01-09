@@ -219,6 +219,7 @@ $router->get('/resources/download/{id}', 'ResourceController@download');
 // 🤖 AI API 엔드포인트
 // ============================================
 $router->post('/api/ai/chat', 'AIController@chat');
+$router->post('/api/ai/chatbot', 'AIController@chat'); // 챗봇 전용 엔드포인트 (chat과 동일)
 $router->post('/api/ai/policy-analysis', 'AIController@analyzePolicyApplication');
 $router->post('/api/ai/business-matching', 'AIController@matchBusinessProposal');
 $router->post('/api/ai/signup-assistant', 'AIController@signupAssistant');

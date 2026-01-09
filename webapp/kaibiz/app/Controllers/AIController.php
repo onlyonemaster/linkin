@@ -18,6 +18,8 @@ class AIController extends BaseController {
         $input = json_decode(file_get_contents('php://input'), true);
         $message = $input['message'] ?? $this->input('message');
         $context = $input['context'] ?? $this->input('context', []);
+        $sessionId = $input['session_id'] ?? $this->input('session_id');
+        $page = $input['page'] ?? $this->input('page', 'home');
         
         if (empty($message)) {
             $this->json(['success' => false, 'message' => '메시지를 입력해주세요'], 400);
@@ -26,12 +28,27 @@ class AIController extends BaseController {
         
         $userId = $_SESSION['user_id'] ?? null;
         
+        // 세션 ID 생성 (없으면)
+        if (empty($sessionId)) {
+            $sessionId = uniqid('chat_', true);
+        }
+        
+        // 페이지별 컨텍스트 추가
+        $context['page'] = $page;
+        $context['session_id'] = $sessionId;
+        
         $result = $aiService->chat($message, $userId, $context);
         
         if ($result['success']) {
+            // 페이지별 추천 질문
+            $suggestions = $this->getSuggestionsByPage($page);
+            
             $this->json([
                 'success' => true,
-                'response' => $result['content'],
+                'message' => $result['content'], // JavaScript가 'message' 키를 기대함
+                'response' => $result['content'], // 하위 호환성
+                'session_id' => $sessionId,
+                'suggestions' => $suggestions,
                 'tokens' => $result['tokens'],
                 'cost' => $result['cost'],
             ]);
@@ -42,6 +59,41 @@ class AIController extends BaseController {
                 'error' => $result['error'],
             ], 500);
         }
+    }
+    
+    /**
+     * 페이지별 추천 질문 가져오기
+     */
+    private function getSuggestionsByPage(string $page): array {
+        $suggestions = [
+            'home' => [
+                '한국AI비즈협회에 대해 설명해주세요',
+                '회원 혜택은 무엇인가요?',
+                '어떤 정책사업이 있나요?',
+            ],
+            'policy' => [
+                '어떤 정책사업에 지원할 수 있나요?',
+                '정책사업 신청 방법을 알려주세요',
+                '지원금은 얼마나 받을 수 있나요?',
+            ],
+            'business' => [
+                '비즈니스 매칭은 어떻게 하나요?',
+                '협업 기회를 찾고 싶어요',
+                '투자 연결 서비스가 있나요?',
+            ],
+            'member' => [
+                '회원 등급은 어떻게 나뉘나요?',
+                '멤버십 혜택을 알려주세요',
+                '회원가입 방법을 알려주세요',
+            ],
+            'ceo-club' => [
+                'CEO 클럽은 무엇인가요?',
+                '가입 조건이 있나요?',
+                '어떤 혜택을 받을 수 있나요?',
+            ],
+        ];
+        
+        return $suggestions[$page] ?? $suggestions['home'];
     }
     
     /**
