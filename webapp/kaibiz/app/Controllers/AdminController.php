@@ -839,7 +839,6 @@ class AdminController extends BaseController {
             'type' => $_POST['type'] ?? '',
             'url' => $_POST['url'] ?? '',
             'policy_list_url' => $_POST['policy_list_url'] ?? '',
-            'description' => $_POST['description'] ?? '',
         ];
         
         // 필수 필드 검증

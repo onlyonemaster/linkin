@@ -164,6 +164,12 @@
                                                     title="<?= $source['is_active'] ? '비활성화' : '활성화' ?>">
                                                 <i class="bi bi-<?= $source['is_active'] ? 'pause' : 'play' ?>-fill"></i>
                                             </button>
+                                            <button type="button" 
+                                                    class="btn btn-outline-danger"
+                                                    onclick="deleteSource(<?= $source['id'] ?>, '<?= htmlspecialchars($source['name'], ENT_QUOTES) ?>')"
+                                                    title="삭제">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
@@ -256,6 +262,31 @@ function collectSource(sourceId) {
     .then(data => {
         if (data.success) {
             alert(data.message + '\n\n수집 결과는 잠시 후 확인할 수 있습니다.');
+        } else {
+            alert(data.message);
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert('오류가 발생했습니다');
+    });
+}
+
+function deleteSource(sourceId, sourceName) {
+    if (!confirm(`'${sourceName}' 소스를 삭제하시겠습니까?\n\n이 작업은 되돌릴 수 없습니다.`)) return;
+    
+    fetch(`/admin/policy-sources/${sourceId}/delete`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': '<?= $_SESSION['csrf_token'] ?? '' ?>'
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert(data.message);
+            location.reload();
         } else {
             alert(data.message);
         }
