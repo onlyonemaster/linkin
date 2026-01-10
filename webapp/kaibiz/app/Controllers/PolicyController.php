@@ -431,4 +431,159 @@ class PolicyController extends BaseController {
         // 상대 경로 (path/to/resource)
         return $scheme . '://' . $host . $path . '/' . $url;
     }
+    
+    /**
+     * 정책 신청 가능 목록
+     */
+    public function applyList(): void {
+        // 로그인 확인
+        if (!$this->isLoggedIn()) {
+            $this->redirect('/member/login?redirect=' . urlencode('/policy/apply'));
+            return;
+        }
+        
+        // 신청 가능한 정책 목록 조회
+        // (현재는 모든 정책을 표시하지만, 추후 신청 가능 여부 등을 필터링할 수 있음)
+        $page = (int)$this->input('page', 1);
+        $perPage = 12;
+        $offset = ($page - 1) * $perPage;
+        
+        $policies = $this->db->table('policy_raw_data')
+            ->where('title', '!=', '')
+            ->orderBy('collected_at', 'DESC')
+            ->limit($perPage)
+            ->offset($offset)
+            ->get();
+        
+        // 전체 개수
+        $total = $this->db->table('policy_raw_data')
+            ->where('title', '!=', '')
+            ->count();
+        
+        $totalPages = ceil($total / $perPage);
+        
+        // 내가 신청한 정책 ID 목록 조회
+        $userId = $_SESSION['user_id'] ?? 0;
+        $myApplications = [];
+        if ($userId) {
+            try {
+                $applications = $this->db->table('policy_applications')
+                    ->where('user_id', $userId)
+                    ->get();
+                foreach ($applications as $app) {
+                    $myApplications[$app['policy_id']] = true;
+                }
+            } catch (\Exception $e) {
+                // 테이블이 없으면 빈 배열 유지
+                $myApplications = [];
+            }
+        }
+        
+        $this->view('policies/apply_list', [
+            'policies' => $policies,
+            'myApplications' => $myApplications,
+            'pageTitle' => '정책 신청',
+            'page' => $page,
+            'perPage' => $perPage,
+            'total' => $total,
+            'totalPages' => $totalPages,
+        ]);
+    }
+    
+    /**
+     * 정책 신청 폼
+     */
+    public function applyForm(string $id): void {
+        // 로그인 확인
+        if (!$this->isLoggedIn()) {
+            $this->redirect('/member/login?redirect=' . urlencode('/policy/apply/' . $id));
+            return;
+        }
+        
+        // 정책 조회
+        $policy = $this->db->table('policy_raw_data')
+            ->where('id', $id)
+            ->first();
+        
+        if (!$policy) {
+            $this->error404();
+            return;
+        }
+        
+        // 이미 신청했는지 확인
+        $userId = $_SESSION['user_id'] ?? 0;
+        $existingApplication = $this->db->table('policy_applications')
+            ->where('user_id', $userId)
+            ->where('policy_id', $id)
+            ->first();
+        
+        $this->view('policies/apply_form', [
+            'policy' => $policy,
+            'existingApplication' => $existingApplication,
+            'pageTitle' => '정책 신청 - ' . $policy['title'],
+        ]);
+    }
+    
+    /**
+     * 정책 신청 처리
+     */
+    public function apply(string $id): void {
+        // 로그인 확인
+        if (!$this->isLoggedIn()) {
+            $this->json(['success' => false, 'message' => '로그인이 필요합니다'], 401);
+            return;
+        }
+        
+        // 정책 존재 확인
+        $policy = $this->db->table('policy_raw_data')
+            ->where('id', $id)
+            ->first();
+        
+        if (!$policy) {
+            $this->json(['success' => false, 'message' => '정책을 찾을 수 없습니다'], 404);
+            return;
+        }
+        
+        $userId = $_SESSION['user_id'] ?? 0;
+        
+        // 이미 신청했는지 확인
+        $existing = $this->db->table('policy_applications')
+            ->where('user_id', $userId)
+            ->where('policy_id', $id)
+            ->first();
+        
+        if ($existing) {
+            $this->json(['success' => false, 'message' => '이미 신청한 정책입니다'], 400);
+            return;
+        }
+        
+        // 신청 내용 수집
+        $data = [
+            'user_id' => $userId,
+            'policy_id' => $id,
+            'policy_title' => $policy['title'],
+            'organization' => $policy['organization'] ?? '',
+            'application_content' => $this->input('content', ''),
+            'status' => 'submitted',
+            'submitted_at' => date('Y-m-d H:i:s'),
+        ];
+        
+        // 신청 저장
+        $result = $this->db->table('policy_applications')->insert($data);
+        
+        if ($result) {
+            // 활동 로그
+            $this->logActivity('policy_apply', "정책 신청: {$policy['title']}", $id);
+            
+            $this->json([
+                'success' => true,
+                'message' => '정책 신청이 완료되었습니다',
+            ]);
+        } else {
+            $this->json([
+                'success' => false,
+                'message' => '정책 신청에 실패했습니다',
+            ], 500);
+        }
+    }
 }
