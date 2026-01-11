@@ -149,11 +149,34 @@
                                 </div>
                                 
                                 <!-- 액션 버튼 -->
-                                <div class="d-grid">
+                                <div class="d-flex gap-2">
+                                    <!-- 상세보기 버튼 -->
                                     <button onclick="openPolicyModal('<?= htmlspecialchars($policy['original_url'], ENT_QUOTES) ?>', '<?= htmlspecialchars($policy['title'], ENT_QUOTES) ?>', '<?= $policy['id'] ?>')" 
-                                            class="btn btn-outline-primary">
+                                            class="btn btn-outline-primary btn-sm flex-grow-1">
                                         <i class="bi bi-eye"></i> 상세보기
                                     </button>
+                                    
+                                    <!-- 신청하기 버튼 -->
+                                    <?php if ($isLoggedIn ?? false): ?>
+                                        <?php if (isset($myApplications[$policy['id']])): ?>
+                                            <!-- 이미 신청한 경우 -->
+                                            <button class="btn btn-secondary btn-sm flex-grow-1" disabled>
+                                                <i class="bi bi-check-circle"></i> 신청완료
+                                            </button>
+                                        <?php else: ?>
+                                            <!-- 신청 가능한 경우 -->
+                                            <a href="/policy/apply/<?= $policy['id'] ?>" 
+                                               class="btn btn-primary btn-sm flex-grow-1">
+                                                <i class="bi bi-file-earmark-plus"></i> 신청하기
+                                            </a>
+                                        <?php endif; ?>
+                                    <?php else: ?>
+                                        <!-- 로그인하지 않은 경우 -->
+                                        <a href="/member/login?redirect=<?= urlencode('/policy/apply/' . $policy['id']) ?>" 
+                                           class="btn btn-primary btn-sm flex-grow-1">
+                                            <i class="bi bi-file-earmark-plus"></i> 신청하기
+                                        </a>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                         </div>

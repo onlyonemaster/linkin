@@ -86,6 +86,26 @@ class PolicyController extends BaseController {
         // 페이징 정보 계산
         $totalPages = ceil($total / $perPage);
         
+        // 로그인 여부 확인
+        $isLoggedIn = isset($_SESSION['user_id']);
+        
+        // 내가 신청한 정책 ID 목록 조회
+        $userId = $_SESSION['user_id'] ?? 0;
+        $myApplications = [];
+        if ($userId) {
+            try {
+                $applications = $this->db->table('policy_applications')
+                    ->where('applicant_id', $userId)
+                    ->get();
+                foreach ($applications as $app) {
+                    $myApplications[$app['project_id']] = true;
+                }
+            } catch (\Exception $e) {
+                // 테이블이 없으면 빈 배열 유지
+                $myApplications = [];
+            }
+        }
+        
         $this->view('policies/list', [
             'policies' => $policies,
             'organizations' => $organizations,
@@ -96,6 +116,8 @@ class PolicyController extends BaseController {
             'perPage' => $perPage,
             'total' => $total,
             'totalPages' => $totalPages,
+            'isLoggedIn' => $isLoggedIn,
+            'myApplications' => $myApplications,
         ]);
     }
     
@@ -433,61 +455,14 @@ class PolicyController extends BaseController {
     }
     
     /**
-     * 정책 신청 가능 목록
+     * 정책 신청 가능 목록 (리다이렉트)
+     * /policy/apply → /policy/list로 301 리다이렉트
      */
     public function applyList(): void {
-        // 로그인 확인
-        if (!$this->isLoggedIn()) {
-            $this->redirect('/member/login?redirect=' . urlencode('/policy/apply'));
-            return;
-        }
-        
-        // 신청 가능한 정책 목록 조회
-        // (현재는 모든 정책을 표시하지만, 추후 신청 가능 여부 등을 필터링할 수 있음)
-        $page = (int)$this->input('page', 1);
-        $perPage = 12;
-        $offset = ($page - 1) * $perPage;
-        
-        $policies = $this->db->table('policy_raw_data')
-            ->where('title', '!=', '')
-            ->orderBy('collected_at', 'DESC')
-            ->limit($perPage)
-            ->offset($offset)
-            ->get();
-        
-        // 전체 개수
-        $total = $this->db->table('policy_raw_data')
-            ->where('title', '!=', '')
-            ->count();
-        
-        $totalPages = ceil($total / $perPage);
-        
-        // 내가 신청한 정책 ID 목록 조회
-        $userId = $_SESSION['user_id'] ?? 0;
-        $myApplications = [];
-        if ($userId) {
-            try {
-                $applications = $this->db->table('policy_applications')
-                    ->where('applicant_id', $userId)
-                    ->get();
-                foreach ($applications as $app) {
-                    $myApplications[$app['project_id']] = true;
-                }
-            } catch (\Exception $e) {
-                // 테이블이 없으면 빈 배열 유지
-                $myApplications = [];
-            }
-        }
-        
-        $this->view('policies/apply_list', [
-            'policies' => $policies,
-            'myApplications' => $myApplications,
-            'pageTitle' => '정책 신청',
-            'page' => $page,
-            'perPage' => $perPage,
-            'total' => $total,
-            'totalPages' => $totalPages,
-        ]);
+        // 301 Permanent Redirect
+        http_response_code(301);
+        header('Location: /policy/list');
+        exit;
     }
     
     /**

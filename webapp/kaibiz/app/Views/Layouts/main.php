@@ -178,14 +178,8 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/about">협회소개</a>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                            정책사업
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="/policy/list">전체사업</a></li>
-                            <li><a class="dropdown-item" href="/policy/apply">사업신청</a></li>
-                        </ul>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/policy/list">정책사업</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
