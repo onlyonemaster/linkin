@@ -1425,7 +1425,7 @@ class CeoClubController extends BaseController
     // Helper Methods
     // ============================================
     
-    protected function isLoggedIn()
+    protected function isLoggedIn(): bool
     {
         return isset($_SESSION['user_id']) && !empty($_SESSION['user_id']);
     }
