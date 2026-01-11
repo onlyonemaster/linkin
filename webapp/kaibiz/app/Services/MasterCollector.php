@@ -395,11 +395,65 @@ class MasterCollector
             
             // 마지막 삽입 ID 반환
             $result = $this->db->execute("SELECT LAST_INSERT_ID() as id");
-            return (int)$result[0]['id'];
+            $policyId = (int)$result[0]['id'];
+
+            // 🆕 AI 분야 자동 분류 실행
+            $this->classifyPolicy($policyId, $content['title'], $content['content']);
+
+            return $policyId;
             
         } catch (\Exception $e) {
             error_log("[MasterCollector] Failed to save raw data: " . $e->getMessage());
             return null;
+        }
+    }
+
+    /**
+     * 🆕 정책 AI 분야 분류
+     */
+    private function classifyPolicy(int $policyId, string $title, string $content): void
+    {
+        try {
+            $classifier = new PolicyCategoryClassifier();
+            $result = $classifier->classify($title, $content);
+
+            if (empty($result['categories'])) {
+                return;
+            }
+
+            // 분야 매핑 저장
+            $pdo = $this->db->getConnection();
+            foreach ($result['categories'] as $index => $category) {
+                $categoryId = $classifier->getCategoryId($category['name']);
+                
+                if (!$categoryId) {
+                    continue;
+                }
+
+                $isPrimary = ($index === 0) ? 1 : 0;
+                
+                $stmt = $pdo->prepare("
+                    INSERT INTO policy_category_mappings 
+                    (policy_id, category_id, confidence, is_primary) 
+                    VALUES (?, ?, ?, ?)
+                    ON DUPLICATE KEY UPDATE 
+                    confidence = VALUES(confidence), 
+                    is_primary = VALUES(is_primary)
+                ");
+                
+                $stmt->execute([
+                    $policyId,
+                    $categoryId,
+                    $category['confidence'],
+                    $isPrimary
+                ]);
+            }
+
+            error_log("[MasterCollector] AI 분류 완료: Policy ID {$policyId} - " . 
+                     implode(', ', array_column($result['categories'], 'name')));
+
+        } catch (\Exception $e) {
+            error_log("[MasterCollector] AI 분류 실패: " . $e->getMessage());
         }
     }
     
