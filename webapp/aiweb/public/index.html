@@ -748,21 +748,35 @@
                 
                 if (data.success) {
                     alertDiv.className = 'alert-modal success';
-                    alertDiv.textContent = '✅ 로그인 성공!';
+                    
+                    // 역할 정보 확인
+                    const userRole = data.data.role;
+                    console.log('로그인 성공 - 역할:', userRole);
+                    
+                    // 역할에 따른 메시지
+                    if (userRole === 'super_admin' || userRole === 'admin') {
+                        alertDiv.textContent = '✅ 로그인 성공! 관리자 대시보드로 이동합니다...';
+                    } else {
+                        alertDiv.textContent = '✅ 로그인 성공! 다운로드 페이지로 이동합니다...';
+                    }
                     alertDiv.style.display = 'block';
                     
                     // 토큰 및 사용자 정보 저장
                     localStorage.setItem('auth_token', data.data.token);
                     localStorage.setItem('user_email', email);
-                    localStorage.setItem('user_role', data.data.role);
+                    localStorage.setItem('user_role', userRole);
                     localStorage.setItem('user_name', data.data.username);
+                    
+                    console.log('저장된 역할:', localStorage.getItem('user_role'));
                     
                     // 역할에 따라 다른 페이지로 이동
                     setTimeout(() => {
                         closeLoginModal();
-                        if (data.data.role === 'super_admin' || data.data.role === 'admin') {
+                        if (userRole === 'super_admin' || userRole === 'admin') {
+                            console.log('관리자 대시보드로 이동:', '/admin/dashboard.html');
                             window.location.href = '/admin/dashboard.html';
                         } else {
+                            console.log('다운로드 페이지로 이동:', '/download.html');
                             window.location.href = '/download.html';
                         }
                     }, 1500);
