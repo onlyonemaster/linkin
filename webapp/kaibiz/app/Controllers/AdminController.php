@@ -24,6 +24,34 @@ class AdminController extends BaseController {
     public function dashboard(): void {
         $this->requireAdmin();
         
+        // dashboard 권한이 없으면 권한 있는 첫 번째 페이지로 리다이렉트
+        if (!$this->hasPermission('dashboard')) {
+            // 접근 가능한 페이지 순서대로 확인
+            if ($this->hasPermission('policy_sources')) {
+                $this->redirect('/admin/policy-sources');
+                return;
+            }
+            if ($this->hasPermission('members')) {
+                $this->redirect('/admin/members');
+                return;
+            }
+            if ($this->hasPermission('ceo_club')) {
+                $this->redirect('/admin/ceo-club');
+                return;
+            }
+            if ($this->hasPermission('projects')) {
+                $this->redirect('/admin/projects');
+                return;
+            }
+            if ($this->hasPermission('activity_logs')) {
+                $this->redirect('/admin/activity-logs');
+                return;
+            }
+            
+            // 아무 권한도 없으면 403
+            $this->requirePermission('dashboard');
+        }
+        
         // 통계 데이터
         $stats = [
             'total_users' => $this->db->table('users')->count(),
@@ -181,6 +209,7 @@ class AdminController extends BaseController {
      */
     public function members(): void {
         $this->requireAdmin();
+        $this->requirePermission('members');
         
         // 검색 및 필터
         $search = $this->input('search', '');
@@ -786,6 +815,7 @@ class AdminController extends BaseController {
      */
     public function policySources(): void {
         $this->requireAdmin();
+        $this->requirePermission('policy_sources');
         
         $sources = $this->db->table('policy_sources')
             ->orderBy('created_at', 'DESC')
@@ -811,6 +841,7 @@ class AdminController extends BaseController {
      */
     public function policySourceCreateForm(): void {
         $this->requireAdmin();
+        $this->requirePermission('policy_sources');
         
         $this->view('Admin.policy_source_form', [
             'pageTitle' => '정책 소스 추가',
@@ -823,6 +854,7 @@ class AdminController extends BaseController {
      */
     public function policySourceCreate(): void {
         $this->requireAdmin();
+        $this->requirePermission('policy_sources');
         
         $data = [
             'name' => $this->input('name'),
@@ -851,6 +883,7 @@ class AdminController extends BaseController {
      */
     public function policySourceDetail(int $id): void {
         $this->requireAdmin();
+        $this->requirePermission('policy_sources');
         
         $source = $this->db->table('policy_sources')
             ->where('id', $id)
@@ -880,6 +913,7 @@ class AdminController extends BaseController {
      */
     public function policySourceEditForm(int $id): void {
         $this->requireAdmin();
+        $this->requirePermission('policy_sources');
         
         $source = $this->db->table('policy_sources')
             ->where('id', $id)
@@ -901,6 +935,7 @@ class AdminController extends BaseController {
      */
     public function policySourceUpdate(int $id): void {
         $this->requireAdmin();
+        $this->requirePermission('policy_sources');
         
         $source = $this->db->table('policy_sources')
             ->where('id', $id)
@@ -945,6 +980,7 @@ class AdminController extends BaseController {
      */
     public function policySourceToggle(int $id): void {
         $this->requireAdmin();
+        $this->requirePermission('policy_collection');
         
         $source = $this->db->table('policy_sources')
             ->where('id', $id)
@@ -977,6 +1013,7 @@ class AdminController extends BaseController {
      */
     public function policySourceCollect(int $id): void {
         $this->requireAdmin();
+        $this->requirePermission('policy_collection');
         
         $source = $this->db->table('policy_sources')
             ->where('id', $id)
@@ -1007,6 +1044,7 @@ class AdminController extends BaseController {
      */
     public function policySourceDelete(int $id): void {
         $this->requireAdmin();
+        $this->requirePermission('policy_sources');
         
         $source = $this->db->table('policy_sources')
             ->where('id', $id)

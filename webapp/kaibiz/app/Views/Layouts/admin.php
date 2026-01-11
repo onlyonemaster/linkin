@@ -150,28 +150,59 @@
     <div class="container-fluid">
         <div class="row">
             <!-- Sidebar (if logged in) -->
-            <?php if (isset($_SESSION['user_id'])): ?>
+            <?php if (isset($_SESSION['user_id'])): 
+                // 권한 체크 헬퍼 함수
+                $db = new \App\Services\Core\Database();
+                $user = $db->table('users')->where('id', $_SESSION['user_id'])->first();
+                
+                $hasPermission = function($permission) use ($user) {
+                    if (!$user) return false;
+                    if ($user['role'] === 'super_admin') return true;
+                    if ($permission === 'admin_access') return in_array($user['role'], ['admin', 'super_admin']);
+                    
+                    $permissions = json_decode($user['permissions'] ?? '{}', true);
+                    if ($user['role'] === 'admin' && empty($permissions)) {
+                        return $permission !== 'system_settings';
+                    }
+                    
+                    return $permissions[$permission] ?? false;
+                };
+            ?>
                 <div class="col-md-2 admin-sidebar p-3">
                     <nav class="nav flex-column">
+                        <?php if ($hasPermission('dashboard')): ?>
                         <a class="nav-link active" href="/admin">
                             <i class="bi bi-speedometer2"></i> 대시보드
                         </a>
+                        <?php endif; ?>
+                        
+                        <?php if ($hasPermission('members')): ?>
                         <a class="nav-link" href="/admin/members">
                             <i class="bi bi-people"></i> 회원 관리
                         </a>
+                        <?php endif; ?>
+                        
+                        <?php if ($hasPermission('projects')): ?>
                         <a class="nav-link" href="/admin/projects">
                             <i class="bi bi-folder"></i> 프로젝트 관리
                         </a>
+                        <?php endif; ?>
+                        
+                        <?php if ($hasPermission('dashboard')): ?>
                         <a class="nav-link" href="/admin/payments">
                             <i class="bi bi-credit-card"></i> 결제 관리
                         </a>
                         <a class="nav-link" href="/admin/settlements">
                             <i class="bi bi-cash-stack"></i> 정산 관리
                         </a>
+                        <?php endif; ?>
                         
+                        <?php if ($hasPermission('ceo_club') || $hasPermission('policy_sources') || $hasPermission('dashboard')): ?>
                         <hr class="my-2" style="border-color: rgba(255,193,7,0.2);">
+                        <?php endif; ?>
                         
                         <!-- CEO 클럽 관리 -->
+                        <?php if ($hasPermission('ceo_club')): ?>
                         <a class="nav-link d-flex justify-content-between align-items-center" 
                            data-bs-toggle="collapse" href="#ceoClubMenu" role="button" aria-expanded="false">
                             <span><i class="bi bi-trophy-fill"></i> CEO 클럽 관리</span>
@@ -197,10 +228,11 @@
                                 <i class="bi bi-bar-chart"></i> 통계 분석
                             </a>
                         </div>
-                        
                         <hr class="my-2" style="border-color: rgba(255,193,7,0.2);">
+                        <?php endif; ?>
                         
                         <!-- AI 시스템 -->
+                        <?php if ($hasPermission('dashboard')): ?>
                         <a class="nav-link d-flex justify-content-between align-items-center" 
                            data-bs-toggle="collapse" href="#aiSystemMenu" role="button" aria-expanded="false">
                             <span><i class="bi bi-robot"></i> AI 시스템</span>
@@ -217,22 +249,26 @@
                                 <i class="bi bi-chat-square-text"></i> AI 프롬프트
                             </a>
                         </div>
-                        
                         <hr class="my-2" style="border-color: rgba(255,193,7,0.2);">
+                        <?php endif; ?>
                         
                         <!-- 자동 수집 시스템 -->
+                        <?php if ($hasPermission('policy_sources')): ?>
                         <a class="nav-link d-flex justify-content-between align-items-center" 
-                           data-bs-toggle="collapse" href="#collectionSystemMenu" role="button" aria-expanded="false">
+                           data-bs-toggle="collapse" href="#collectionSystemMenu" role="button" aria-expanded="true">
                             <span><i class="bi bi-download"></i> 자동 수집 시스템</span>
                             <i class="bi bi-chevron-down"></i>
                         </a>
-                        <div class="collapse" id="collectionSystemMenu">
+                        <div class="collapse show" id="collectionSystemMenu">
                             <a class="nav-link ps-4" href="/admin/policy-sources">
                                 <i class="bi bi-link-45deg"></i> 정책 소스 관리
                             </a>
+                            <?php if ($hasPermission('system_settings')): ?>
                             <a class="nav-link ps-4" href="/admin/system-settings">
                                 <i class="bi bi-gear"></i> 시스템 설정
                             </a>
+                            <?php endif; ?>
+                            <?php if ($hasPermission('policy_collection')): ?>
                             <a class="nav-link ps-4" href="/admin/policy-collection">
                                 <i class="bi bi-database"></i> 수집 데이터 관리
                             </a>
@@ -245,7 +281,9 @@
                             <a class="nav-link ps-4" href="/admin/collection-logs">
                                 <i class="bi bi-clock-history"></i> 수집 로그
                             </a>
+                            <?php endif; ?>
                         </div>
+                        <?php endif; ?>
                     </nav>
                 </div>
                 <div class="col-md-10 admin-content">

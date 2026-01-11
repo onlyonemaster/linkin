@@ -128,6 +128,69 @@ class BaseController {
     }
     
     /**
+     * 특정 권한 확인
+     * 
+     * @param string $permission 권한 키 (예: 'policy_sources', 'members')
+     * @return bool 권한 있으면 true
+     */
+    protected function hasPermission(string $permission): bool {
+        $user = $this->getCurrentUser();
+        
+        if (!$user) {
+            return false;
+        }
+        
+        // 슈퍼 관리자는 모든 권한 보유
+        if ($user['role'] === 'super_admin') {
+            return true;
+        }
+        
+        // admin_access 권한 체크 (관리자 페이지 기본 접근)
+        if ($permission === 'admin_access') {
+            return in_array($user['role'], ['admin', 'super_admin']);
+        }
+        
+        // 일반 관리자는 permissions가 비어있으면 system_settings 제외한 모든 권한
+        if ($user['role'] === 'admin' && empty($user['permissions'])) {
+            return $permission !== 'system_settings';
+        }
+        
+        // permissions JSON 파싱
+        $permissions = json_decode($user['permissions'] ?? '{}', true);
+        
+        if (!is_array($permissions)) {
+            return false;
+        }
+        
+        // 개별 권한 확인
+        return $permissions[$permission] ?? false;
+    }
+    
+    /**
+     * 권한 필요 (없으면 403)
+     * 
+     * @param string $permission 권한 키
+     */
+    protected function requirePermission(string $permission): void {
+        if (!$this->hasPermission($permission)) {
+            http_response_code(403);
+            $this->view('errors/403', [
+                'pageTitle' => '접근 거부',
+                'message' => '이 기능에 접근할 권한이 없습니다',
+                'permission' => $permission,
+            ], 'main');
+            exit;
+        }
+    }
+    
+    /**
+     * 로그인 여부 확인
+     */
+    protected function isLoggedIn(): bool {
+        return isset($_SESSION['user_id']);
+    }
+    
+    /**
      * POST 데이터 가져오기
      */
     protected function input(string $key, $default = null) {
