@@ -121,18 +121,6 @@ class PolicyController extends BaseController {
                 ->get();
         }
         
-        // 전체 개수 조회
-        $totalQuery = clone $query;
-        $total = $totalQuery->count();
-        
-        // 페이징 적용
-        $offset = ($page - 1) * $perPage;
-        $policies = $query
-            ->orderBy('collected_at', 'DESC')
-            ->limit($perPage)
-            ->offset($offset)
-            ->get();
-        
         // 담당기관 목록 조회 (필터용)
         $organizations = $this->db->table('policy_raw_data')
             ->select('DISTINCT organization')
