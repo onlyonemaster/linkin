@@ -40,11 +40,20 @@ try {
     // 로그인
     $result = $auth->login($email, $password);
     
+    // 사용자 역할 조회
+    $db = getDB();
+    $stmt = $db->prepare("SELECT role, username, email_verified FROM users WHERE id = ?");
+    $stmt->execute([$result['userId']]);
+    $userInfo = $stmt->fetch(PDO::FETCH_ASSOC);
+    
     successResponse([
         'userId' => $result['userId'],
         'uuid' => $result['uuid'],
         'token' => $result['token'],
-        'refreshToken' => $result['refreshToken']
+        'refreshToken' => $result['refreshToken'],
+        'role' => $userInfo['role'],
+        'username' => $userInfo['username'],
+        'email_verified' => $userInfo['email_verified']
     ], '로그인 성공');
     
 } catch (Exception $e) {

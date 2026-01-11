@@ -748,17 +748,24 @@
                 
                 if (data.success) {
                     alertDiv.className = 'alert-modal success';
-                    alertDiv.textContent = '✅ 로그인 성공! 잠시 후 브라우저를 다운로드하세요.';
+                    alertDiv.textContent = '✅ 로그인 성공!';
                     alertDiv.style.display = 'block';
                     
-                    // 토큰 저장
+                    // 토큰 및 사용자 정보 저장
                     localStorage.setItem('auth_token', data.data.token);
                     localStorage.setItem('user_email', email);
+                    localStorage.setItem('user_role', data.data.role);
+                    localStorage.setItem('user_name', data.data.username);
                     
+                    // 역할에 따라 다른 페이지로 이동
                     setTimeout(() => {
                         closeLoginModal();
-                        window.location.href = '/download.html';
-                    }, 2000);
+                        if (data.data.role === 'super_admin' || data.data.role === 'admin') {
+                            window.location.href = '/admin/dashboard.html';
+                        } else {
+                            window.location.href = '/download.html';
+                        }
+                    }, 1500);
                 } else {
                     alertDiv.className = 'alert-modal error';
                     alertDiv.textContent = '❌ ' + data.error;
