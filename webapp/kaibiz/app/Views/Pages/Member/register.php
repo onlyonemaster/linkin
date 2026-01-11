@@ -255,4 +255,27 @@ checkFormReady();
     cursor: not-allowed;
     opacity: 0.6;
 }
+
+/* 체크박스 강조 스타일 */
+.form-check-input {
+    width: 1.25em;
+    height: 1.25em;
+    border: 2px solid #6c757d !important;
+    border-radius: 0.25em;
+}
+
+.form-check-input:hover {
+    border-color: #0d6efd !important;
+    cursor: pointer;
+}
+
+.form-check-input:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd !important;
+}
+
+.form-check-input:focus {
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
 </style>
