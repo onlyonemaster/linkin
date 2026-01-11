@@ -158,6 +158,34 @@ class PolicyController extends BaseController {
             ");
             $catStmt->execute([':policy_id' => $policy['id']]);
             $policy['categories'] = $catStmt->fetchAll(\PDO::FETCH_ASSOC);
+            
+            // 🆕 모집 상태 계산
+            $now = new \DateTime();
+            $policy['recruitment_status'] = 'ongoing'; // 기본값: 연중 모집
+            $policy['days_remaining'] = null;
+            
+            if ($policy['end_date']) {
+                $endDate = new \DateTime($policy['end_date']);
+                $interval = $now->diff($endDate);
+                $daysRemaining = (int)$interval->format('%R%a'); // 부호 포함 일수
+                
+                if ($daysRemaining < 0) {
+                    // 마감됨
+                    $policy['recruitment_status'] = 'closed';
+                } elseif ($daysRemaining === 0) {
+                    // 오늘 마감
+                    $policy['recruitment_status'] = 'closing_today';
+                    $policy['days_remaining'] = 0;
+                } elseif ($daysRemaining <= 7) {
+                    // 7일 이내 마감
+                    $policy['recruitment_status'] = 'closing_soon';
+                    $policy['days_remaining'] = $daysRemaining;
+                } else {
+                    // 모집 중
+                    $policy['recruitment_status'] = 'open';
+                    $policy['days_remaining'] = $daysRemaining;
+                }
+            }
         }
         
         // 페이징 정보 계산

@@ -466,6 +466,7 @@ class MasterCollector
     private function saveAnalysis(int $rawDataId, array $analysis): void
     {
         try {
+            // 1. policy_analysis_results에 저장
             $this->db->execute(
                 "INSERT INTO policy_analysis_results 
                  (raw_data_id, is_genuine, relevance_score, category, support_type, 
@@ -487,9 +488,53 @@ class MasterCollector
                 ]
             );
             
+            // 🆕 2. policy_raw_data의 start_date, end_date 업데이트
+            $startDate = $analysis['start_date'] ?? null;
+            $endDate = $analysis['end_date'] ?? $analysis['deadline'] ?? null;
+            
+            // 날짜 정규화
+            $startDate = $this->normalizeDateValue($startDate);
+            $endDate = $this->normalizeDateValue($endDate);
+            
+            if ($startDate || $endDate) {
+                $this->db->execute(
+                    "UPDATE policy_raw_data 
+                     SET start_date = ?, end_date = ? 
+                     WHERE id = ?",
+                    [$startDate, $endDate, $rawDataId]
+                );
+                
+                error_log("[MasterCollector] 날짜 업데이트: Policy ID {$rawDataId} - Start: {$startDate}, End: {$endDate}");
+            }
+            
         } catch (\Exception $e) {
             error_log("[MasterCollector] Failed to save analysis: " . $e->getMessage());
         }
+    }
+    
+    /**
+     * 🆕 날짜 값 정규화
+     */
+    private function normalizeDateValue($date): ?string
+    {
+        if (empty($date) || $date === 'null' || $date === 'NULL') {
+            return null;
+        }
+        
+        $date = trim($date);
+        
+        // '정보 없음', '미정' 등은 null로
+        if (in_array($date, ['정보 없음', '없음', '미정', '확인 불가', 'N/A', '상시모집', '연중모집'])) {
+            return null;
+        }
+        
+        // YYYY-MM-DD 형식 검증
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+            error_log("[MasterCollector] 잘못된 날짜 형식: {$date}");
+            return null;
+        }
+        
+        return $date;
     }
     
     /**

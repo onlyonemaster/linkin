@@ -88,17 +88,32 @@
                                         <?php endforeach; ?>
                                     <?php endif; ?>
                                     
-                                    <?php if ($policy['end_date']): ?>
-                                        <?php
-                                        $today = new DateTime();
-                                        $endDate = new DateTime($policy['end_date']);
-                                        $diff = $today->diff($endDate);
-                                        if ($diff->invert == 0 && $diff->days <= 7):
-                                        ?>
-                                            <span class="badge bg-warning text-dark ms-1">
-                                                <i class="bi bi-clock"></i> D-<?= $diff->days ?>
-                                            </span>
-                                        <?php endif; ?>
+                                    <!-- 🆕 모집 상태 배지 -->
+                                    <?php
+                                    $status = $policy['recruitment_status'] ?? 'ongoing';
+                                    $daysRemaining = $policy['days_remaining'] ?? null;
+                                    ?>
+                                    
+                                    <?php if ($status === 'closed'): ?>
+                                        <span class="badge bg-secondary ms-1">
+                                            <i class="bi bi-x-circle"></i> 마감
+                                        </span>
+                                    <?php elseif ($status === 'closing_today'): ?>
+                                        <span class="badge bg-danger ms-1 fw-bold">
+                                            <i class="bi bi-alarm"></i> 오늘 마감!
+                                        </span>
+                                    <?php elseif ($status === 'closing_soon'): ?>
+                                        <span class="badge bg-warning text-dark ms-1">
+                                            <i class="bi bi-clock"></i> D-<?= $daysRemaining ?>
+                                        </span>
+                                    <?php elseif ($status === 'open' && $daysRemaining !== null): ?>
+                                        <span class="badge bg-info text-dark ms-1">
+                                            <i class="bi bi-calendar-check"></i> 모집중 (D-<?= $daysRemaining ?>)
+                                        </span>
+                                    <?php else: ?>
+                                        <span class="badge bg-primary ms-1">
+                                            <i class="bi bi-infinity"></i> 상시 모집
+                                        </span>
                                     <?php endif; ?>
                                 </div>
                                 
