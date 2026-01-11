@@ -37,10 +37,11 @@
                         <form id="profileForm">
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label class="form-label">이메일 *</label>
+                                    <label class="form-label">이메일</label>
                                     <input type="email" name="email" class="form-control" 
-                                           value="<?= htmlspecialchars($currentUser['email']) ?>" readonly>
-                                    <small class="text-muted">이메일은 변경할 수 없습니다</small>
+                                           value="<?= htmlspecialchars($currentUser['email'] ?? '') ?>"
+                                           placeholder="example@email.com">
+                                    <small class="text-muted">알림을 받을 이메일 주소 (선택)</small>
                                 </div>
                                 
                                 <div class="col-md-6">

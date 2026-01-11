@@ -278,6 +278,7 @@ class MemberController extends BaseController {
         $userId = $_SESSION['user_id'];
         
         $updateData = [
+            'email' => $this->input('email') ?: null,  // 이메일 추가 (빈 값이면 NULL)
             'username' => $this->input('username'),
             'phone' => $this->input('phone'),
             'updated_at' => date('Y-m-d H:i:s'),
