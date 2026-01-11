@@ -2,7 +2,7 @@
     <div class="container">
         <!-- 뒤로가기 -->
         <div class="mb-3">
-            <a href="/policy/<?= $project['id'] ?>" class="btn btn-outline-secondary btn-sm">
+            <a href="/policy/<?= $policy['id'] ?>" class="btn btn-outline-secondary btn-sm">
                 <i class="bi bi-arrow-left"></i> 프로젝트로 돌아가기
             </a>
         </div>
@@ -13,7 +13,7 @@
                 <h1 class="fw-bold mb-2">
                     <i class="bi bi-pencil-square text-primary"></i> 정책사업 신청
                 </h1>
-                <h5 class="text-muted"><?= htmlspecialchars($project['title']) ?></h5>
+                <h5 class="text-muted"><?= htmlspecialchars($policy['title']) ?></h5>
             </div>
         </div>
         
@@ -117,7 +117,7 @@
             
             <!-- 제출 버튼 -->
             <div class="d-flex justify-content-between">
-                <a href="/policy/<?= $project['id'] ?>" class="btn btn-outline-secondary">
+                <a href="/policy/<?= $policy['id'] ?>" class="btn btn-outline-secondary">
                     <i class="bi bi-x-circle"></i> 취소
                 </a>
                 <button type="submit" class="btn btn-primary btn-lg">
@@ -148,7 +148,7 @@ document.getElementById('applyForm').addEventListener('submit', async (e) => {
     submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>처리중...';
     
     try {
-        const response = await fetch('/policy/apply/<?= $project['id'] ?>', {
+        const response = await fetch('/policy/apply/<?= $policy['id'] ?>', {
             method: 'POST',
             body: formData
         });
@@ -157,7 +157,7 @@ document.getElementById('applyForm').addEventListener('submit', async (e) => {
         
         if (result.success) {
             alert('신청이 완료되었습니다!');
-            window.location.href = result.redirect || '/policy/<?= $project['id'] ?>';
+            window.location.href = result.redirect || '/policy/<?= $policy['id'] ?>';
         } else {
             alert(result.message || '신청에 실패했습니다');
             submitBtn.disabled = false;
