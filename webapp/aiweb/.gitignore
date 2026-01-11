@@ -1,0 +1,56 @@
+# 의존성
+node_modules/
+vendor/
+
+# 환경 설정
+.env
+.env.local
+.env.production
+
+# 빌드 결과물
+/browser/dist/
+/browser/build/
+/public/downloads/*.exe
+/public/downloads/*.dmg
+/public/downloads/*.zip
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 로그
+*.log
+/logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 테스트 커버리지
+coverage/
+.nyc_output/
+
+# 캐시
+.cache/
+.parcel-cache/
+
+# 임시 파일
+tmp/
+temp/
+
+# 민감한 정보
+/includes/config.local.php
+*.pem
+*.key
+*.crt
+
+# 백업 파일
+*.backup
+*.bak
+*.old

@@ -1,0 +1,121 @@
+Loading config file: app
+[Database] Connecting to: host=localhost, port=3306, db=kaibizdb, user=kaibiz
+[Database] Connection successful
+========================================
+[MasterCollector] ========================================
+🚀 K-AIBA AI 정책사업 수집 시작
+[MasterCollector] 🚀 K-AIBA AI 정책사업 수집 시작
+시작 시간: 2026-01-12 02:20:05
+[MasterCollector] 시작 시간: 2026-01-12 02:20:05
+========================================
+
+[MasterCollector] ========================================
+
+[ConfigLoader] Loaded 22 system settings
+[ConfigLoader] Loaded 1 active policy sources
+📋 활성 소스: 1개
+
+[MasterCollector] 📋 활성 소스: 1개
+
+📡 처리 중: 고용노동부
+[MasterCollector] 📡 처리 중: 고용노동부
+   📋 리스트 페이지: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubList.do
+[MasterCollector]    📋 리스트 페이지: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubList.do
+     📥 Fetching: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubList.do
+  ❌ URL 패턴 불일치: 나쁜 URL 패턴: 목록 페이지만
+        ❌ Validation failed (Stage 1): 나쁜 URL 패턴: 목록 페이지만
+   ✅ 리스트 페이지 크롤링 완료 (길이: 1,463자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 1,463자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 354개 링크 발견
+     🔍 정규식 필터링: 11개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 10개 링크
+   🔗 추출된 링크: 10개
+[MasterCollector]    🔗 추출된 링크: 10개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+     📥 Fetching: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubView.do?bbs_seq=20260100330
+  ❌ HTML 구조 부적합 (10점)
+        ❌ Validation failed (Stage 2): 날짜 형식 발견
+      📥 크롤링 완료 (길이: 865자)
+[MasterCollector]       📥 크롤링 완료 (길이: 865자)
+[MasterCollector] AI 분류 완료: Policy ID 12 - 컨설팅/멘토링, 인력양성/교육
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: Yes
+      🤖 분석 완료: 점수=0, 진위=Yes
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=Yes
+        ❌ AUTO REJECTED: 관련성 낮음 (점수: 0)
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+     📥 Fetching: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubView.do?bbs_seq=20260100222
+  ❌ HTML 구조 부적합 (10점)
+        ❌ Validation failed (Stage 2): 날짜 형식 발견
+      📥 크롤링 완료 (길이: 811자)
+[MasterCollector]       📥 크롤링 완료 (길이: 811자)
+[MasterCollector] AI 분류 완료: Policy ID 13 - 인력양성/교육, 기타
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: Yes
+      🤖 분석 완료: 점수=0, 진위=Yes
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=Yes
+        ❌ AUTO REJECTED: 관련성 낮음 (점수: 0)
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+     📥 Fetching: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubView.do?bbs_seq=20260100094
+  ❌ HTML 구조 부적합 (35점)
+        ❌ Validation failed (Stage 2): 핵심 키워드 발견: 신청기간, 신청방법; 날짜 형식 발견
+      📥 크롤링 완료 (길이: 975자)
+[MasterCollector]       📥 크롤링 완료 (길이: 975자)
+[MasterCollector] AI 분류 완료: Policy ID 14 - 인력양성/교육, 기타
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: Yes
+      🤖 분석 완료: 점수=0, 진위=Yes
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=Yes
+[MasterCollector] 날짜 업데이트: Policy ID 14 - Start: 2025-01-05, End: 2025-01-26
+        ❌ AUTO REJECTED: 관련성 낮음 (점수: 0)
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   ✅ 완료: 승인=0, 거절=3, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=3, 보류=0
+
+
+========================================
+[MasterCollector] 
+========================================
+✅ 수집 완료!
+[MasterCollector] ✅ 수집 완료!
+========================================
+[MasterCollector] ========================================
+처리 소스: 1/1개
+[MasterCollector] 처리 소스: 1/1개
+검색 결과: 3개
+[MasterCollector] 검색 결과: 3개
+크롤링 완료: 3개
+[MasterCollector] 크롤링 완료: 3개
+AI 분석: 3개
+[MasterCollector] AI 분석: 3개
+자동 승인: 0개 ✅
+[MasterCollector] 자동 승인: 0개 ✅
+자동 거절: 3개 ❌
+[MasterCollector] 자동 거절: 3개 ❌
+수동 검토: 0개 ⏳
+[MasterCollector] 수동 검토: 0개 ⏳
+중복 제외: 0개
+[MasterCollector] 중복 제외: 0개
+
+실행 시간: 55.16초
+[MasterCollector] 
+실행 시간: 55.16초
+종료 시간: 2026-01-12 02:21:00
+[MasterCollector] 종료 시간: 2026-01-12 02:21:00
+========================================
+
+[MasterCollector] ========================================
+

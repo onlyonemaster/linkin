@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Sidebar</title>
+  <link rel="stylesheet" href="css/sidebar.css">
+</head>
+<body>
+  <div class="sidebar-container">
+    <!-- 탭 메뉴 -->
+    <div class="tabs">
+      <button class="tab active" data-tab="ai">AI 채팅</button>
+      <button class="tab" data-tab="fit">FIT</button>
+      <button class="tab" data-tab="pin">PIN</button>
+    </div>
+
+    <!-- AI 채팅 탭 -->
+    <div class="tab-content active" id="tab-ai">
+      <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+          <div class="welcome-message">
+            <h3>👋 안녕하세요!</h3>
+            <p>AI Pin & Fit 브라우저입니다.<br>무엇을 도와드릴까요?</p>
+          </div>
+        </div>
+        <div class="chat-input-container">
+          <textarea 
+            id="chat-input" 
+            class="chat-input" 
+            placeholder="메시지를 입력하세요..."
+            rows="3"
+          ></textarea>
+          <button id="btn-send-chat" class="btn-send">
+            <svg width="20" height="20" viewBox="0 0 20 20">
+              <path d="M2 10l16-8-8 16-2-8-6-0z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIT 매칭 탭 -->
+    <div class="tab-content" id="tab-fit">
+      <div class="matching-container">
+        <div class="matching-header">
+          <h3>🎯 FIT 매칭</h3>
+          <p class="matching-description">적합성 기반 추천</p>
+        </div>
+
+        <div class="matching-input-group">
+          <input 
+            type="text" 
+            id="fit-query" 
+            class="matching-input" 
+            placeholder="찾고 있는 것을 입력하세요..."
+          />
+          <select id="fit-type" class="matching-select">
+            <option value="content">콘텐츠</option>
+            <option value="tool">도구</option>
+            <option value="solution">솔루션</option>
+            <option value="general">일반</option>
+          </select>
+          <button id="btn-fit-match" class="btn-match">매칭 시작</button>
+        </div>
+
+        <div class="matching-results" id="fit-results">
+          <p class="text-muted text-center">아직 매칭 결과가 없습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIN 매칭 탭 -->
+    <div class="tab-content" id="tab-pin">
+      <div class="matching-container">
+        <div class="matching-header">
+          <h3>📍 PIN 매칭</h3>
+          <p class="matching-description">정확성 기반 검색</p>
+        </div>
+
+        <div class="matching-input-group">
+          <input 
+            type="text" 
+            id="pin-query" 
+            class="matching-input" 
+            placeholder="정확한 검색어를 입력하세요..."
+          />
+          <select id="pin-match-type" class="matching-select">
+            <option value="exact">정확한 매칭</option>
+            <option value="keyword">키워드</option>
+            <option value="semantic">의미론적</option>
+          </select>
+          <select id="pin-target-type" class="matching-select">
+            <option value="general">일반</option>
+            <option value="specific">구체적</option>
+            <option value="technical">기술적</option>
+          </select>
+          <button id="btn-pin-match" class="btn-match">매칭 시작</button>
+        </div>
+
+        <div class="matching-results" id="pin-results">
+          <p class="text-muted text-center">아직 매칭 결과가 없습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api-client.js"></script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>

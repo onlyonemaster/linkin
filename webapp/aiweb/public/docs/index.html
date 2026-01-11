@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문서 - AI Pin & Fit 브라우저</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+            line-height: 1.6;
+            color: #1a202c;
+            background-color: #f7fafc;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 헤더 */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        /* 메인 콘텐츠 */
+        main {
+            padding: 60px 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2d3748;
+        }
+        
+        .docs-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            font-size: 1.1rem;
+            color: #4a5568;
+        }
+        
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+        
+        .doc-category {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .doc-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+        
+        .category-description {
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+        }
+        
+        .doc-links {
+            list-style: none;
+        }
+        
+        .doc-links li {
+            margin-bottom: 12px;
+        }
+        
+        .doc-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .doc-links a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        /* 빠른 시작 가이드 */
+        .quick-start {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-top: 4rem;
+            text-align: center;
+        }
+        
+        .quick-start h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .quick-start p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .quick-start-btn {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        
+        .quick-start-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* 푸터 */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">🔮 AI Pin & Fit</div>
+                <nav>
+                    <a href="/">홈</a>
+                    <a href="/docs/">문서</a>
+                    <a href="/download.html">다운로드</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>📚 AI Pin & Fit 브라우저 문서</h1>
+            
+            <div class="docs-intro">
+                <p>AI Pin & Fit 브라우저 사용법과 개발 가이드를 확인하세요.<br>
+                FIT(적합) + PIN(정확) 이중 매칭 엔진의 모든 기능을 활용할 수 있습니다.</p>
+            </div>
+
+            <div class="docs-grid">
+                <!-- 시작하기 -->
+                <div class="doc-category">
+                    <div class="category-icon">🚀</div>
+                    <h2 class="category-title">시작하기</h2>
+                    <p class="category-description">
+                        설치부터 첫 사용까지 단계별로 안내합니다.
+                    </p>
+                    <ul class="doc-links">
+                        <li><a href="/download.html">다운로드 및 설치</a></li>
+                        <li><a href="#getting-started">빠른 시작 가이드</a></li>
+                        <li><a href="#system-requirements">시스템 요구사항</a></li>
+                        <li><a href="#first-steps">첫 실행 가이드</a></li>
+                    </ul>
+                </div>
+
+                <!-- 핵심 기능 -->
+                <div class="doc-category">
+                    <div class="category-icon">🌟</div>
+                    <h2 class="category-title">핵심 기능</h2>
+                    <p class="category-description">
+                        60가지 핵심 기능의 상세 사용법을 확인하세요.
+                    </p>
+                    <ul class="doc-links">
+                        <li><a href="/docs/features.html">60가지 핵심 기능 전체보기</a></li>
+                        <li><a href="#fit-matching">FIT 매칭 엔진 사용법</a></li>
+                        <li><a href="#pin-matching">PIN 매칭 엔진 사용법</a></li>
+                        <li><a href="#ai-chat">AI 채팅 기능</a></li>
+                    </ul>
+                </div>
+
+                <!-- 사용자 가이드 -->
+                <div class="doc-category">
+                    <div class="category-icon">📖</div>
+                    <h2 class="category-title">사용자 가이드</h2>
+                    <p class="category-description">
+                        일상 업무에서 활용하는 방법을 배워보세요.
+                    </p>
+                    <ul class="doc-links">
+                        <li><a href="#browsing">웹 브라우징 기본</a></li>
+                        <li><a href="#profile">프로필 설정 및 관리</a></li>
+                        <li><a href="#bookmarks">북마크 관리</a></li>
+                        <li><a href="#statistics">사용 통계 확인</a></li>
+                    </ul>
+                </div>
+
+                <!-- 개발자 문서 -->
+                <div class="doc-category">
+                    <div class="category-icon">💻</div>
+                    <h2 class="category-title">개발자 문서</h2>
+                    <p class="category-description">
+                        API 및 확장 기능 개발을 위한 기술 문서입니다.
+                    </p>
+                    <ul class="doc-links">
+                        <li><a href="#api-overview">API 개요</a></li>
+                        <li><a href="#authentication">인증 시스템</a></li>
+                        <li><a href="#endpoints">API 엔드포인트</a></li>
+                        <li><a href="#extension-dev">확장 프로그램 개발</a></li>
+                    </ul>
+                </div>
+
+                <!-- API 레퍼런스 -->
+                <div class="doc-category">
+                    <div class="category-icon">📡</div>
+                    <h2 class="category-title">API 레퍼런스</h2>
+                    <p class="category-description">
+                        서버 API 상세 명세 및 사용 예제입니다.
+                    </p>
+                    <ul class="doc-links">
+                        <li><a href="#auth-api">인증 API</a></li>
+                        <li><a href="#user-api">사용자 관리 API</a></li>
+                        <li><a href="#matching-api">매칭 API</a></li>
+                        <li><a href="#analytics-api">통계 API</a></li>
+                    </ul>
+                </div>
+
+                <!-- FAQ & 지원 -->
+                <div class="doc-category">
+                    <div class="category-icon">❓</div>
+                    <h2 class="category-title">FAQ & 지원</h2>
+                    <p class="category-description">
+                        자주 묻는 질문과 문제 해결 방법입니다.
+                    </p>
+                    <ul class="doc-links">
+                        <li><a href="#faq">자주 묻는 질문</a></li>
+                        <li><a href="#troubleshooting">문제 해결</a></li>
+                        <li><a href="#community">커뮤니티</a></li>
+                        <li><a href="mailto:support@aiweb.kiam.kr">이메일 지원</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 빠른 시작 가이드 -->
+            <div class="quick-start" id="getting-started">
+                <h2>🚀 5분 만에 시작하기</h2>
+                <p>소스 코드를 다운로드하고 빌드하여 바로 사용해보세요!</p>
+                <a href="/download.html" class="quick-start-btn">지금 다운로드</a>
+            </div>
+
+            <!-- API 서버 정보 -->
+            <div style="margin-top: 4rem; padding: 30px; background: white; border-radius: 12px;">
+                <h2 style="color: #667eea; margin-bottom: 1rem;">🔌 API 서버</h2>
+                <p style="color: #4a5568; margin-bottom: 1rem;">
+                    AI Pin & Fit 브라우저는 RESTful API를 통해 서버와 통신합니다.
+                </p>
+                <div style="background: #f7fafc; padding: 20px; border-radius: 8px; font-family: monospace;">
+                    <p><strong>Base URL:</strong> https://aiweb.kiam.kr/api</p>
+                    <p style="margin-top: 0.5rem;"><strong>인증 방식:</strong> JWT Bearer Token</p>
+                    <p style="margin-top: 0.5rem;"><strong>콘텐츠 타입:</strong> application/json</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AI Pin & Fit 브라우저. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">나를 대신해 세상과 일하는 디지털 분신</p>
+        </div>
+    </footer>
+</body>
+</html>

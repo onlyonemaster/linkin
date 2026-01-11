@@ -1,0 +1,66 @@
+AI Pin & Fit Browser - 설치 가이드
+=====================================
+
+시스템 요구사항
+--------------
+- Node.js 16.x 이상
+- npm 8.x 이상
+- 4GB RAM 이상
+- 500MB 디스크 공간
+
+설치 방법
+---------
+
+1. 소스 코드 압축 해제
+   tar -xzf ai-pin-fit-browser-1.0.0-source.tar.gz
+   cd ai-pin-fit-browser-1.0.0
+
+2. 의존성 설치
+   npm install
+
+3. 개발 모드 실행
+   npm run dev
+
+4. 프로덕션 빌드 (선택사항)
+   
+   Linux:
+   npm run build:linux
+   
+   Windows (Windows 환경에서):
+   npm run build:win
+   
+   macOS (macOS 환경에서):
+   npm run build:mac
+
+5. 빌드된 파일은 dist/ 디렉토리에 생성됩니다.
+
+서버 설정
+---------
+브라우저는 다음 서버와 통신합니다:
+- API Server: https://aiweb.kiam.kr
+
+로그인 정보
+----------
+웹사이트에서 회원가입 후 브라우저에서 로그인하세요.
+
+문제 해결
+---------
+1. Electron 실행 오류
+   - Display 환경 변수 확인
+   - X11 포워딩 설정 확인
+
+2. 빌드 오류
+   - Node.js 버전 확인
+   - npm 캐시 삭제: npm cache clean --force
+   - node_modules 재설치: rm -rf node_modules && npm install
+
+3. API 연결 오류
+   - 네트워크 연결 확인
+   - 방화벽 설정 확인
+   - 서버 상태 확인: https://aiweb.kiam.kr
+
+지원
+----
+이메일: support@aiweb.kiam.kr
+웹사이트: https://aiweb.kiam.kr
+
