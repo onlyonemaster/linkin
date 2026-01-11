@@ -248,6 +248,84 @@ class AdminController extends BaseController {
     }
     
     /**
+     * 회원 정보 수정 (AJAX)
+     */
+    public function updateMember(string $id): void {
+        $this->requireAdmin();
+        
+        // 회원 존재 확인
+        $user = $this->db->table('users')->where('id', $id)->first();
+        if (!$user) {
+            $this->json(['success' => false, 'message' => '회원을 찾을 수 없습니다'], 404);
+            return;
+        }
+        
+        // 수정 데이터 수집
+        $data = [];
+        
+        if ($this->input('username')) {
+            $data['username'] = $this->input('username');
+        }
+        
+        if ($this->input('email')) {
+            // 이메일 중복 확인 (자기 자신 제외)
+            $existingEmail = $this->db->table('users')
+                ->where('email', $this->input('email'))
+                ->where('id', '!=', $id)
+                ->first();
+            
+            if ($existingEmail) {
+                $this->json(['success' => false, 'message' => '이미 사용 중인 이메일입니다'], 400);
+                return;
+            }
+            
+            $data['email'] = $this->input('email');
+        }
+        
+        if ($this->input('phone') !== null) {
+            $data['phone'] = $this->input('phone');
+        }
+        
+        if ($this->input('role')) {
+            $data['role'] = $this->input('role');
+        }
+        
+        if ($this->input('status')) {
+            $data['status'] = $this->input('status');
+        }
+        
+        if ($this->input('user_type')) {
+            $data['user_type'] = $this->input('user_type');
+        }
+        
+        // 데이터가 없으면 에러
+        if (empty($data)) {
+            $this->json(['success' => false, 'message' => '수정할 데이터가 없습니다'], 400);
+            return;
+        }
+        
+        // 수정 실행
+        $result = $this->db->table('users')
+            ->where('id', $id)
+            ->update($data);
+        
+        if ($result !== false) {
+            // 활동 로그
+            $this->logActivity('member_update', "회원 정보 수정: {$user['username']}", $id);
+            
+            $this->json([
+                'success' => true,
+                'message' => '회원 정보가 수정되었습니다',
+            ]);
+        } else {
+            $this->json([
+                'success' => false,
+                'message' => '회원 정보 수정에 실패했습니다',
+            ], 500);
+        }
+    }
+    
+    /**
      * 프로젝트 통합 관리
      */
     public function projects(): void {

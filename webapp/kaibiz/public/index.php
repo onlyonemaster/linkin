@@ -246,6 +246,7 @@ $router->get('/admin/logout', 'AdminController@logout');
 // 회원 관리
 $router->get('/admin/members', 'AdminController@members');
 $router->get('/admin/members/{id}', 'AdminController@memberDetail');
+$router->post('/admin/members/{id}/update', 'AdminController@updateMember');
 $router->post('/admin/members/{id}/status', 'AdminController@updateUserStatus');
 
 // 활동 로그
