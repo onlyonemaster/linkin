@@ -123,7 +123,7 @@ class PolicyController extends BaseController {
         
         // 원본 URL로 리다이렉트 (새 탭)
         // 또는 요약 페이지 표시
-        $this->view('policies/detail', [
+        $this->view('Policy.detail', [
             'policy' => $policy,
             'pageTitle' => $policy['title'],
         ]);
@@ -468,10 +468,10 @@ class PolicyController extends BaseController {
         if ($userId) {
             try {
                 $applications = $this->db->table('policy_applications')
-                    ->where('user_id', $userId)
+                    ->where('applicant_id', $userId)
                     ->get();
                 foreach ($applications as $app) {
-                    $myApplications[$app['policy_id']] = true;
+                    $myApplications[$app['project_id']] = true;
                 }
             } catch (\Exception $e) {
                 // 테이블이 없으면 빈 배열 유지
@@ -513,11 +513,11 @@ class PolicyController extends BaseController {
         // 이미 신청했는지 확인
         $userId = $_SESSION['user_id'] ?? 0;
         $existingApplication = $this->db->table('policy_applications')
-            ->where('user_id', $userId)
-            ->where('policy_id', $id)
+            ->where('applicant_id', $userId)
+            ->where('project_id', $id)
             ->first();
         
-        $this->view('policies/apply_form', [
+        $this->view('Policy.apply', [
             'policy' => $policy,
             'existingApplication' => $existingApplication,
             'pageTitle' => '정책 신청 - ' . $policy['title'],
@@ -548,8 +548,8 @@ class PolicyController extends BaseController {
         
         // 이미 신청했는지 확인
         $existing = $this->db->table('policy_applications')
-            ->where('user_id', $userId)
-            ->where('policy_id', $id)
+            ->where('applicant_id', $userId)
+            ->where('project_id', $id)
             ->first();
         
         if ($existing) {
@@ -559,11 +559,13 @@ class PolicyController extends BaseController {
         
         // 신청 내용 수집
         $data = [
-            'user_id' => $userId,
-            'policy_id' => $id,
-            'policy_title' => $policy['title'],
-            'organization' => $policy['organization'] ?? '',
-            'application_content' => $this->input('content', ''),
+            'applicant_id' => $userId,
+            'project_id' => $id,
+            'application_data' => json_encode([
+                'policy_title' => $policy['title'],
+                'organization' => $policy['organization'] ?? '',
+                'content' => $this->input('content', ''),
+            ]),
             'status' => 'submitted',
             'submitted_at' => date('Y-m-d H:i:s'),
         ];
