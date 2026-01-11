@@ -31,25 +31,94 @@ class PolicyController extends BaseController {
     public function list(): void {
         // 검색 조건
         $search = $this->input('search', '');
+        $category = $this->input('category', ''); // 🆕 분야 필터
         $organization = $this->input('organization', '');
         $page = (int)$this->input('page', 1);
         $perPage = 12; // 페이지당 12개 (3x4 그리드)
         
-        // 쿼리 빌더
-        $query = $this->db->table('policy_raw_data');
-        
-        // 기본 필터: status가 pending이 아닌 것들만 (분석 완료된 것만)
-        // 또는 title이 있는 것들만
-        $query->where('title', '!=', '');
-        
-        // 검색어 필터
-        if ($search) {
-            $query->where('title', 'LIKE', "%{$search}%");
-        }
-        
-        // 담당기관 필터
-        if ($organization) {
-            $query->where('organization', 'LIKE', "%{$organization}%");
+        // 분야 필터가 있는 경우 JOIN 쿼리 사용
+        if ($category) {
+            $pdo = $this->db->getConnection();
+            
+            // 분야 필터 적용된 쿼리
+            $whereConditions = ["p.title != ''"];
+            $params = [];
+            
+            if ($search) {
+                $whereConditions[] = "p.title LIKE :search";
+                $params[':search'] = "%{$search}%";
+            }
+            
+            if ($organization) {
+                $whereConditions[] = "p.organization LIKE :organization";
+                $params[':organization'] = "%{$organization}%";
+            }
+            
+            $whereConditions[] = "c.name = :category";
+            $params[':category'] = $category;
+            
+            $whereClause = implode(' AND ', $whereConditions);
+            
+            // 전체 개수 조회
+            $countQuery = "
+                SELECT COUNT(DISTINCT p.id) as total
+                FROM policy_raw_data p
+                INNER JOIN policy_category_mappings m ON p.id = m.policy_id
+                INNER JOIN policy_categories c ON m.category_id = c.id
+                WHERE {$whereClause}
+            ";
+            $countStmt = $pdo->prepare($countQuery);
+            $countStmt->execute($params);
+            $total = $countStmt->fetchColumn();
+            
+            // 페이징 적용
+            $offset = ($page - 1) * $perPage;
+            $params[':limit'] = $perPage;
+            $params[':offset'] = $offset;
+            
+            // 정책 조회
+            $query = "
+                SELECT DISTINCT p.*
+                FROM policy_raw_data p
+                INNER JOIN policy_category_mappings m ON p.id = m.policy_id
+                INNER JOIN policy_categories c ON m.category_id = c.id
+                WHERE {$whereClause}
+                ORDER BY p.collected_at DESC
+                LIMIT :limit OFFSET :offset
+            ";
+            $stmt = $pdo->prepare($query);
+            $stmt->execute($params);
+            $policies = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+            
+        } else {
+            // 분야 필터가 없는 경우 기존 쿼리 사용
+            $query = $this->db->table('policy_raw_data');
+            
+            // 기본 필터: status가 pending이 아닌 것들만 (분석 완료된 것만)
+            // 또는 title이 있는 것들만
+            $query->where('title', '!=', '');
+            
+            // 검색어 필터
+            if ($search) {
+                $query->where('title', 'LIKE', "%{$search}%");
+            }
+            
+            // 담당기관 필터
+            if ($organization) {
+                $query->where('organization', 'LIKE', "%{$organization}%");
+            }
+            
+            // 전체 개수 조회
+            $totalQuery = clone $query;
+            $total = $totalQuery->count();
+            
+            // 페이징 적용
+            $offset = ($page - 1) * $perPage;
+            $policies = $query
+                ->orderBy('collected_at', 'DESC')
+                ->limit($perPage)
+                ->offset($offset)
+                ->get();
         }
         
         // 전체 개수 조회
@@ -71,6 +140,12 @@ class PolicyController extends BaseController {
             ->orderBy('organization', 'ASC')
             ->get();
         
+        // 🆕 분야 목록 조회 (필터용)
+        $categories = $this->db->table('policy_categories')
+            ->where('is_active', 1)
+            ->orderBy('sort_order', 'ASC')
+            ->get();
+        
         // 소스 정보 조회
         $sources = [];
         foreach ($policies as &$policy) {
@@ -81,6 +156,20 @@ class PolicyController extends BaseController {
                 $sources[$policy['source_id']] = $source;
             }
             $policy['source'] = $sources[$policy['source_id']];
+            
+            // 🆕 각 정책의 분야 정보 조회
+            $policyCategories = [];
+            $pdo = $this->db->getConnection();
+            $catStmt = $pdo->prepare("
+                SELECT c.name, c.icon, c.color, m.is_primary
+                FROM policy_category_mappings m
+                INNER JOIN policy_categories c ON m.category_id = c.id
+                WHERE m.policy_id = :policy_id
+                ORDER BY m.is_primary DESC, c.sort_order ASC
+                LIMIT 2
+            ");
+            $catStmt->execute([':policy_id' => $policy['id']]);
+            $policy['categories'] = $catStmt->fetchAll(\PDO::FETCH_ASSOC);
         }
         
         // 페이징 정보 계산
@@ -108,9 +197,11 @@ class PolicyController extends BaseController {
         
         $this->view('policies/list', [
             'policies' => $policies,
+            'categories' => $categories, // 🆕
             'organizations' => $organizations,
             'pageTitle' => '정책사업',
             'search' => $search,
+            'category' => $category, // 🆕
             'organization' => $organization,
             'page' => $page,
             'perPage' => $perPage,

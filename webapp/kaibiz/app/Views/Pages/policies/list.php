@@ -16,14 +16,28 @@
         <!-- 검색 및 필터 -->
         <div class="card mb-4">
             <div class="card-body">
-                <form method="GET" action="/policies/list">
+                <form method="GET" action="/policy/list">
                     <div class="row g-3">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <input type="text" name="search" class="form-control" 
                                    placeholder="정책사업명으로 검색..." 
                                    value="<?= htmlspecialchars($search ?? '') ?>">
                         </div>
-                        <div class="col-md-4">
+                        
+                        <!-- 🆕 분야 드롭다운 -->
+                        <div class="col-md-3">
+                            <select name="category" class="form-select">
+                                <option value="">전체 분야</option>
+                                <?php foreach ($categories as $cat): ?>
+                                    <option value="<?= htmlspecialchars($cat['name']) ?>" 
+                                            <?= ($category ?? '') == $cat['name'] ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($cat['name']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-3">
                             <select name="organization" class="form-select">
                                 <option value="">전체 담당기관</option>
                                 <?php foreach ($organizations as $org): ?>
@@ -36,6 +50,7 @@
                                 <?php endforeach; ?>
                             </select>
                         </div>
+                        
                         <div class="col-md-2">
                             <button type="submit" class="btn btn-primary w-100">
                                 <i class="bi bi-search"></i> 검색
@@ -58,11 +73,20 @@
                     <div class="col-md-6 col-lg-4">
                         <div class="card h-100 hover-shadow policy-card">
                             <div class="card-body">
-                                <!-- 담당기관 배지 -->
+                                <!-- 담당기관 & 분야 배지 -->
                                 <div class="mb-2">
                                     <span class="badge bg-success">
                                         <?= htmlspecialchars($policy['organization'] ?? $policy['source']['name'] ?? '정부기관') ?>
                                     </span>
+                                    
+                                    <!-- 🆕 분야 배지 -->
+                                    <?php if (!empty($policy['categories'])): ?>
+                                        <?php foreach ($policy['categories'] as $cat): ?>
+                                            <span class="badge ms-1" style="background-color: <?= $cat['color'] ?? '#9E9E9E' ?>">
+                                                <i class="<?= $cat['icon'] ?? 'bi-tag' ?>"></i> <?= htmlspecialchars($cat['name']) ?>
+                                            </span>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
                                     
                                     <?php if ($policy['end_date']): ?>
                                         <?php
