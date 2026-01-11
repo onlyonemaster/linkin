@@ -113,9 +113,9 @@ class SupportController extends BaseController
      * 문의 상세 조회
      * GET /support/inquiry/{id}
      */
-    public function inquiryDetail(array $params): void
+    public function inquiryDetail(string $id): void
     {
-        $inquiryId = (int)$params['id'];
+        $inquiryId = (int)$id;
         $currentUser = $_SESSION['user'] ?? null;
         $userId = $currentUser['id'] ?? null;
 
@@ -235,9 +235,9 @@ class SupportController extends BaseController
      * 공지사항 상세
      * GET /support/notices/{id}
      */
-    public function noticeDetail(array $params): void
+    public function noticeDetail(string $id): void
     {
-        $noticeId = (int)$params['id'];
+        $noticeId = (int)$id;
 
         $result = $this->noticeService->getNotice($noticeId);
 
@@ -304,9 +304,9 @@ class SupportController extends BaseController
      * 채용 공고 상세
      * GET /support/jobs/{id}
      */
-    public function jobDetail(array $params): void
+    public function jobDetail(string $id): void
     {
-        $jobId = (int)$params['id'];
+        $jobId = (int)$id;
         $currentUser = $_SESSION['user'] ?? null;
 
         $result = $this->jobService->getJob($jobId);
@@ -331,9 +331,9 @@ class SupportController extends BaseController
      * 채용 지원 폼
      * GET /support/jobs/{id}/apply
      */
-    public function jobApply(array $params): void
+    public function jobApply(string $id): void
     {
-        $jobId = (int)$params['id'];
+        $jobId = (int)$id;
         $currentUser = $_SESSION['user'] ?? null;
 
         // 채용 공고 조회
@@ -357,11 +357,11 @@ class SupportController extends BaseController
      * 채용 지원 처리
      * POST /support/jobs/{id}/apply
      */
-    public function submitJobApplication(array $params): void
+    public function submitJobApplication(string $id): void
     {
         header('Content-Type: application/json');
 
-        $jobId = (int)$params['id'];
+        $jobId = (int)$id;
         $currentUser = $_SESSION['user'] ?? null;
 
         $data = [
