@@ -41,6 +41,12 @@ class SupportController extends BaseController
      */
     public function inquiry(): void
     {
+        // 로그인 확인
+        if (!$this->isLoggedIn()) {
+            $this->redirect('/member/login?redirect=' . urlencode('/support/inquiry'));
+            return;
+        }
+        
         $currentUser = $_SESSION['user'] ?? null;
         $userId = $currentUser['id'] ?? null;
 

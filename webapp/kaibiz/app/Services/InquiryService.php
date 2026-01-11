@@ -103,9 +103,20 @@ class InquiryService
 
             // 사용자 필터
             if ($userId) {
-                $query .= " AND (i.user_id = :user_id OR i.email = (SELECT email FROM users WHERE id = :user_id2))";
+                $query .= " AND i.user_id = :user_id";
                 $params['user_id'] = $userId;
-                $params['user_id2'] = $userId;
+            } else {
+                // 비로그인 사용자는 빈 결과 반환
+                return [
+                    'success' => true,
+                    'inquiries' => [],
+                    'pagination' => [
+                        'total' => 0,
+                        'current_page' => $page,
+                        'per_page' => $perPage,
+                        'total_pages' => 0
+                    ]
+                ];
             }
 
             // 카테고리 필터
