@@ -108,8 +108,8 @@ function createBrowserView() {
   // 브라우저 뷰 크기 설정
   updateBrowserViewBounds();
 
-  // 홈페이지 로드
-  const homepage = store.get('homepage', 'https://www.google.com');
+  // 홈페이지 로드 (AI Pin & Fit 사이트)
+  const homepage = store.get('homepage', SERVER_URL);
   browserView.webContents.loadURL(homepage);
 
   // 윈도우 리사이즈 이벤트
@@ -233,7 +233,7 @@ ipcMain.on('reload', () => {
  */
 ipcMain.on('go-home', () => {
   if (browserView) {
-    const homepage = store.get('homepage', 'https://www.google.com');
+    const homepage = store.get('homepage', SERVER_URL);
     browserView.webContents.loadURL(homepage);
   }
 });
