@@ -318,8 +318,8 @@
                 <div class="col-md-2 mb-4">
                     <h6 class="fw-bold mb-3">문의</h6>
                     <p class="text-white-50 small">
-                        <i class="bi bi-telephone"></i> 02-1234-5678<br>
-                        <i class="bi bi-envelope"></i> info@kaiba.kiam.kr<br>
+                        <i class="bi bi-telephone"></i> 031-764-1883<br>
+                        <i class="bi bi-envelope"></i> 1pagebook@naver.com<br>
                         <i class="bi bi-clock"></i> 평일 09:00-18:00
                     </p>
                 </div>
