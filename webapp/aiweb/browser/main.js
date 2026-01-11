@@ -192,8 +192,8 @@ ipcMain.on('load-url', (event, url) => {
       if (targetUrl.includes('.') && !targetUrl.includes(' ')) {
         targetUrl = 'https://' + targetUrl;
       } else {
-        // 검색어로 처리
-        targetUrl = `https://www.google.com/search?q=${encodeURIComponent(targetUrl)}`;
+        // 검색어로 처리 (OnlyOne 검색)
+        targetUrl = `https://onlyone.com/search?q=${encodeURIComponent(targetUrl)}`;
       }
     }
 
