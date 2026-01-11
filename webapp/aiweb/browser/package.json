@@ -19,7 +19,11 @@
     "chromium",
     "electron"
   ],
-  "author": "AI Pin & Fit Team",
+  "author": {
+    "name": "AI Pin & Fit Team",
+    "email": "support@aiweb.kiam.kr"
+  },
+  "homepage": "https://aiweb.kiam.kr",
   "license": "MIT",
   "devDependencies": {
     "electron": "^28.0.0",
@@ -42,12 +46,7 @@
       "assets/**/*",
       "package.json"
     ],
-    "win": {
-      "target": [
-        "nsis"
-      ],
-      "icon": "assets/icon.ico"
-    },
+
     "mac": {
       "target": [
         "dmg"
@@ -61,13 +60,24 @@
         "deb"
       ],
       "icon": "assets/icon.png",
-      "category": "Network"
+      "category": "Network",
+      "maintainer": "support@aiweb.kiam.kr",
+      "synopsis": "AI Pin & Fit Browser - Your Digital Assistant"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "artifactName": "${productName}-${version}-Setup.${ext}"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico",
+      "sign": null
     }
   }
 }

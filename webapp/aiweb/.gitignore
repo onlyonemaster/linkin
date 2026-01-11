@@ -54,3 +54,9 @@ temp/
 *.backup
 *.bak
 *.old
+
+# Browser build outputs (too large for GitHub)
+public/downloads/*.AppImage
+public/downloads/*.deb
+public/downloads/*.zip
+browser/dist/
