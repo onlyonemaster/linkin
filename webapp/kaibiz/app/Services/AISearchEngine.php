@@ -134,14 +134,23 @@ class AISearchEngine
             $url = $match[1];
             $title = trim(strip_tags($match[2]));
             
-            // 상대 URL을 절대 URL로 변환
-            $url = $this->makeAbsoluteUrl($url, $baseUrl);
+            // 🔧 FIX: HTML entities 디코딩 (&amp; → &)
+            $url = html_entity_decode($url, ENT_QUOTES | ENT_HTML5, 'UTF-8');
             
-            // URL 패턴 매칭 (구분자 # 사용)
+            // 🔧 FIX: 빈 URL 건너뛰기
+            if (empty($url) || $url === '#' || strpos($url, 'javascript:') === 0) {
+                continue;
+            }
+            
+            // 상대 URL을 절대 URL로 변환
+            $absoluteUrl = $this->makeAbsoluteUrl($url, $baseUrl);
+            
+            // 🔧 FIX: URL 패턴 매칭 (절대 URL 전체 또는 경로 부분)
             foreach ($patterns as $pattern) {
-                if (preg_match("#{$pattern}#i", $url)) {
+                // 패턴이 절대 URL 또는 경로 부분에 매칭되는지 확인
+                if (preg_match("#{$pattern}#i", $absoluteUrl)) {
                     $links[] = [
-                        'url' => $url,
+                        'url' => $absoluteUrl,
                         'title' => $title ?: '제목 없음'
                     ];
                     break; // 하나의 패턴만 매칭되면 충분
@@ -200,6 +209,11 @@ class AISearchEngine
      */
     private function makeAbsoluteUrl(string $url, string $baseUrl): string
     {
+        // 🔧 FIX: 빈 URL 체크
+        if (empty($url)) {
+            return '';
+        }
+        
         // 이미 절대 URL이면 그대로 반환
         if (preg_match('/^https?:\/\//i', $url)) {
             return $url;
@@ -212,8 +226,8 @@ class AISearchEngine
         $port = isset($base['port']) ? ':' . $base['port'] : '';
         $path = $base['path'] ?? '/';
         
-        // 절대 경로 (/)로 시작
-        if ($url[0] === '/') {
+        // 🔧 FIX: 절대 경로 (/)로 시작 (안전 검사 추가)
+        if (isset($url[0]) && $url[0] === '/') {
             return "{$scheme}://{$host}{$port}{$url}";
         }
         

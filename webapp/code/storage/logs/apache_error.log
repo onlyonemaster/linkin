@@ -106,3 +106,4 @@
 [Wed Jan 14 07:09:17.052247 2026] [ssl:emerg] [pid 352956:tid 352956] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
 [Wed Jan 14 07:09:17.052253 2026] [ssl:emerg] [pid 352956:tid 352956] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=PKCS8_PRIV_KEY_INFO)
 [Wed Jan 14 07:09:17.052334 2026] [ssl:emerg] [pid 352956:tid 352956] AH02564: Failed to configure encrypted (?) private key onlycode.kiam.kr:443:0, check /var/www/kiam_ssl/key.pem
+[Wed Jan 14 07:31:28.427266 2026] [core:alert] [pid 381169:tid 381211] [client 172.233.72.208:34150] /var/www/webapp/code/public/.htaccess: Invalid command 'php_value', perhaps misspelled or defined by a module not included in the server configuration
