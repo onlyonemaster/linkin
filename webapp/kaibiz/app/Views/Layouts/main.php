@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="<?= $pageDescription ?? 'AI 기반 비즈니스 플랫폼' ?>">
+    
+    <!-- Impact Site Verification -->
+    <meta name='impact-site-verification' value='68cbf397-8f2e-4ee1-b96b-4a7985a026ec'>
+    
     <title><?= $pageTitle ?? '한국AI비즈협회' ?> | K-AIBA</title>
     
     <!-- Favicon -->
