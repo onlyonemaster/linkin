@@ -123,7 +123,7 @@
                                 <tbody>
                                     <?php foreach ($applications as $app): ?>
                                         <tr>
-                                            <td><?= $app['id'] ?></td>
+                                            <td><?= $app['id'] ?? '-' ?></td>
                                             <td>
                                                 <strong><?= htmlspecialchars($app['company_name'] ?? '-') ?></strong>
                                             </td>
@@ -131,7 +131,7 @@
                                                 <?= htmlspecialchars($app['contact_name'] ?? '-') ?>
                                             </td>
                                             <td>
-                                                <small class="text-muted"><?= htmlspecialchars($app['email'] ?? '-') ?></small>
+                                                <small class="text-muted"><?= htmlspecialchars($app['contact_email'] ?? '-') ?></small>
                                             </td>
                                             <td>
                                                 <?php
@@ -139,8 +139,9 @@
                                                     'active' => '<span class="badge bg-success">활성</span>',
                                                     'paused' => '<span class="badge bg-warning">일시정지</span>',
                                                     'completed' => '<span class="badge bg-secondary">완료</span>',
+                                                    'cancelled' => '<span class="badge bg-danger">취소</span>',
                                                 ];
-                                                echo $statusBadges[$app['status']] ?? '<span class="badge bg-dark">알수없음</span>';
+                                                echo $statusBadges[$app['status'] ?? ''] ?? '<span class="badge bg-dark">알수없음</span>';
                                                 ?>
                                             </td>
                                             <td>
@@ -160,18 +161,18 @@
                                             </td>
                                             <td>
                                                 <div class="btn-group btn-group-sm">
-                                                    <a href="/admin/pinmatching/<?= $app['id'] ?>" 
+                                                    <a href="/admin/pinmatching/<?= $app['id'] ?? 0 ?>" 
                                                        class="btn btn-outline-primary">
                                                         <i class="bi bi-eye"></i>
                                                     </a>
-                                                    <?php if ($app['is_active']): ?>
+                                                    <?php if (!empty($app['is_paid'])): ?>
                                                         <button class="btn btn-outline-warning" 
-                                                                onclick="toggleActive(<?= $app['id'] ?>, 0)">
+                                                                onclick="toggleActive(<?= $app['id'] ?? 0 ?>, 0)">
                                                             <i class="bi bi-pause"></i>
                                                         </button>
                                                     <?php else: ?>
                                                         <button class="btn btn-outline-success" 
-                                                                onclick="toggleActive(<?= $app['id'] ?>, 1)">
+                                                                onclick="toggleActive(<?= $app['id'] ?? 0 ?>, 1)">
                                                             <i class="bi bi-play"></i>
                                                         </button>
                                                     <?php endif; ?>
