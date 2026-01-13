@@ -1,0 +1,121 @@
+<?php
+header("Content-Type: application/json; charset=utf-8");
+
+// PCRE 백트래킹 제한 증가
+ini_set('pcre.backtrack_limit', '10000000');
+
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    http_response_code(405);
+    echo json_encode(["success" => false, "message" => "POST 요청만 허용"]);
+    exit;
+}
+
+$input = json_decode(file_get_contents("php://input"), true);
+
+if (!$input || !isset($input["imageData"]) || !isset($input["imageId"])) {
+    http_response_code(400);
+    echo json_encode(["success" => false, "message" => "필수 파라미터 부족"]);
+    exit;
+}
+
+$imageData = $input["imageData"];
+$imageId = $input["imageId"];
+
+// Base64에서 MIME 타입과 데이터 분리
+if (preg_match("/^data:([a-zA-Z0-9\/\-\+]+);base64,(.+)$/", $imageData, $matches)) {
+    $mimeType = $matches[1];
+    $base64Data = $matches[2];
+} else {
+    http_response_code(400);
+    echo json_encode(["success" => false, "message" => "잘못된 Base64 형식"]);
+    exit;
+}
+
+$mimeToExt = ["image/jpeg" => "jpg", "image/png" => "png", "image/gif" => "gif", "image/webp" => "webp"];
+$ext = $mimeToExt[$mimeType] ?? "jpg";
+
+$uploadDir = __DIR__ . "/img/";
+if (!is_dir($uploadDir)) {
+    mkdir($uploadDir, 0755, true);
+}
+
+$fileName = $imageId . "_" . time() . "." . $ext;
+$filePath = $uploadDir . $fileName;
+$fileUrl = "/landing/ailanding_251213/img/" . $fileName;
+
+$imageBytes = base64_decode($base64Data, true);
+if ($imageBytes === false) {
+    http_response_code(400);
+    echo json_encode(["success" => false, "message" => "Base64 디코드 실패"]);
+    exit;
+}
+
+if (!file_put_contents($filePath, $imageBytes)) {
+    http_response_code(500);
+    echo json_encode(["success" => false, "message" => "파일 저장 실패"]);
+    exit;
+}
+
+chmod($filePath, 0644);
+
+// 사용자 페이지(index.html) 업데이트
+$userPagePath = __DIR__ . "/index.html";
+$userPageUpdated = false;
+
+if (file_exists($userPagePath)) {
+    $userPageContent = file_get_contents($userPagePath);
+
+    // data-image-id 속성의 위치 찾기
+    $searchStr = 'data-image-id="' . $imageId . '"';
+    $pos = strpos($userPageContent, $searchStr);
+
+    if ($pos !== false) {
+        // 해당 위치에서 가장 가까운 src=" 찾기
+        $srcStart = strpos($userPageContent, 'src="', $pos);
+        if ($srcStart !== false && $srcStart < $pos + 500) { // 500자 이내에서 찾기
+            $srcEnd = strpos($userPageContent, '"', $srcStart + 5);
+            if ($srcEnd !== false) {
+                // src 값 교체
+                $before = substr($userPageContent, 0, $srcStart + 5);
+                $after = substr($userPageContent, $srcEnd);
+                $userPageContent = $before . $fileUrl . $after;
+                file_put_contents($userPagePath, $userPageContent);
+                $userPageUpdated = true;
+            }
+        }
+    }
+
+    // instructor-image의 경우 background-image 업데이트
+    if ($imageId === "instructor-image" && !$userPageUpdated) {
+        $userPageContent = file_get_contents($userPagePath);
+        $searchStr = 'class="instructor-image"';
+        $pos = strpos($userPageContent, $searchStr);
+
+        if ($pos !== false) {
+            $urlStart = strpos($userPageContent, 'background-image: url(', $pos);
+            if ($urlStart !== false && $urlStart < $pos + 200) {
+                $urlStart += strlen('background-image: url(');
+                $urlEnd = strpos($userPageContent, ')', $urlStart);
+                if ($urlEnd !== false) {
+                    $before = substr($userPageContent, 0, $urlStart);
+                    $after = substr($userPageContent, $urlEnd);
+                    $userPageContent = $before . $fileUrl . $after;
+                    file_put_contents($userPagePath, $userPageContent);
+                    $userPageUpdated = true;
+                }
+            }
+        }
+    }
+}
+
+echo json_encode([
+    "success" => true,
+    "message" => "이미지가 저장되었습니다",
+    "data" => [
+        "fileName" => $fileName,
+        "fileUrl" => $fileUrl,
+        "imageId" => $imageId,
+        "userPageUpdated" => $userPageUpdated
+    ]
+]);
+?>

@@ -1,0 +1,4 @@
+(apply,CacheStats{hitCount=77, missCount=241, loadSuccessCount=241, loadExceptionCount=0, totalLoadTime=756982604, evictionCount=0})
+(tree,CacheStats{hitCount=2402, missCount=3087, loadSuccessCount=3082, loadExceptionCount=0, totalLoadTime=1490345903, evictionCount=0})
+(commit,CacheStats{hitCount=121, missCount=122, loadSuccessCount=122, loadExceptionCount=0, totalLoadTime=265234796, evictionCount=0})
+(tag,CacheStats{hitCount=0, missCount=0, loadSuccessCount=0, loadExceptionCount=0, totalLoadTime=0, evictionCount=0})

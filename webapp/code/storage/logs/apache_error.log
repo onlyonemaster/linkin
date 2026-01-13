@@ -1,0 +1,109 @@
+[Wed Jan 14 06:39:24.219430 2026] [ssl:emerg] [pid 320674:tid 320674] AH02580: Init: Pass phrase incorrect for key onlycode.kiam.kr:443:0
+[Wed Jan 14 06:39:24.219567 2026] [ssl:emerg] [pid 320674:tid 320674] SSL Library Error: error:1C800064:Provider routines::bad decrypt
+[Wed Jan 14 06:39:24.219588 2026] [ssl:emerg] [pid 320674:tid 320674] SSL Library Error: error:04800065:PEM routines::bad decrypt
+[Wed Jan 14 06:39:24.219606 2026] [ssl:emerg] [pid 320674:tid 320674] SSL Library Error: error:0680007B:asn1 encoding routines::header too long
+[Wed Jan 14 06:39:24.219619 2026] [ssl:emerg] [pid 320674:tid 320674] SSL Library Error: error:1E08010C:DECODER routines::unsupported (No supported data to decode.  Input type: DER, Input structure: type-specific)
+[Wed Jan 14 06:39:24.219629 2026] [ssl:emerg] [pid 320674:tid 320674] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:39:24.219635 2026] [ssl:emerg] [pid 320674:tid 320674] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error
+[Wed Jan 14 06:39:24.219642 2026] [ssl:emerg] [pid 320674:tid 320674] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:39:24.219646 2026] [ssl:emerg] [pid 320674:tid 320674] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=RSAPrivateKey)
+[Wed Jan 14 06:39:24.219651 2026] [ssl:emerg] [pid 320674:tid 320674] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:39:24.219662 2026] [ssl:emerg] [pid 320674:tid 320674] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=PKCS8_PRIV_KEY_INFO)
+[Wed Jan 14 06:39:24.219703 2026] [ssl:emerg] [pid 320674:tid 320674] AH02564: Failed to configure encrypted (?) private key onlycode.kiam.kr:443:0, check /var/www/kiam_ssl/key.pem
+[Wed Jan 14 06:41:39.836872 2026] [ssl:emerg] [pid 322533:tid 322533] AH02580: Init: Pass phrase incorrect for key onlycode.kiam.kr:443:0
+[Wed Jan 14 06:41:39.836994 2026] [ssl:emerg] [pid 322533:tid 322533] SSL Library Error: error:1C800064:Provider routines::bad decrypt
+[Wed Jan 14 06:41:39.837013 2026] [ssl:emerg] [pid 322533:tid 322533] SSL Library Error: error:04800065:PEM routines::bad decrypt
+[Wed Jan 14 06:41:39.837020 2026] [ssl:emerg] [pid 322533:tid 322533] SSL Library Error: error:0680007B:asn1 encoding routines::header too long
+[Wed Jan 14 06:41:39.837034 2026] [ssl:emerg] [pid 322533:tid 322533] SSL Library Error: error:1E08010C:DECODER routines::unsupported (No supported data to decode.  Input type: DER, Input structure: type-specific)
+[Wed Jan 14 06:41:39.837045 2026] [ssl:emerg] [pid 322533:tid 322533] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:41:39.837051 2026] [ssl:emerg] [pid 322533:tid 322533] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error
+[Wed Jan 14 06:41:39.837056 2026] [ssl:emerg] [pid 322533:tid 322533] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:41:39.837062 2026] [ssl:emerg] [pid 322533:tid 322533] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=RSAPrivateKey)
+[Wed Jan 14 06:41:39.837067 2026] [ssl:emerg] [pid 322533:tid 322533] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:41:39.837072 2026] [ssl:emerg] [pid 322533:tid 322533] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=PKCS8_PRIV_KEY_INFO)
+[Wed Jan 14 06:41:39.837093 2026] [ssl:emerg] [pid 322533:tid 322533] AH02564: Failed to configure encrypted (?) private key onlycode.kiam.kr:443:0, check /var/www/kiam_ssl/key.pem
+[Wed Jan 14 06:43:37.518677 2026] [ssl:emerg] [pid 323967:tid 323967] AH02580: Init: Pass phrase incorrect for key onlycode.kiam.kr:443:0
+[Wed Jan 14 06:43:37.518711 2026] [ssl:emerg] [pid 323967:tid 323967] SSL Library Error: error:1C800064:Provider routines::bad decrypt
+[Wed Jan 14 06:43:37.518719 2026] [ssl:emerg] [pid 323967:tid 323967] SSL Library Error: error:04800065:PEM routines::bad decrypt
+[Wed Jan 14 06:43:37.518760 2026] [ssl:emerg] [pid 323967:tid 323967] SSL Library Error: error:0680007B:asn1 encoding routines::header too long
+[Wed Jan 14 06:43:37.518776 2026] [ssl:emerg] [pid 323967:tid 323967] SSL Library Error: error:1E08010C:DECODER routines::unsupported (No supported data to decode.  Input type: DER, Input structure: type-specific)
+[Wed Jan 14 06:43:37.518782 2026] [ssl:emerg] [pid 323967:tid 323967] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:43:37.518787 2026] [ssl:emerg] [pid 323967:tid 323967] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error
+[Wed Jan 14 06:43:37.518792 2026] [ssl:emerg] [pid 323967:tid 323967] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:43:37.518796 2026] [ssl:emerg] [pid 323967:tid 323967] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=RSAPrivateKey)
+[Wed Jan 14 06:43:37.518800 2026] [ssl:emerg] [pid 323967:tid 323967] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:43:37.518805 2026] [ssl:emerg] [pid 323967:tid 323967] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=PKCS8_PRIV_KEY_INFO)
+[Wed Jan 14 06:43:37.518824 2026] [ssl:emerg] [pid 323967:tid 323967] AH02564: Failed to configure encrypted (?) private key onlycode.kiam.kr:443:0, check /var/www/kiam_ssl/key.pem
+[Wed Jan 14 06:45:55.522828 2026] [ssl:emerg] [pid 325994:tid 325994] AH02580: Init: Pass phrase incorrect for key onlycode.kiam.kr:443:0
+[Wed Jan 14 06:45:55.522948 2026] [ssl:emerg] [pid 325994:tid 325994] SSL Library Error: error:1C800064:Provider routines::bad decrypt
+[Wed Jan 14 06:45:55.522960 2026] [ssl:emerg] [pid 325994:tid 325994] SSL Library Error: error:04800065:PEM routines::bad decrypt
+[Wed Jan 14 06:45:55.522974 2026] [ssl:emerg] [pid 325994:tid 325994] SSL Library Error: error:0680007B:asn1 encoding routines::header too long
+[Wed Jan 14 06:45:55.522985 2026] [ssl:emerg] [pid 325994:tid 325994] SSL Library Error: error:1E08010C:DECODER routines::unsupported (No supported data to decode.  Input type: DER, Input structure: type-specific)
+[Wed Jan 14 06:45:55.522991 2026] [ssl:emerg] [pid 325994:tid 325994] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:45:55.522998 2026] [ssl:emerg] [pid 325994:tid 325994] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error
+[Wed Jan 14 06:45:55.523003 2026] [ssl:emerg] [pid 325994:tid 325994] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:45:55.523009 2026] [ssl:emerg] [pid 325994:tid 325994] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=RSAPrivateKey)
+[Wed Jan 14 06:45:55.523014 2026] [ssl:emerg] [pid 325994:tid 325994] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:45:55.523019 2026] [ssl:emerg] [pid 325994:tid 325994] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=PKCS8_PRIV_KEY_INFO)
+[Wed Jan 14 06:45:55.523075 2026] [ssl:emerg] [pid 325994:tid 325994] AH02564: Failed to configure encrypted (?) private key onlycode.kiam.kr:443:0, check /var/www/kiam_ssl/key.pem
+[Wed Jan 14 06:48:03.046343 2026] [ssl:emerg] [pid 328285:tid 328285] AH02580: Init: Pass phrase incorrect for key onlycode.kiam.kr:443:0
+[Wed Jan 14 06:48:03.046459 2026] [ssl:emerg] [pid 328285:tid 328285] SSL Library Error: error:1C800064:Provider routines::bad decrypt
+[Wed Jan 14 06:48:03.046478 2026] [ssl:emerg] [pid 328285:tid 328285] SSL Library Error: error:04800065:PEM routines::bad decrypt
+[Wed Jan 14 06:48:03.046486 2026] [ssl:emerg] [pid 328285:tid 328285] SSL Library Error: error:0680007B:asn1 encoding routines::header too long
+[Wed Jan 14 06:48:03.046493 2026] [ssl:emerg] [pid 328285:tid 328285] SSL Library Error: error:1E08010C:DECODER routines::unsupported (No supported data to decode.  Input type: DER, Input structure: type-specific)
+[Wed Jan 14 06:48:03.046499 2026] [ssl:emerg] [pid 328285:tid 328285] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:48:03.046515 2026] [ssl:emerg] [pid 328285:tid 328285] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error
+[Wed Jan 14 06:48:03.046520 2026] [ssl:emerg] [pid 328285:tid 328285] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:48:03.046525 2026] [ssl:emerg] [pid 328285:tid 328285] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=RSAPrivateKey)
+[Wed Jan 14 06:48:03.046529 2026] [ssl:emerg] [pid 328285:tid 328285] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:48:03.046533 2026] [ssl:emerg] [pid 328285:tid 328285] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=PKCS8_PRIV_KEY_INFO)
+[Wed Jan 14 06:48:03.046564 2026] [ssl:emerg] [pid 328285:tid 328285] AH02564: Failed to configure encrypted (?) private key onlycode.kiam.kr:443:0, check /var/www/kiam_ssl/key.pem
+[Wed Jan 14 06:49:41.535417 2026] [ssl:emerg] [pid 329846:tid 329846] AH02580: Init: Pass phrase incorrect for key onlycode.kiam.kr:443:0
+[Wed Jan 14 06:49:41.535471 2026] [ssl:emerg] [pid 329846:tid 329846] SSL Library Error: error:1C800064:Provider routines::bad decrypt
+[Wed Jan 14 06:49:41.535480 2026] [ssl:emerg] [pid 329846:tid 329846] SSL Library Error: error:04800065:PEM routines::bad decrypt
+[Wed Jan 14 06:49:41.535487 2026] [ssl:emerg] [pid 329846:tid 329846] SSL Library Error: error:0680007B:asn1 encoding routines::header too long
+[Wed Jan 14 06:49:41.535493 2026] [ssl:emerg] [pid 329846:tid 329846] SSL Library Error: error:1E08010C:DECODER routines::unsupported (No supported data to decode.  Input type: DER, Input structure: type-specific)
+[Wed Jan 14 06:49:41.535499 2026] [ssl:emerg] [pid 329846:tid 329846] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:49:41.535505 2026] [ssl:emerg] [pid 329846:tid 329846] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error
+[Wed Jan 14 06:49:41.535511 2026] [ssl:emerg] [pid 329846:tid 329846] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:49:41.535516 2026] [ssl:emerg] [pid 329846:tid 329846] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=RSAPrivateKey)
+[Wed Jan 14 06:49:41.535521 2026] [ssl:emerg] [pid 329846:tid 329846] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:49:41.535527 2026] [ssl:emerg] [pid 329846:tid 329846] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=PKCS8_PRIV_KEY_INFO)
+[Wed Jan 14 06:49:41.535546 2026] [ssl:emerg] [pid 329846:tid 329846] AH02564: Failed to configure encrypted (?) private key onlycode.kiam.kr:443:0, check /var/www/kiam_ssl/key.pem
+[Wed Jan 14 06:55:07.030874 2026] [ssl:emerg] [pid 337066:tid 337066] AH02580: Init: Pass phrase incorrect for key onlycode.kiam.kr:443:0
+[Wed Jan 14 06:55:07.030974 2026] [ssl:emerg] [pid 337066:tid 337066] SSL Library Error: error:1C800064:Provider routines::bad decrypt
+[Wed Jan 14 06:55:07.030993 2026] [ssl:emerg] [pid 337066:tid 337066] SSL Library Error: error:04800065:PEM routines::bad decrypt
+[Wed Jan 14 06:55:07.031001 2026] [ssl:emerg] [pid 337066:tid 337066] SSL Library Error: error:0680007B:asn1 encoding routines::header too long
+[Wed Jan 14 06:55:07.031007 2026] [ssl:emerg] [pid 337066:tid 337066] SSL Library Error: error:1E08010C:DECODER routines::unsupported (No supported data to decode.  Input type: DER, Input structure: type-specific)
+[Wed Jan 14 06:55:07.031013 2026] [ssl:emerg] [pid 337066:tid 337066] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:55:07.031022 2026] [ssl:emerg] [pid 337066:tid 337066] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error
+[Wed Jan 14 06:55:07.031031 2026] [ssl:emerg] [pid 337066:tid 337066] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:55:07.031045 2026] [ssl:emerg] [pid 337066:tid 337066] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=RSAPrivateKey)
+[Wed Jan 14 06:55:07.031074 2026] [ssl:emerg] [pid 337066:tid 337066] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 06:55:07.031085 2026] [ssl:emerg] [pid 337066:tid 337066] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=PKCS8_PRIV_KEY_INFO)
+[Wed Jan 14 06:55:07.031114 2026] [ssl:emerg] [pid 337066:tid 337066] AH02564: Failed to configure encrypted (?) private key onlycode.kiam.kr:443:0, check /var/www/kiam_ssl/key.pem
+[Wed Jan 14 07:03:40.884299 2026] [ssl:emerg] [pid 347501:tid 347501] AH02580: Init: Pass phrase incorrect for key onlycode.kiam.kr:443:0
+[Wed Jan 14 07:03:40.884392 2026] [ssl:emerg] [pid 347501:tid 347501] SSL Library Error: error:1C800064:Provider routines::bad decrypt
+[Wed Jan 14 07:03:40.884410 2026] [ssl:emerg] [pid 347501:tid 347501] SSL Library Error: error:04800065:PEM routines::bad decrypt
+[Wed Jan 14 07:03:40.884422 2026] [ssl:emerg] [pid 347501:tid 347501] SSL Library Error: error:0680007B:asn1 encoding routines::header too long
+[Wed Jan 14 07:03:40.884432 2026] [ssl:emerg] [pid 347501:tid 347501] SSL Library Error: error:1E08010C:DECODER routines::unsupported (No supported data to decode.  Input type: DER, Input structure: type-specific)
+[Wed Jan 14 07:03:40.884443 2026] [ssl:emerg] [pid 347501:tid 347501] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 07:03:40.884449 2026] [ssl:emerg] [pid 347501:tid 347501] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error
+[Wed Jan 14 07:03:40.884454 2026] [ssl:emerg] [pid 347501:tid 347501] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 07:03:40.884460 2026] [ssl:emerg] [pid 347501:tid 347501] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=RSAPrivateKey)
+[Wed Jan 14 07:03:40.884465 2026] [ssl:emerg] [pid 347501:tid 347501] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 07:03:40.884470 2026] [ssl:emerg] [pid 347501:tid 347501] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=PKCS8_PRIV_KEY_INFO)
+[Wed Jan 14 07:03:40.884491 2026] [ssl:emerg] [pid 347501:tid 347501] AH02564: Failed to configure encrypted (?) private key onlycode.kiam.kr:443:0, check /var/www/kiam_ssl/key.pem
+[Wed Jan 14 07:09:17.052016 2026] [ssl:emerg] [pid 352956:tid 352956] AH02580: Init: Pass phrase incorrect for key onlycode.kiam.kr:443:0
+[Wed Jan 14 07:09:17.052185 2026] [ssl:emerg] [pid 352956:tid 352956] SSL Library Error: error:1C800064:Provider routines::bad decrypt
+[Wed Jan 14 07:09:17.052205 2026] [ssl:emerg] [pid 352956:tid 352956] SSL Library Error: error:04800065:PEM routines::bad decrypt
+[Wed Jan 14 07:09:17.052213 2026] [ssl:emerg] [pid 352956:tid 352956] SSL Library Error: error:0680007B:asn1 encoding routines::header too long
+[Wed Jan 14 07:09:17.052219 2026] [ssl:emerg] [pid 352956:tid 352956] SSL Library Error: error:1E08010C:DECODER routines::unsupported (No supported data to decode.  Input type: DER, Input structure: type-specific)
+[Wed Jan 14 07:09:17.052226 2026] [ssl:emerg] [pid 352956:tid 352956] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 07:09:17.052232 2026] [ssl:emerg] [pid 352956:tid 352956] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error
+[Wed Jan 14 07:09:17.052237 2026] [ssl:emerg] [pid 352956:tid 352956] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 07:09:17.052242 2026] [ssl:emerg] [pid 352956:tid 352956] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=RSAPrivateKey)
+[Wed Jan 14 07:09:17.052247 2026] [ssl:emerg] [pid 352956:tid 352956] SSL Library Error: error:068000A8:asn1 encoding routines::wrong tag
+[Wed Jan 14 07:09:17.052253 2026] [ssl:emerg] [pid 352956:tid 352956] SSL Library Error: error:0688010A:asn1 encoding routines::nested asn1 error (Type=PKCS8_PRIV_KEY_INFO)
+[Wed Jan 14 07:09:17.052334 2026] [ssl:emerg] [pid 352956:tid 352956] AH02564: Failed to configure encrypted (?) private key onlycode.kiam.kr:443:0, check /var/www/kiam_ssl/key.pem
+[Wed Jan 14 07:31:28.427266 2026] [core:alert] [pid 381169:tid 381211] [client 172.233.72.208:34150] /var/www/webapp/code/public/.htaccess: Invalid command 'php_value', perhaps misspelled or defined by a module not included in the server configuration

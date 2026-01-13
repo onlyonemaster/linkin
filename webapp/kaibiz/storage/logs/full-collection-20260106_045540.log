@@ -1,0 +1,814 @@
+Loading config file: app
+
+====================================================================================================
+정책사업 전체 수집 시작
+====================================================================================================
+
+[ConfigLoader] Loaded 22 system settings
+[ConfigLoader] Loaded 35 active policy sources
+🎯 수집 목표: 35개 소스 × 3건 = 최대 105건
+⏱️  예상 소요 시간: 1-2시간
+📊 수집 모드: 하이브리드 검증 (URL 패턴 + HTML 구조)
+
+========================================
+[MasterCollector] ========================================
+🚀 K-AIBA AI 정책사업 수집 시작
+[MasterCollector] 🚀 K-AIBA AI 정책사업 수집 시작
+시작 시간: 2026-01-06 04:55:40
+[MasterCollector] 시작 시간: 2026-01-06 04:55:40
+========================================
+
+[MasterCollector] ========================================
+
+[ConfigLoader] Loaded 22 system settings
+[ConfigLoader] Loaded 35 active policy sources
+📋 활성 소스: 35개
+
+[MasterCollector] 📋 활성 소스: 35개
+
+📡 처리 중: 중소벤처기업부
+[MasterCollector] 📡 처리 중: 중소벤처기업부
+  🔍 Searching: 중소벤처기업부
+     Query: 중소벤처기업부 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.mss.go.kr/
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+     Found: 7 results
+     Filtered: 3 results
+     After exclude: 3 results
+     Final: 3 results
+   🔍 검색 결과: 3개
+[MasterCollector]    🔍 검색 결과: 3개
+   [1] 처리: `;
+            html += `${window['cbIdxMapKoreanA...
+[MasterCollector]    [1] 처리: `;
+            html += `${window['cbIdxMapKoreanA...
+     📥 Fetching: https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=${post.cbIdx}&bcIdx=${post.bcIdx}
+        ❌ Error: cURL error: transfer closed with 58 bytes remaining to read
+ContentCrawler error for https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=${post.cbIdx}&bcIdx=${post.bcIdx}: cURL error: transfer closed with 58 bytes remaining to read
+      ❌ 크롤링 실패
+[MasterCollector]       ❌ 크롤링 실패
+   [2] 처리: 벤처기업 30년 … 외형 성장 넘어 ‘혁신’ 내실까지 다졌다, 2025년 벤처기업·소셜벤처...
+[MasterCollector]    [2] 처리: 벤처기업 30년 … 외형 성장 넘어 ‘혁신’ 내실까지 다졌다, 2025년 벤처기업·소셜벤처...
+     📥 Fetching: https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=288&amp;bcIdx=1064453
+  ✅ URL 패턴 매우 좋음 (90점)
+        ✅ Validation passed (Stage 1, 90%)
+        ✅ Success: 1832 characters
+      📥 크롤링 완료 (길이: 1,832자)
+[MasterCollector]       📥 크롤링 완료 (길이: 1,832자)
+     🤖 Analyzing:  
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   [3] 처리: 6대 전략 산업-12대 신산업 분야 「초격차 스타트업 프로젝트」 ‘26년 모집 공고
+[MasterCollector]    [3] 처리: 6대 전략 산업-12대 신산업 분야 「초격차 스타트업 프로젝트」 ‘26년 모집 공고
+     📥 Fetching: https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=288&amp;bcIdx=1064451
+  ✅ URL 패턴 매우 좋음 (90점)
+        ✅ Validation passed (Stage 1, 90%)
+        ✅ Success: 1832 characters
+      📥 크롤링 완료 (길이: 1,832자)
+[MasterCollector]       📥 크롤링 완료 (길이: 1,832자)
+     🤖 Analyzing:  
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   ✅ 완료: 승인=0, 거절=2, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=2, 보류=0
+
+📡 처리 중: K-Startup
+[MasterCollector] 📡 처리 중: K-Startup
+  🔍 Searching: K-Startup
+     Query: K-Startup AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: NIPA (정보통신산업진흥원)
+[MasterCollector] 📡 처리 중: NIPA (정보통신산업진흥원)
+  🔍 Searching: NIPA (정보통신산업진흥원)
+     Query: NIPA (정보통신산업진흥원) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.nipa.kr/
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 정부24
+[MasterCollector] 📡 처리 중: 정부24
+  🔍 Searching: 정부24
+     Query: 정부24 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.gov.kr/
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 과학기술정보통신부
+[MasterCollector] 📡 처리 중: 과학기술정보통신부
+  🔍 Searching: 과학기술정보통신부
+     Query: 과학기술정보통신부 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.msit.go.kr/bbs/list.do?sCode=user&mId=113&mPid=112
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 산업통상자원부
+[MasterCollector] 📡 처리 중: 산업통상자원부
+  🔍 Searching: 산업통상자원부
+     Query: 산업통상자원부 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.motie.go.kr/motie/ne/announce/notice/bbs/bbsList.do?bbs_cd_n=5
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 고용노동부
+[MasterCollector] 📡 처리 중: 고용노동부
+  🔍 Searching: 고용노동부
+     Query: 고용노동부 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.moel.go.kr/info/publict/publictNotice/list.do
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: IITP (정보통신기획평가원)
+[MasterCollector] 📡 처리 중: IITP (정보통신기획평가원)
+  🔍 Searching: IITP (정보통신기획평가원)
+     Query: IITP (정보통신기획평가원) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.iitp.kr/kr/1/business/businessNotice.it
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: KISA (한국인터넷진흥원)
+[MasterCollector] 📡 처리 중: KISA (한국인터넷진흥원)
+  🔍 Searching: KISA (한국인터넷진흥원)
+     Query: KISA (한국인터넷진흥원) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.kisa.or.kr/public/announcements/List.do
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: ETRI (한국전자통신연구원)
+[MasterCollector] 📡 처리 중: ETRI (한국전자통신연구원)
+  🔍 Searching: ETRI (한국전자통신연구원)
+     Query: ETRI (한국전자통신연구원) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.etri.re.kr/webzine/20230118/sub03.html
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: KISTI (한국과학기술정보연구원)
+[MasterCollector] 📡 처리 중: KISTI (한국과학기술정보연구원)
+  🔍 Searching: KISTI (한국과학기술정보연구원)
+     Query: KISTI (한국과학기술정보연구원) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.kisti.re.kr/notifications/post/notice
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: KIAT (한국산업기술진흥원)
+[MasterCollector] 📡 처리 중: KIAT (한국산업기술진흥원)
+  🔍 Searching: KIAT (한국산업기술진흥원)
+     Query: KIAT (한국산업기술진흥원) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.kiat.or.kr/site/main/content/notice01
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: K-Startup (창업진흥원)
+[MasterCollector] 📡 처리 중: K-Startup (창업진흥원)
+  🔍 Searching: K-Startup (창업진흥원)
+     Query: K-Startup (창업진흥원) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.k-startup.go.kr/api/aipcbiz/listAipcbizTc.json
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 중소기업기술정보진흥원 (TIPA)
+[MasterCollector] 📡 처리 중: 중소기업기술정보진흥원 (TIPA)
+  🔍 Searching: 중소기업기술정보진흥원 (TIPA)
+     Query: 중소기업기술정보진흥원 (TIPA) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.tipa.or.kr/biz/notice/list.do
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 중소기업진흥공단
+[MasterCollector] 📡 처리 중: 중소기업진흥공단
+  🔍 Searching: 중소기업진흥공단
+     Query: 중소기업진흥공단 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.kosmes.or.kr/sbc/SH/NTS/SHNTS001M0.do
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 기업마당 (통합공고)
+[MasterCollector] 📡 처리 중: 기업마당 (통합공고)
+  🔍 Searching: 기업마당 (통합공고)
+     Query: 기업마당 (통합공고) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 중소벤처24
+[MasterCollector] 📡 처리 중: 중소벤처24
+  🔍 Searching: 중소벤처24
+     Query: 중소벤처24 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.smes.go.kr/main/policyInfoSearch
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 서울특별시 (AI 허브)
+[MasterCollector] 📡 처리 중: 서울특별시 (AI 허브)
+  🔍 Searching: 서울특별시 (AI 허브)
+     Query: 서울특별시 (AI 허브) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.seoul.go.kr/seoul/notice.do
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 서울산업진흥원 (SBA)
+[MasterCollector] 📡 처리 중: 서울산업진흥원 (SBA)
+  🔍 Searching: 서울산업진흥원 (SBA)
+     Query: 서울산업진흥원 (SBA) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.sba.seoul.kr/kr/sboportal01Nm
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+     Found: 3 results
+     Filtered: 1 results
+     After exclude: 1 results
+     Final: 1 results
+   🔍 검색 결과: 1개
+[MasterCollector]    🔍 검색 결과: 1개
+   [1] 처리: 서울XR센터 XR테스트베드 장소제공형 실증 지원사업 모집2025-12-30
+[MasterCollector]    [1] 처리: 서울XR센터 XR테스트베드 장소제공형 실증 지원사업 모집2025-12-30
+     📥 Fetching: https://www.sba.seoul.kr/Pages/CustomerCenter/NoticeDetail.aspx?id=5f8af792-84e4-f011-b404-d4f5ef4a1e33&s_op=&s_txt=
+  ❌ HTML 구조 부적합 (15점)
+        ❌ Validation failed (Stage 2): 충분한 문서 길이 (3,783자); 정책사업 관련 키워드
+      📥 크롤링 완료 (길이: 3,783자)
+[MasterCollector]       📥 크롤링 완료 (길이: 3,783자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   ✅ 완료: 승인=0, 거절=1, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=1, 보류=0
+
+📡 처리 중: 경기도
+[MasterCollector] 📡 처리 중: 경기도
+  🔍 Searching: 경기도
+     Query: 경기도 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.gg.go.kr/bbs/boardView.do?bsIdx=464&menuId=1535
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 경기테크노파크
+[MasterCollector] 📡 처리 중: 경기테크노파크
+  🔍 Searching: 경기테크노파크
+     Query: 경기테크노파크 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.gtp.or.kr/web/board/BD_board.view.do?bbsid=B0000001&seq=24906
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 인천광역시
+[MasterCollector] 📡 처리 중: 인천광역시
+  🔍 Searching: 인천광역시
+     Query: 인천광역시 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.incheon.go.kr/IC010205
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 부산광역시
+[MasterCollector] 📡 처리 중: 부산광역시
+  🔍 Searching: 부산광역시
+     Query: 부산광역시 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.busan.go.kr/nbusannews/1458609
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 대구광역시
+[MasterCollector] 📡 처리 중: 대구광역시
+  🔍 Searching: 대구광역시
+     Query: 대구광역시 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.daegu.go.kr/dgcity/index.do?menu_id=00000527
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 광주광역시
+[MasterCollector] 📡 처리 중: 광주광역시
+  🔍 Searching: 광주광역시
+     Query: 광주광역시 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.gwangju.go.kr/contentsView.do?pageId=www329
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 대전광역시
+[MasterCollector] 📡 처리 중: 대전광역시
+  🔍 Searching: 대전광역시
+     Query: 대전광역시 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.daejeon.go.kr/drh/drhContentsHtmlView.do?menuSeq=2466
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 울산광역시
+[MasterCollector] 📡 처리 중: 울산광역시
+  🔍 Searching: 울산광역시
+     Query: 울산광역시 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.ulsan.go.kr/u/rep/bmboard/list.ulsan?bmBoardId=notice
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 세종특별자치시
+[MasterCollector] 📡 처리 중: 세종특별자치시
+  🔍 Searching: 세종특별자치시
+     Query: 세종특별자치시 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.sejong.go.kr/bbs/R0002/list.do
+PHP Warning:  Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+
+Warning: Uninitialized string offset 0 in /var/www/webapp/kaibiz/app/Services/AISearchEngine.php on line 216
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 판교테크노밸리 (성남시)
+[MasterCollector] 📡 처리 중: 판교테크노밸리 (성남시)
+  🔍 Searching: 판교테크노밸리 (성남시)
+     Query: 판교테크노밸리 (성남시) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.pangyoinnovalley.org/pangyovalley/sub060701
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 강남구
+[MasterCollector] 📡 처리 중: 강남구
+  🔍 Searching: 강남구
+     Query: 강남구 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.gangnam.go.kr/office/notice/list.do
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: AI 연구원 (AIRI)
+[MasterCollector] 📡 처리 중: AI 연구원 (AIRI)
+  🔍 Searching: AI 연구원 (AIRI)
+     Query: AI 연구원 (AIRI) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.airi.kr/board/notice
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 한국생산기술연구원
+[MasterCollector] 📡 처리 중: 한국생산기술연구원
+  🔍 Searching: 한국생산기술연구원
+     Query: 한국생산기술연구원 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.kitech.re.kr/cop/bbs/BBSMSTR_000000000024/selectBoardList.do
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 한국산업은행 (KDB)
+[MasterCollector] 📡 처리 중: 한국산업은행 (KDB)
+  🔍 Searching: 한국산업은행 (KDB)
+     Query: 한국산업은행 (KDB) AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.kdb.co.kr/st?m=7007
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 기술보증기금
+[MasterCollector] 📡 처리 중: 기술보증기금
+  🔍 Searching: 기술보증기금
+     Query: 기술보증기금 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.kibo.or.kr/egsboard/EgsboardAction.do
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+📡 처리 중: 신용보증기금
+[MasterCollector] 📡 처리 중: 신용보증기금
+  🔍 Searching: 신용보증기금
+     Query: 신용보증기금 AI 인공지능 머신러닝 지원사업 2026
+     Target URL: https://www.kodit.co.kr/usr/cmm/pblancView/PBLAN001View.do
+     Found: 0 results
+     Filtered: 0 results
+     After exclude: 0 results
+     Final: 0 results
+   🔍 검색 결과: 0개
+[MasterCollector]    🔍 검색 결과: 0개
+   ⚠️  검색 결과 없음
+
+[MasterCollector]    ⚠️  검색 결과 없음
+
+
+========================================
+[MasterCollector] 
+========================================
+✅ 수집 완료!
+[MasterCollector] ✅ 수집 완료!
+========================================
+[MasterCollector] ========================================
+처리 소스: 35/35개
+[MasterCollector] 처리 소스: 35/35개
+검색 결과: 4개
+[MasterCollector] 검색 결과: 4개
+크롤링 완료: 3개
+[MasterCollector] 크롤링 완료: 3개
+AI 분석: 3개
+[MasterCollector] AI 분석: 3개
+자동 승인: 0개 ✅
+[MasterCollector] 자동 승인: 0개 ✅
+자동 거절: 3개 ❌
+[MasterCollector] 자동 거절: 3개 ❌
+수동 검토: 0개 ⏳
+[MasterCollector] 수동 검토: 0개 ⏳
+중복 제외: 0개
+[MasterCollector] 중복 제외: 0개
+
+실행 시간: 63.97초
+[MasterCollector] 
+실행 시간: 63.97초
+종료 시간: 2026-01-06 04:56:44
+[MasterCollector] 종료 시간: 2026-01-06 04:56:44
+========================================
+
+[MasterCollector] ========================================
+
+
+====================================================================================================
+수집 완료
+====================================================================================================
+
+⏱️  소요 시간: 63.97초 (1.1분)
+📊 처리된 소스: 35/35
+🔍 검색된 항목: 4건
+📥 수집된 항목: 3건
+🧪 분석된 항목: 3건
+✅ 승인된 항목: 0건
+❌ 거절된 항목: 3건
+⏳ 보류된 항목: 0건
+
+📈 승인율: 0%
+⚠️  개선 필요: URL 패턴을 조정하세요.
+
+====================================================================================================
+다음 단계:
+1. 관리자 페이지에서 결과 확인: https://kaiba.kiam.kr/admin/policy-projects
+2. 승인된 정책사업 확인: https://kaiba.kiam.kr/admin/policy-analysis
+3. 수집 로그 확인: storage/logs/
+====================================================================================================
+

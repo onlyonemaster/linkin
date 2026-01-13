@@ -1,0 +1,32 @@
+# GUI Framework
+PyQt6==6.7.0
+PyQt6-Qt6==6.7.0
+
+# Keyboard Hooking
+pynput==1.7.7
+keyboard==0.13.5
+
+# HTTP Client
+requests==2.31.0
+
+# Clipboard Management
+pyperclip==1.9.0
+
+# System Tray
+pystray==0.19.5
+Pillow==10.4.0
+
+# AI API
+openai==1.40.0
+
+# Audio Processing for Voice Input
+sounddevice==0.4.7
+soundfile==0.12.1
+numpy==1.26.4
+speech_recognition==3.10.4
+
+# Configuration
+python-dotenv==1.0.1
+
+# Windows Specific
+pywin32==306; sys_platform == 'win32'

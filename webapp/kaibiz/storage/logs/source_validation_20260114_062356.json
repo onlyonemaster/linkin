@@ -1,0 +1,741 @@
+[
+    {
+        "id": 1,
+        "name": "중소벤처기업부",
+        "url": "https:\/\/www.mss.go.kr\/site\/smba\/ex\/bbs\/List.do?cbIdx=310",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 8개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "과제",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 2,
+        "name": "K-Startup",
+        "url": "https:\/\/www.k-startup.go.kr\/web\/contents\/bizpbanc-ongoing.do",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 9개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "과제",
+                "프로그램",
+                "지원사업"
+            ],
+            "has_table": false,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 3,
+        "name": "NIPA (정보통신산업진흥원)",
+        "url": "https:\/\/www.nipa.kr\/home\/bsnsAll\/0\/nttList?bbsNo=4",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 10개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "공모",
+                "선정",
+                "과제",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 5,
+        "name": "과학기술정보통신부",
+        "url": "https:\/\/www.msit.go.kr\/bbs\/list.do?sCode=user&mId=311&mPid=121",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 9개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "공모",
+                "선정",
+                "과제"
+            ],
+            "has_table": false,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 6,
+        "name": "산업통상자원부",
+        "url": "https:\/\/www.motie.go.kr\/kor\/article\/ATCL2826a2625",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 10개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "공모",
+                "선정",
+                "과제",
+                "프로그램"
+            ],
+            "has_table": false,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 7,
+        "name": "고용노동부",
+        "url": "https:\/\/www.moel.go.kr\/info\/govsupport\/govsupportcon\/govSupportSubList.do",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 9개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "공모",
+                "선정",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": true,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 8,
+        "name": "IITP (정보통신기획평가원)",
+        "url": "https:\/\/www.msit.go.kr\/bbs\/list.do?sCode=user&mId=311&mPid=121",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 9개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "공모",
+                "선정",
+                "과제"
+            ],
+            "has_table": false,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 9,
+        "name": "KISA (한국인터넷진흥원)",
+        "url": "https:\/\/www.kisa.or.kr\/403",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 7개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "사업",
+                "정책",
+                "지원",
+                "공모",
+                "과제",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": true,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 10,
+        "name": "ETRI (한국전자통신연구원)",
+        "url": "https:\/\/pcm.etri.re.kr\/pcmx\/comm\/anno\/annoList.do",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 7개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "사업",
+                "지원",
+                "신청",
+                "접수",
+                "공모",
+                "과제"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 11,
+        "name": "KISTI (한국과학기술정보연구원)",
+        "url": "https:\/\/www.kisti.re.kr\/notifications\/post\/research-task?t=1638863254286",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 8개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "접수",
+                "공모",
+                "선정",
+                "과제"
+            ],
+            "has_table": false,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 12,
+        "name": "KIAT (한국산업기술진흥원)",
+        "url": "https:\/\/kiat.or.kr\/front\/board\/boardContentsListPage.do?board_id=90",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 5개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "사업",
+                "정책",
+                "지원",
+                "접수"
+            ],
+            "has_table": false,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 14,
+        "name": "중소기업기술정보진흥원 (TIPA)",
+        "url": "https:\/\/www.smtech.go.kr\/front\/ifg\/no\/notice02_list.do",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 9개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "지원",
+                "신청",
+                "접수",
+                "과제",
+                "프로그램",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 15,
+        "name": "중소기업진흥공단",
+        "url": "https:\/\/www.kosmes.or.kr\/sbc\/SH\/NTS\/SHNTS001M0.do",
+        "http_code": 0,
+        "status": "error",
+        "reason": "OpenSSL SSL_connect: SSL_ERROR_ZERO_RETURN in connection to www.kosmes.or.kr:443 ",
+        "indicators": []
+    },
+    {
+        "id": 16,
+        "name": "기업마당 (통합공고)",
+        "url": "https:\/\/www.bizinfo.go.kr\/web\/lay1\/bbs\/S1T122C128\/AS\/74\/list.do",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 11개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "접수",
+                "공모",
+                "선정",
+                "과제",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 17,
+        "name": "중소벤처24",
+        "url": "https:\/\/www.smes.go.kr\/main\/sportsBsnsPolicy",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 9개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "접수",
+                "과제",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 18,
+        "name": "서울특별시 (AI 허브)",
+        "url": "https:\/\/www.seoulaihub.kr\/",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 10개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "접수",
+                "선정",
+                "프로그램",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 19,
+        "name": "서울산업진흥원 (SBA)",
+        "url": "https:\/\/www.sba.seoul.kr\/Pages\/BusinessApply\/Posting.aspx",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 10개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "접수",
+                "공모",
+                "선정",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 20,
+        "name": "경기도",
+        "url": "https:\/\/www.gg.go.kr\/bbs\/board.do?bsIdx=469&menuId=1547#page=1",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 8개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "접수",
+                "공모",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": true,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 21,
+        "name": "경기테크노파크",
+        "url": "https:\/\/pms.gtp.or.kr\/web\/business\/webBusinessList.do",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 8개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "지원",
+                "접수",
+                "과제",
+                "프로그램",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 22,
+        "name": "인천광역시",
+        "url": "https:\/\/bizok.incheon.go.kr\/open_content\/support\/application.jsp",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 9개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "접수",
+                "선정",
+                "지원사업"
+            ],
+            "has_table": false,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 23,
+        "name": "부산광역시",
+        "url": "https:\/\/www.busan.go.kr\/nbgosi?curPage=2",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 11개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "접수",
+                "선정",
+                "과제",
+                "프로그램",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": true,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 24,
+        "name": "대구광역시",
+        "url": "https:\/\/www.daegu.go.kr\/index.do?menu_id=00940170",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 12개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "접수",
+                "공모",
+                "선정",
+                "과제",
+                "프로그램",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 25,
+        "name": "광주광역시",
+        "url": "https:\/\/www.gjbizinfo.or.kr\/online.do?pageId=www48&catecd=ST",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 8개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "지원",
+                "신청",
+                "접수",
+                "과제",
+                "지원사업"
+            ],
+            "has_table": false,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 26,
+        "name": "대전광역시",
+        "url": "https:\/\/www.daejeon.go.kr\/drh\/drhGosiList.do?menuSeq=1908",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 8개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "접수",
+                "공모"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": true,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 27,
+        "name": "울산광역시",
+        "url": "https:\/\/www.ulsan.go.kr\/u\/rep\/main.ulsan",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 10개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "접수",
+                "공모",
+                "과제",
+                "지원사업"
+            ],
+            "has_table": false,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 28,
+        "name": "세종특별자치시",
+        "url": "https:\/\/www.sejong.go.kr\/prog\/publicNotice\/kor\/sub02_030301\/C1_1\/list.do",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 7개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "프로그램",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 29,
+        "name": "판교테크노밸리 (성남시)",
+        "url": "https:\/\/www.pangyotechnovalley.org\/base\/menu\/baseView?menuLevel=1&menuNo=4",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 8개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "지원",
+                "신청",
+                "접수",
+                "공모",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": true,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 30,
+        "name": "강남구",
+        "url": "https:\/\/www.gangnam.go.kr\/board\/B_000001\/list.do?mid=ID02_01080901",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 7개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "정책",
+                "지원",
+                "신청",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 32,
+        "name": "한국생산기술연구원",
+        "url": "https:\/\/www.kitech.re.kr\/research\/page1-1.php",
+        "http_code": 200,
+        "status": "invalid",
+        "reason": "정책 관련 키워드 없음",
+        "indicators": {
+            "keywords": [],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    },
+    {
+        "id": 34,
+        "name": "기술보증기금",
+        "url": "https:\/\/tb.kibo.or.kr\/ktbs\/tech\/support\/searchproject\/searchProjectListView.do",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 7개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "사업",
+                "지원",
+                "신청",
+                "접수",
+                "공모",
+                "과제",
+                "지원사업"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 1
+        }
+    },
+    {
+        "id": 35,
+        "name": "신용보증기금",
+        "url": "https:\/\/www.kodit.co.kr\/kodit\/cm\/cntnts\/cntntsView.do?mi=2566&cntntsId=11096",
+        "http_code": 200,
+        "status": "valid",
+        "reason": "정책 키워드 8개, 목록 구조 있음",
+        "indicators": {
+            "keywords": [
+                "공고",
+                "모집",
+                "사업",
+                "지원",
+                "신청",
+                "공모",
+                "선정",
+                "프로그램"
+            ],
+            "has_table": true,
+            "has_list": true,
+            "has_article": false,
+            "has_div_list": 0
+        }
+    }
+]

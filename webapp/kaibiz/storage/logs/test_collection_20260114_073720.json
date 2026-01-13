@@ -1,0 +1,270 @@
+{
+    "total_sources": 29,
+    "success": 0,
+    "failed": 29,
+    "html_saved": 0,
+    "title_extracted": 0,
+    "details": [
+        {
+            "source": "중소벤처기업부",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "K-Startup",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "NIPA (정보통신산업진흥원)",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "과학기술정보통신부",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "산업통상자원부",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "고용노동부",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "IITP (정보통신기획평가원)",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "KISA (한국인터넷진흥원)",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "ETRI (한국전자통신연구원)",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "KISTI (한국과학기술정보연구원)",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "KIAT (한국산업기술진흥원)",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "중소기업기술정보진흥원 (TIPA)",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "기업마당 (통합공고)",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "중소벤처24",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "서울특별시 (AI 허브)",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "서울산업진흥원 (SBA)",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "경기도",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "경기테크노파크",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "인천광역시",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "부산광역시",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "대구광역시",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "광주광역시",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "대전광역시",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "울산광역시",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "세종특별자치시",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "판교테크노밸리 (성남시)",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "강남구",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "기술보증기금",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        },
+        {
+            "source": "신용보증기금",
+            "searched": 0,
+            "html_saved": false,
+            "title_extracted": false,
+            "title": "",
+            "html_size": 0,
+            "error": "검색 결과 없음"
+        }
+    ]
+}

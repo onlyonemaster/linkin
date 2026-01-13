@@ -1,0 +1,14 @@
+# Force PHP execution
+<FilesMatch "\.php$">
+    SetHandler application/x-httpd-php
+</FilesMatch>
+
+# Ensure proper MIME types
+AddType application/x-httpd-php .php
+AddType text/html .html
+
+# Disable directory listing
+Options -Indexes +FollowSymLinks
+
+# Enable PHP execution
+php_flag engine on

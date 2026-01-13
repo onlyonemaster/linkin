@@ -1,0 +1,1165 @@
+Loading config file: app
+
+========================================
+🚀 K-AIBA 정책사업 수집 시작 (v2)
+========================================
+시작 시간: 2026-01-06 09:16:36
+워크플로우: DeepSeek AI 하이브리드
+========================================
+
+========================================
+[MasterCollector] ========================================
+🚀 K-AIBA AI 정책사업 수집 시작
+[MasterCollector] 🚀 K-AIBA AI 정책사업 수집 시작
+시작 시간: 2026-01-06 09:16:36
+[MasterCollector] 시작 시간: 2026-01-06 09:16:36
+========================================
+
+[MasterCollector] ========================================
+
+[ConfigLoader] Loaded 22 system settings
+[ConfigLoader] Loaded 31 active policy sources
+📋 활성 소스: 31개
+
+[MasterCollector] 📋 활성 소스: 31개
+
+📡 처리 중: 중소벤처기업부
+[MasterCollector] 📡 처리 중: 중소벤처기업부
+   📋 리스트 페이지: https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310
+[MasterCollector]    📋 리스트 페이지: https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310
+     📥 Fetching: https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310
+  🤖 AI 최종 검증 중 (구조 점수: 40점)...
+        ❌ Validation failed (Stage 3): AI 판단: 제공된 내용은 '사업공고 목록' 페이지로, 여러 공고의 제목과 신청기간 등을 나열하는 목록 형식입니다. 특정 정책사업의 상세 정보(접수기간, 지원대상, 지원내용, 신청방법, 지원 규모 등)가 포함되어 있지 않아 정책사업 공고 상세 페이지가 아닙니다.
+   ✅ 리스트 페이지 크롤링 완료 (길이: 4,268자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 4,268자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 368개 링크 발견
+     🔍 정규식 필터링: 2개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 1개 링크
+   🔗 추출된 링크: 1개
+[MasterCollector]    🔗 추출된 링크: 1개
+   🎯 처리할 링크: 1개
+[MasterCollector]    🎯 처리할 링크: 1개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+     📥 Fetching: https://www.data.go.kr/ugs/selectPortalPolicyView.do
+  🤖 AI 최종 검증 중 (구조 점수: 40점)...
+        ❌ Validation failed (Stage 3): AI 판단: 제공된 내용은 '공공데이터포털 이용정책' 또는 '이용약관'과 같은 일반적인 정책 소개 및 안내 페이지로, 특정 정책사업의 접수기간, 지원대상, 지원내용, 신청방법 등 구체적인 공고 정보가 포함되어 있지 않습니다.
+      📥 크롤링 완료 (길이: 20,389자)
+[MasterCollector]       📥 크롤링 완료 (길이: 20,389자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   ✅ 완료: 승인=0, 거절=1, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=1, 보류=0
+
+📡 처리 중: K-Startup
+[MasterCollector] 📡 처리 중: K-Startup
+   📋 리스트 페이지: https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do
+[MasterCollector]    📋 리스트 페이지: https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do
+     📥 Fetching: https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do
+  🤖 AI 최종 검증 중 (구조 점수: 60점)...
+        ❌ Validation failed (Stage 3): AI 판단: 제공된 내용은 여러 정책사업 공고를 나열한 목록 페이지로, 개별 공고의 상세 정보(접수기간, 지원대상, 지원내용, 신청방법 등)가 아닌 공고 제목과 마감일자 등 요약 정보만 포함하고 있습니다.
+   ✅ 리스트 페이지 크롤링 완료 (길이: 5,425자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 5,425자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 112개 링크 발견
+     🔍 정규식 필터링: 0개 후보
+     ⚠️  정규식 필터링 결과 없음, 전체 링크를 AI로 검증
+   🔗 추출된 링크: 1개
+[MasterCollector]    🔗 추출된 링크: 1개
+   🎯 처리할 링크: 1개
+[MasterCollector]    🎯 처리할 링크: 1개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+     📥 Fetching: https://www.k-startup.go.kr/web/contents/webBUSI_INTR_VIEW.do
+  ❌ HTML 구조 부적합 (15점)
+        ❌ Validation failed (Stage 2): 충분한 문서 길이 (4,858자); 정책사업 관련 키워드
+      📥 크롤링 완료 (길이: 4,858자)
+[MasterCollector]       📥 크롤링 완료 (길이: 4,858자)
+     🤖 Analyzing: 
+        ✅ Score: 25, Genuine: Yes
+      🤖 분석 완료: 점수=25, 진위=Yes
+[MasterCollector]       🤖 분석 완료: 점수=25, 진위=Yes
+        ❌ AUTO REJECTED: 관련성 낮음 (점수: 25)
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   ✅ 완료: 승인=0, 거절=1, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=1, 보류=0
+
+📡 처리 중: NIPA (정보통신산업진흥원)
+[MasterCollector] 📡 처리 중: NIPA (정보통신산업진흥원)
+   📋 리스트 페이지: https://www.nipa.kr/home/bsnsAll/0/nttList?bbsNo=4
+[MasterCollector]    📋 리스트 페이지: https://www.nipa.kr/home/bsnsAll/0/nttList?bbsNo=4
+     📥 Fetching: https://www.nipa.kr/home/bsnsAll/0/nttList?bbsNo=4
+  ❌ HTML 구조 부적합 (0점)
+        ❌ Validation failed (Stage 2): 문서가 너무 짧음 (0자)
+   ✅ 리스트 페이지 크롤링 완료 (길이: 0자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 0자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 281개 링크 발견
+     🔍 정규식 필터링: 11개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 11개 링크
+   🔗 추출된 링크: 11개
+[MasterCollector]    🔗 추출된 링크: 11개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+     📥 Fetching: https://www.nipa.kr/home/bsnsAll/00
+  ❌ HTML 구조 부적합 (0점)
+        ❌ Validation failed (Stage 2): 문서가 너무 짧음 (0자)
+      📥 크롤링 완료 (길이: 0자)
+[MasterCollector]       📥 크롤링 완료 (길이: 0자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+     📥 Fetching: https://www.nipa.kr/home/bsnsAll/3
+  ❌ HTML 구조 부적합 (0점)
+        ❌ Validation failed (Stage 2): 문서가 너무 짧음 (0자)
+      📥 크롤링 완료 (길이: 0자)
+[MasterCollector]       📥 크롤링 완료 (길이: 0자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+     📥 Fetching: https://www.nipa.kr/home/bsnsAll/4
+  ❌ HTML 구조 부적합 (0점)
+        ❌ Validation failed (Stage 2): 문서가 너무 짧음 (0자)
+      📥 크롤링 완료 (길이: 0자)
+[MasterCollector]       📥 크롤링 완료 (길이: 0자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   ✅ 완료: 승인=0, 거절=3, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=3, 보류=0
+
+📡 처리 중: 과학기술정보통신부
+[MasterCollector] 📡 처리 중: 과학기술정보통신부
+   📋 리스트 페이지: https://www.msit.go.kr/bbs/list.do?sCode=user&mId=311&mPid=121
+[MasterCollector]    📋 리스트 페이지: https://www.msit.go.kr/bbs/list.do?sCode=user&mId=311&mPid=121
+     📥 Fetching: https://www.msit.go.kr/bbs/list.do?sCode=user&mId=311&mPid=121
+  ❌ HTML 구조 부적합 (35점)
+        ❌ Validation failed (Stage 2): 제목에 핵심 키워드 포함; 적당한 문서 길이 (2,473자); 정책사업 관련 키워드
+   ✅ 리스트 페이지 크롤링 완료 (길이: 2,473자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 2,473자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 88개 링크 발견
+     🔍 정규식 필터링: 0개 후보
+     ⚠️  정규식 필터링 결과 없음, 전체 링크를 AI로 검증
+     ⚠️  JSON 파싱 실패, 정규식으로 URL 추출
+   ⚠️  추출된 링크 없음
+
+[MasterCollector]    ⚠️  추출된 링크 없음
+
+📡 처리 중: 산업통상자원부
+[MasterCollector] 📡 처리 중: 산업통상자원부
+   📋 리스트 페이지: https://www.motie.go.kr/kor/article/ATCL2826a2625
+[MasterCollector]    📋 리스트 페이지: https://www.motie.go.kr/kor/article/ATCL2826a2625
+     📥 Fetching: https://www.motie.go.kr/kor/article/ATCL2826a2625
+  🤖 AI 최종 검증 중 (구조 점수: 40점)...
+        ❌ Validation failed (Stage 3): AI 판단: 제공된 내용은 산업통상부 홈페이지의 메인 페이지 또는 포털 페이지로 보입니다. '공고' 섹션에 여러 사업 공고 목록이 존재하지만, 특정 정책사업의 상세 정보(접수기간, 지원대상, 지원내용, 신청방법 등 구체적 내용)를 담은 단일 공고 상세 페이지가 아닙니다. 구조 분석에서 언급된 '지원대상' 키워드는 목록 내 일부 공고 제목에 포함된 것으로 추정되며, 전체 문서는 다양한 메뉴(보도자료, 공지사항, 채용, 고시·공고 등)를 아우르는 통합 페이지입니다.
+   ✅ 리스트 페이지 크롤링 완료 (길이: 4,434자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 4,434자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 413개 링크 발견
+     🔍 정규식 필터링: 0개 후보
+     ⚠️  정규식 필터링 결과 없음, 전체 링크를 AI로 검증
+   🔗 추출된 링크: 7개
+[MasterCollector]    🔗 추출된 링크: 7개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+     📥 Fetching: https://www.motie.go.kr/kor/article/ATCLa0dae3fa1
+  🤖 AI 최종 검증 중 (구조 점수: 40점)...
+        ❌ Validation failed (Stage 3): AI 판단: 제공된 내용은 산업통상부 홈페이지의 메인 페이지 또는 포털 페이지로 보입니다. '공고' 섹션에 여러 사업 공고 목록이 존재하지만, 특정 정책사업의 상세 정보(접수기간, 지원대상, 지원내용, 신청방법, 지원 규모 등)를 담은 단일 공고 상세 페이지가 아닙니다. 페이지 구조가 메뉴, 뉴스, 공지사항, 다양한 공고 목록 등을 포함한 포털 형태입니다.
+      📥 크롤링 완료 (길이: 4,434자)
+[MasterCollector]       📥 크롤링 완료 (길이: 4,434자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+     📥 Fetching: https://www.motie.go.kr/kor/article/ATCLf589e9758
+  🤖 AI 최종 검증 중 (구조 점수: 40점)...
+        ❌ Validation failed (Stage 3): AI 판단: 제공된 내용은 산업통상부 홈페이지의 메인 페이지 또는 포털 페이지로 보입니다. '공고' 섹션에 여러 사업 공고 목록이 존재하지만, 특정 정책사업 하나에 대한 상세 정보(접수기간, 지원대상, 지원내용, 신청방법, 지원 규모 등)를 담은 단일 페이지가 아닙니다. 구조 분석 결과의 '핵심 키워드 발견'은 목록 내 항목에서 추출된 것으로 판단되며, 페이지 자체는 여러 메뉴와 공고 제목 목록을 포함한 정부 부처 소개 페이지입니다.
+      📥 크롤링 완료 (길이: 4,434자)
+[MasterCollector]       📥 크롤링 완료 (길이: 4,434자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+     📥 Fetching: https://www.motie.go.kr/kor/article/ATCL666f8f04a
+  🤖 AI 최종 검증 중 (구조 점수: 40점)...
+        ❌ Validation failed (Stage 3): AI 판단: 제공된 내용은 산업통상부 홈페이지의 메인 페이지 또는 포털 페이지로 보입니다. '공고' 섹션이 존재하지만, 이는 여러 공고 목록을 나열한 형태이며, 특정 정책사업의 상세 정보(접수기간, 지원대상, 지원내용, 신청방법, 지원 규모 등)를 담은 단일 페이지의 내용이 아닙니다. 구조 분석 결과의 '핵심 키워드 발견'은 목록 내 항목에서 발견된 것으로 추정되며, 페이지 전체가 정책사업 공고 상세 페이지의 정의에 부합하지 않습니다.
+      📥 크롤링 완료 (길이: 4,434자)
+[MasterCollector]       📥 크롤링 완료 (길이: 4,434자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+Query failed: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`kaibizdb`.`policy_analysis_results`, CONSTRAINT `policy_analysis_results_ibfk_1` FOREIGN KEY (`raw_data_id`) REFERENCES `policy_raw_data` (`id`) ON DELETE CASCADE)
+SQL: INSERT INTO policy_analysis_results 
+                 (raw_data_id, is_genuine, relevance_score, category, support_type, 
+                  budget, deadline, eligibility, contact, summary, reason, keywords, analyzed_at) 
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
+Bindings: [20,0,0,"\uae30\ud0c0","\uae30\ud0c0","\uc815\ubcf4 \uc5c6\uc74c",null,"\uc815\ubcf4 \uc5c6\uc74c","\uc815\ubcf4 \uc5c6\uc74c","\uc81c\uacf5\ub41c \ub0b4\uc6a9\uc740 \uc0b0\uc5c5\ud1b5\uc0c1\uc790\uc6d0\ubd80 \ud648\ud398\uc774\uc9c0\uc758 \uba54\uc778 \ud398\uc774\uc9c0 \ub610\ub294 \ub274\uc2a4\/\uacf5\uace0 \ubaa9\ub85d\uc5d0 \ud574\ub2f9\ud558\ub294 \uc77c\ubc18\uc801\uc778 \ucf58\ud150\uce20 \ubaa8\uc74c\uc785\ub2c8\ub2e4. \ubd84\uc11d \uc694\uccad\uc5d0 \ud544\uc694\ud55c \ud2b9\uc815 \uc815\ucc45\uc0ac\uc5c5\uc758 \uc81c\ubaa9, \uad6c\uccb4\uc801\uc778 \uc9c0\uc6d0 \ub0b4\uc6a9, \uc2e0\uccad \ubc29\ubc95 \ub4f1\uc774 \ud3ec\ud568\ub418\uc5b4 \uc788\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.","\uc81c\uacf5\ub41c \ub370\uc774\ud130\ub294 \ud2b9\uc815 \uc815\ucc45\uc0ac\uc5c5\uc758 \uc0c1\uc138 \uacf5\uace0\ubb38\uc774 \uc544\ub2cc, \uc0b0\uc5c5\ud1b5\uc0c1\uc790\uc6d0\ubd80 \uc6f9\uc0ac\uc774\ud2b8\uc758 \ud3ec\ud138 \ud398\uc774\uc9c0 \ub610\ub294 \ub274\uc2a4 \ud53c\ub4dc\uc785\ub2c8\ub2e4. \ub0b4\uc6a9\uc5d0 '\uc815\ucc45\uc0ac\uc5c5'\uc73c\ub85c \ubd84\ub958\ud560 \uc218 \uc788\ub294 \ub2e8\uc77c\ud55c \uc81c\ubaa9\uc774\ub098 \uad6c\uccb4\uc801\uc778 \uc9c0\uc6d0 \ub0b4\uc6a9(\uc608\uc0b0, \uae30\uac04, \uc2e0\uccad \ubc29\ubc95, \ub2f4\ub2f9 \uae30\uad00, \uc2e0\uccad \uae30\uac04)\uc774 \uba85\uc2dc\ub418\uc5b4 \uc788\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4. \ub610\ud55c, \ubd84\uc11d \uae30\uc900\uc5d0 \uc81c\uc2dc\ub41c AI\/\uc778\uacf5\uc9c0\ub2a5 \uad00\ub828 \ud0a4\uc6cc\ub4dc\uac00 \ub0b4\uc6a9\uc5d0 \uc9c1\uc811\uc801\uc73c\ub85c \ub098\ud0c0\ub098\uc9c0 \uc54a\uc544 \uad00\ub828\uc131\uc774 \uc5c6\uc2b5\ub2c8\ub2e4. \ub530\ub77c\uc11c \uc774\ub294 \ubd84\uc11d\uc774 \uc694\uccad\ub41c '\uc815\ucc45\uc0ac\uc5c5 \uc815\ubcf4'\uac00 \uc544\ub2c8\uba70, \uc2e4\uc81c \uacf5\uc2dd \uc815\ucc45\uc0ac\uc5c5 \uacf5\uace0\ubb38\uc73c\ub85c \ud310\ub2e8\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.","[]"]
+[MasterCollector] Failed to save analysis: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`kaibizdb`.`policy_analysis_results`, CONSTRAINT `policy_analysis_results_ibfk_1` FOREIGN KEY (`raw_data_id`) REFERENCES `policy_raw_data` (`id`) ON DELETE CASCADE)
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   ✅ 완료: 승인=0, 거절=3, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=3, 보류=0
+
+📡 처리 중: 고용노동부
+[MasterCollector] 📡 처리 중: 고용노동부
+   📋 리스트 페이지: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubList.do
+[MasterCollector]    📋 리스트 페이지: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubList.do
+     📥 Fetching: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubList.do
+  ❌ URL 패턴 불일치: 나쁜 URL 패턴: 목록 페이지만
+        ❌ Validation failed (Stage 1): 나쁜 URL 패턴: 목록 페이지만
+   ✅ 리스트 페이지 크롤링 완료 (길이: 1,464자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 1,464자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 354개 링크 발견
+     🔍 정규식 필터링: 11개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 10개 링크
+   🔗 추출된 링크: 10개
+[MasterCollector]    🔗 추출된 링크: 10개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+     📥 Fetching: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubView.do?bbs_seq=20260100094
+  ❌ HTML 구조 부적합 (25점)
+        ❌ Validation failed (Stage 2): 핵심 키워드 발견: 신청기간; 날짜 형식 발견
+      📥 크롤링 완료 (길이: 920자)
+[MasterCollector]       📥 크롤링 완료 (길이: 920자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: Yes
+      🤖 분석 완료: 점수=0, 진위=Yes
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=Yes
+        ❌ AUTO REJECTED: 관련성 낮음 (점수: 0)
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+     📥 Fetching: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubView.do?bbs_seq=20251201699
+  ❌ HTML 구조 부적합 (35점)
+        ❌ Validation failed (Stage 2): 핵심 키워드 발견: 신청기간, 신청방법; 날짜 형식 발견
+      📥 크롤링 완료 (길이: 1,319자)
+[MasterCollector]       📥 크롤링 완료 (길이: 1,319자)
+     🤖 Analyzing: 
+        ✅ Score: 10, Genuine: Yes
+      🤖 분석 완료: 점수=10, 진위=Yes
+[MasterCollector]       🤖 분석 완료: 점수=10, 진위=Yes
+        ❌ AUTO REJECTED: 관련성 낮음 (점수: 10)
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+     📥 Fetching: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubView.do?bbs_seq=20251201678
+  ❌ HTML 구조 부적합 (10점)
+        ❌ Validation failed (Stage 2): 날짜 형식 발견
+      📥 크롤링 완료 (길이: 916자)
+[MasterCollector]       📥 크롤링 완료 (길이: 916자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: Yes
+      🤖 분석 완료: 점수=0, 진위=Yes
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=Yes
+        ❌ AUTO REJECTED: 관련성 낮음 (점수: 0)
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   ✅ 완료: 승인=0, 거절=3, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=3, 보류=0
+
+📡 처리 중: IITP (정보통신기획평가원)
+[MasterCollector] 📡 처리 중: IITP (정보통신기획평가원)
+   📋 리스트 페이지: https://www.msit.go.kr/bbs/list.do?sCode=user&mId=311&mPid=121
+[MasterCollector]    📋 리스트 페이지: https://www.msit.go.kr/bbs/list.do?sCode=user&mId=311&mPid=121
+     📥 Fetching: https://www.msit.go.kr/bbs/list.do?sCode=user&mId=311&mPid=121
+  ❌ HTML 구조 부적합 (35점)
+        ❌ Validation failed (Stage 2): 제목에 핵심 키워드 포함; 적당한 문서 길이 (2,473자); 정책사업 관련 키워드
+   ✅ 리스트 페이지 크롤링 완료 (길이: 2,473자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 2,473자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 88개 링크 발견
+     🔍 정규식 필터링: 0개 후보
+     ⚠️  정규식 필터링 결과 없음, 전체 링크를 AI로 검증
+     ⚠️  JSON 파싱 실패, 정규식으로 URL 추출
+   ⚠️  추출된 링크 없음
+
+[MasterCollector]    ⚠️  추출된 링크 없음
+
+📡 처리 중: ETRI (한국전자통신연구원)
+[MasterCollector] 📡 처리 중: ETRI (한국전자통신연구원)
+   📋 리스트 페이지: https://pcm.etri.re.kr/pcmx/comm/anno/annoList.do
+[MasterCollector]    📋 리스트 페이지: https://pcm.etri.re.kr/pcmx/comm/anno/annoList.do
+     📥 Fetching: https://pcm.etri.re.kr/pcmx/comm/anno/annoList.do
+  ❌ URL 패턴 불일치: 나쁜 URL 패턴: 목록 페이지만
+        ❌ Validation failed (Stage 1): 나쁜 URL 패턴: 목록 페이지만
+   ✅ 리스트 페이지 크롤링 완료 (길이: 1,722자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 1,722자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 30개 링크 발견
+     🔍 정규식 필터링: 1개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 1개 링크
+   🔗 추출된 링크: 1개
+[MasterCollector]    🔗 추출된 링크: 1개
+   🎯 처리할 링크: 1개
+[MasterCollector]    🎯 처리할 링크: 1개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+     📥 Fetching: https://www.etri.re.kr/pcmx/comm/oldView.do
+        ❌ Error: HTTP 404
+ContentCrawler error for https://www.etri.re.kr/pcmx/comm/oldView.do: HTTP 404
+      ❌ 크롤링 실패
+[MasterCollector]       ❌ 크롤링 실패
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+📡 처리 중: KISTI (한국과학기술정보연구원)
+[MasterCollector] 📡 처리 중: KISTI (한국과학기술정보연구원)
+   📋 리스트 페이지: https://www.kisti.re.kr/notifications/post/research-task
+[MasterCollector]    📋 리스트 페이지: https://www.kisti.re.kr/notifications/post/research-task
+     📥 Fetching: https://www.kisti.re.kr/notifications/post/research-task
+  🤖 AI 최종 검증 중 (구조 점수: 60점)...
+        ✅ Validation passed (Stage 3, 85%)
+        ✅ Success: 16154 characters
+   ✅ 리스트 페이지 크롤링 완료 (길이: 16,154자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 16,154자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 306개 링크 발견
+     🔍 정규식 필터링: 49개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 45개 링크
+   🔗 추출된 링크: 45개
+[MasterCollector]    🔗 추출된 링크: 45개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+     📥 Fetching: https://www.kisti.re.kr/intro/introduce/pageView/14
+  ❌ HTML 구조 부적합 (20점)
+        ❌ Validation failed (Stage 2): 적당한 문서 길이 (1,642자); 날짜 형식 발견; 정책사업 관련 키워드
+      📥 크롤링 완료 (길이: 1,642자)
+[MasterCollector]       📥 크롤링 완료 (길이: 1,642자)
+     🤖 Analyzing: 
+        ✅ Score: 15, Genuine: No
+      🤖 분석 완료: 점수=15, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=15, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+     📥 Fetching: https://www.kisti.re.kr/intro/pageView/15
+  ❌ HTML 구조 부적합 (20점)
+        ❌ Validation failed (Stage 2): 적당한 문서 길이 (2,526자); 날짜 형식 발견; 정책사업 관련 키워드
+      📥 크롤링 완료 (길이: 2,526자)
+[MasterCollector]       📥 크롤링 완료 (길이: 2,526자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+     📥 Fetching: https://www.kisti.re.kr/intro/pageView/601
+  ❌ HTML 구조 부적합 (0점)
+        ❌ Validation failed (Stage 2): 
+      📥 크롤링 완료 (길이: 1,464자)
+[MasterCollector]       📥 크롤링 완료 (길이: 1,464자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   ✅ 완료: 승인=0, 거절=3, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=3, 보류=0
+
+📡 처리 중: KIAT (한국산업기술진흥원)
+[MasterCollector] 📡 처리 중: KIAT (한국산업기술진흥원)
+   📋 리스트 페이지: https://kiat.or.kr/front/board/boardContentsListPage.do?board_id=90
+[MasterCollector]    📋 리스트 페이지: https://kiat.or.kr/front/board/boardContentsListPage.do?board_id=90
+     📥 Fetching: https://kiat.or.kr/front/board/boardContentsListPage.do?board_id=90
+  ❌ HTML 구조 부적합 (0점)
+        ❌ Validation failed (Stage 2): 핵심 키워드 발견: 접수기간; 문서가 너무 짧음 (360자)
+   ✅ 리스트 페이지 크롤링 완료 (길이: 360자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 360자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 48개 링크 발견
+     🔍 정규식 필터링: 0개 후보
+     ⚠️  정규식 필터링 결과 없음, 전체 링크를 AI로 검증
+     ⚠️  JSON 파싱 실패, 정규식으로 URL 추출
+   ⚠️  추출된 링크 없음
+
+[MasterCollector]    ⚠️  추출된 링크 없음
+
+📡 처리 중: 중소기업기술정보진흥원 (TIPA)
+[MasterCollector] 📡 처리 중: 중소기업기술정보진흥원 (TIPA)
+   ⚠️  policy_list_url 없음 (스킵)
+
+[MasterCollector]    ⚠️  policy_list_url 없음 (스킵)
+
+📡 처리 중: 중소기업진흥공단
+[MasterCollector] 📡 처리 중: 중소기업진흥공단
+   📋 리스트 페이지: https://www.kosmes.or.kr/sbc/SH/NTS/SHNTS001M0.do
+[MasterCollector]    📋 리스트 페이지: https://www.kosmes.or.kr/sbc/SH/NTS/SHNTS001M0.do
+     📥 Fetching: https://www.kosmes.or.kr/sbc/SH/NTS/SHNTS001M0.do
+        ❌ Error: cURL error: OpenSSL SSL_connect: SSL_ERROR_ZERO_RETURN in connection to www.kosmes.or.kr:443 
+ContentCrawler error for https://www.kosmes.or.kr/sbc/SH/NTS/SHNTS001M0.do: cURL error: OpenSSL SSL_connect: SSL_ERROR_ZERO_RETURN in connection to www.kosmes.or.kr:443 
+   ❌ 리스트 페이지 크롤링 실패
+
+[MasterCollector]    ❌ 리스트 페이지 크롤링 실패
+
+📡 처리 중: 기업마당 (통합공고)
+[MasterCollector] 📡 처리 중: 기업마당 (통합공고)
+   📋 리스트 페이지: https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do
+[MasterCollector]    📋 리스트 페이지: https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do
+     📥 Fetching: https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do
+  ❌ URL 패턴 불일치: 나쁜 URL 패턴: 목록 페이지만
+        ❌ Validation failed (Stage 1): 나쁜 URL 패턴: 목록 페이지만
+   ✅ 리스트 페이지 크롤링 완료 (길이: 2,342자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 2,342자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 67개 링크 발견
+     🔍 정규식 필터링: 16개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 15개 링크
+   🔗 추출된 링크: 15개
+[MasterCollector]    🔗 추출된 링크: 15개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+📡 처리 중: 중소벤처24
+[MasterCollector] 📡 처리 중: 중소벤처24
+   📋 리스트 페이지: https://www.smes.go.kr/main/sportsBsnsPolicy
+[MasterCollector]    📋 리스트 페이지: https://www.smes.go.kr/main/sportsBsnsPolicy
+     📥 Fetching: https://www.smes.go.kr/main/sportsBsnsPolicy
+  🤖 AI 최종 검증 중 (구조 점수: 50점)...
+        ❌ Validation failed (Stage 3): AI 판단: 제공된 내용은 '사업공고 목록 페이지'로, 여러 정책사업 공고를 테이블 형태로 나열하고 있으며 필터링 및 검색 기능을 포함하고 있습니다. 특정 정책사업의 상세 정보(접수기간, 지원대상, 지원내용, 신청방법 등)가 아닌 목록만 제공하므로 정책사업 공고 상세 페이지가 아닙니다.
+   ✅ 리스트 페이지 크롤링 완료 (길이: 3,646자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 3,646자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 131개 링크 발견
+     🔍 정규식 필터링: 0개 후보
+     ⚠️  정규식 필터링 결과 없음, 전체 링크를 AI로 검증
+   🔗 추출된 링크: 1개
+[MasterCollector]    🔗 추출된 링크: 1개
+   🎯 처리할 링크: 1개
+[MasterCollector]    🎯 처리할 링크: 1개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+📡 처리 중: 서울특별시 (AI 허브)
+[MasterCollector] 📡 처리 중: 서울특별시 (AI 허브)
+   📋 리스트 페이지: https://www.seoulaihub.kr/
+[MasterCollector]    📋 리스트 페이지: https://www.seoulaihub.kr/
+     📥 Fetching: https://www.seoulaihub.kr/
+  ❌ URL 패턴 불일치: 나쁜 URL 패턴: 홈 페이지 (도메인 루트만)
+        ❌ Validation failed (Stage 1): 나쁜 URL 패턴: 홈 페이지 (도메인 루트만)
+   ✅ 리스트 페이지 크롤링 완료 (길이: 17,946자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 17,946자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 110개 링크 발견
+     🔍 정규식 필터링: 34개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ⚠️  AI 검증 실패: DeepSeek API Error: Operation timed out after 60001 milliseconds with 0 bytes received, 정규식 결과 반환
+     ✅ AI 검증 완료: 34개 링크
+   🔗 추출된 링크: 34개
+[MasterCollector]    🔗 추출된 링크: 34개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+📡 처리 중: 서울산업진흥원 (SBA)
+[MasterCollector] 📡 처리 중: 서울산업진흥원 (SBA)
+   📋 리스트 페이지: https://www.sba.seoul.kr/Pages/BusinessApply/Posting.aspx
+[MasterCollector]    📋 리스트 페이지: https://www.sba.seoul.kr/Pages/BusinessApply/Posting.aspx
+     📥 Fetching: https://www.sba.seoul.kr/Pages/BusinessApply/Posting.aspx
+  🤖 AI 최종 검증 중 (구조 점수: 45점)...
+        ❌ Validation failed (Stage 3): AI 판단: 제공된 내용은 네비게이션 메뉴, 카테고리 목록, 사이트 구조 설명 등으로 구성되어 있으며, 특정 정책사업의 접수기간, 지원대상, 지원내용, 신청방법 등 구체적인 정보가 포함되어 있지 않습니다. 이는 정책사업 공고 상세 페이지가 아닌 사이트의 메뉴 또는 소개 페이지로 판단됩니다.
+   ✅ 리스트 페이지 크롤링 완료 (길이: 5,474자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 5,474자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 465개 링크 발견
+     🔍 정규식 필터링: 1개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 0개 링크
+   ⚠️  추출된 링크 없음
+
+[MasterCollector]    ⚠️  추출된 링크 없음
+
+📡 처리 중: 경기도
+[MasterCollector] 📡 처리 중: 경기도
+   📋 리스트 페이지: https://www.gg.go.kr/bbs/boardList.do?bsIdx=469&menuId=1547
+[MasterCollector]    📋 리스트 페이지: https://www.gg.go.kr/bbs/boardList.do?bsIdx=469&menuId=1547
+     📥 Fetching: https://www.gg.go.kr/bbs/boardList.do?bsIdx=469&menuId=1547
+        ❌ Error: HTTP 404
+ContentCrawler error for https://www.gg.go.kr/bbs/boardList.do?bsIdx=469&menuId=1547: HTTP 404
+   ❌ 리스트 페이지 크롤링 실패
+
+[MasterCollector]    ❌ 리스트 페이지 크롤링 실패
+
+📡 처리 중: 경기테크노파크
+[MasterCollector] 📡 처리 중: 경기테크노파크
+   📋 리스트 페이지: https://www.gtp.or.kr/web/bbs/noticeList.jsp?gubun=anno
+[MasterCollector]    📋 리스트 페이지: https://www.gtp.or.kr/web/bbs/noticeList.jsp?gubun=anno
+     📥 Fetching: https://www.gtp.or.kr/web/bbs/noticeList.jsp?gubun=anno
+  ❌ HTML 구조 부적합 (20점)
+        ❌ Validation failed (Stage 2): 적당한 문서 길이 (1,571자); 날짜 형식 발견; 정책사업 관련 키워드
+   ✅ 리스트 페이지 크롤링 완료 (길이: 1,571자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 1,571자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 181개 링크 발견
+     🔍 정규식 필터링: 20개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 20개 링크
+   🔗 추출된 링크: 20개
+[MasterCollector]    🔗 추출된 링크: 20개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+📡 처리 중: 인천광역시
+[MasterCollector] 📡 처리 중: 인천광역시
+   📋 리스트 페이지: https://bizok.incheon.go.kr/open_content/support/application.jsp
+[MasterCollector]    📋 리스트 페이지: https://bizok.incheon.go.kr/open_content/support/application.jsp
+     📥 Fetching: https://bizok.incheon.go.kr/open_content/support/application.jsp
+  🤖 AI 최종 검증 중 (구조 점수: 50점)...
+        ❌ Validation failed (Stage 3): AI 판단: 제공된 내용은 여러 정책사업 공고를 목록 형태로 보여주는 목록 페이지입니다. 특정 사업의 상세 정보(접수기간, 지원대상, 지원내용, 신청방법, 지원 규모, 예산 등)가 아닌, 여러 사업의 제목, 신청기간, 주관기관 등 요약 정보가 나열되어 있습니다.
+   ✅ 리스트 페이지 크롤링 완료 (길이: 2,301자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 2,301자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 80개 링크 발견
+     🔍 정규식 필터링: 12개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 12개 링크
+   🔗 추출된 링크: 12개
+[MasterCollector]    🔗 추출된 링크: 12개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+     📥 Fetching: https://www.incheon.go.kr/open_content/support.do?act=detail&policyno=6710
+        ❌ Error: HTTP 404
+ContentCrawler error for https://www.incheon.go.kr/open_content/support.do?act=detail&policyno=6710: HTTP 404
+      ❌ 크롤링 실패
+[MasterCollector]       ❌ 크롤링 실패
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+     📥 Fetching: https://www.incheon.go.kr/open_content/support.do?act=detail&policyno=6709
+        ❌ Error: HTTP 404
+ContentCrawler error for https://www.incheon.go.kr/open_content/support.do?act=detail&policyno=6709: HTTP 404
+      ❌ 크롤링 실패
+[MasterCollector]       ❌ 크롤링 실패
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+     📥 Fetching: https://www.incheon.go.kr/open_content/support.do?act=detail&policyno=6708
+        ❌ Error: HTTP 404
+ContentCrawler error for https://www.incheon.go.kr/open_content/support.do?act=detail&policyno=6708: HTTP 404
+      ❌ 크롤링 실패
+[MasterCollector]       ❌ 크롤링 실패
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+📡 처리 중: 부산광역시
+[MasterCollector] 📡 처리 중: 부산광역시
+   📋 리스트 페이지: https://www.busan.go.kr/nbgosi/list?gosiGbn=A
+[MasterCollector]    📋 리스트 페이지: https://www.busan.go.kr/nbgosi/list?gosiGbn=A
+     📥 Fetching: https://www.busan.go.kr/nbgosi/list?gosiGbn=A
+  ❌ HTML 구조 부적합 (20점)
+        ❌ Validation failed (Stage 2): 충분한 문서 길이 (4,931자); 날짜 형식 발견
+   ✅ 리스트 페이지 크롤링 완료 (길이: 4,931자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 4,931자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 596개 링크 발견
+     🔍 정규식 필터링: 14개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 11개 링크
+   🔗 추출된 링크: 11개
+[MasterCollector]    🔗 추출된 링크: 11개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+📡 처리 중: 대구광역시
+[MasterCollector] 📡 처리 중: 대구광역시
+   📋 리스트 페이지: https://www.daegu.go.kr/index.do?menu_id=00940170
+[MasterCollector]    📋 리스트 페이지: https://www.daegu.go.kr/index.do?menu_id=00940170
+     📥 Fetching: https://www.daegu.go.kr/index.do?menu_id=00940170
+  ❌ URL 패턴 불일치: 나쁜 URL 패턴: 메뉴 페이지
+        ❌ Validation failed (Stage 1): 나쁜 URL 패턴: 메뉴 페이지
+   ✅ 리스트 페이지 크롤링 완료 (길이: 4,429자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 4,429자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 1647개 링크 발견
+     🔍 정규식 필터링: 16개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 5개 링크
+   🔗 추출된 링크: 5개
+[MasterCollector]    🔗 추출된 링크: 5개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+     📥 Fetching: http://dudeuriso.daegu.go.kr/vocRqr/obsm/view.do
+  ❌ HTML 구조 부적합 (10점)
+        ❌ Validation failed (Stage 2): 날짜 형식 발견
+      📥 크롤링 완료 (길이: 1,179자)
+[MasterCollector]       📥 크롤링 완료 (길이: 1,179자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: Yes
+      🤖 분석 완료: 점수=0, 진위=Yes
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=Yes
+        ❌ AUTO REJECTED: 관련성 낮음 (점수: 0)
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+     📥 Fetching: http://www.data.go.kr/tcs/dor/insertDataOfferReqstProcssView.do
+  ❌ HTML 구조 부적합 (15점)
+        ❌ Validation failed (Stage 2): 적당한 문서 길이 (2,044자); 날짜 형식 발견
+      📥 크롤링 완료 (길이: 2,044자)
+[MasterCollector]       📥 크롤링 완료 (길이: 2,044자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: No
+      🤖 분석 완료: 점수=0, 진위=No
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=No
+        ❌ AUTO REJECTED: 가짜 또는 부적합한 정책사업
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   ✅ 완료: 승인=0, 거절=2, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=2, 보류=0
+
+📡 처리 중: 광주광역시
+[MasterCollector] 📡 처리 중: 광주광역시
+   📋 리스트 페이지: https://www.gjbizinfo.or.kr/online.do?pageId=www48&catecd=ST
+[MasterCollector]    📋 리스트 페이지: https://www.gjbizinfo.or.kr/online.do?pageId=www48&catecd=ST
+     📥 Fetching: https://www.gjbizinfo.or.kr/online.do?pageId=www48&catecd=ST
+  ❌ HTML 구조 부적합 (30점)
+        ❌ Validation failed (Stage 2): 제목에 핵심 키워드 포함; 정책사업 관련 키워드
+   ✅ 리스트 페이지 크롤링 완료 (길이: 1,235자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 1,235자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 121개 링크 발견
+     🔍 정규식 필터링: 10개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 1개 링크
+   🔗 추출된 링크: 1개
+[MasterCollector]    🔗 추출된 링크: 1개
+   🎯 처리할 링크: 1개
+[MasterCollector]    🎯 처리할 링크: 1개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+     📥 Fetching: https://www.gwangju.go.kr/onlineView.do?pageId=www48&onlineSn='+$.trim(v.ONLINE_SN)+'&sosang=N
+        ❌ Error: HTTP 404
+ContentCrawler error for https://www.gwangju.go.kr/onlineView.do?pageId=www48&onlineSn='+$.trim(v.ONLINE_SN)+'&sosang=N: HTTP 404
+      ❌ 크롤링 실패
+[MasterCollector]       ❌ 크롤링 실패
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+📡 처리 중: 대전광역시
+[MasterCollector] 📡 처리 중: 대전광역시
+   📋 리스트 페이지: https://www.daejeon.go.kr/drh/drhGosiList.do?menuSeq=1908
+[MasterCollector]    📋 리스트 페이지: https://www.daejeon.go.kr/drh/drhGosiList.do?menuSeq=1908
+     📥 Fetching: https://www.daejeon.go.kr/drh/drhGosiList.do?menuSeq=1908
+  ❌ URL 패턴 불일치: 나쁜 URL 패턴: 메뉴 페이지
+        ❌ Validation failed (Stage 1): 나쁜 URL 패턴: 메뉴 페이지
+   ✅ 리스트 페이지 크롤링 완료 (길이: 1,154자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 1,154자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 670개 링크 발견
+     🔍 정규식 필터링: 254개 후보
+     ⚠️  링크 너무 많음 (254개), AI 생략하고 정규식 결과 사용
+   🔗 추출된 링크: 100개
+[MasterCollector]    🔗 추출된 링크: 100개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+📡 처리 중: 울산광역시
+[MasterCollector] 📡 처리 중: 울산광역시
+   📋 리스트 페이지: https://www.ulsan.go.kr/u/rep/bmboard/list.ulsan?bmBoardId=notice
+[MasterCollector]    📋 리스트 페이지: https://www.ulsan.go.kr/u/rep/bmboard/list.ulsan?bmBoardId=notice
+     📥 Fetching: https://www.ulsan.go.kr/u/rep/bmboard/list.ulsan?bmBoardId=notice
+        ❌ Error: HTTP 404
+ContentCrawler error for https://www.ulsan.go.kr/u/rep/bmboard/list.ulsan?bmBoardId=notice: HTTP 404
+   ❌ 리스트 페이지 크롤링 실패
+
+[MasterCollector]    ❌ 리스트 페이지 크롤링 실패
+
+📡 처리 중: 세종특별자치시
+[MasterCollector] 📡 처리 중: 세종특별자치시
+   📋 리스트 페이지: https://www.sejong.go.kr/bbs/R0071/list.do
+[MasterCollector]    📋 리스트 페이지: https://www.sejong.go.kr/bbs/R0071/list.do
+     📥 Fetching: https://www.sejong.go.kr/bbs/R0071/list.do
+  ❌ URL 패턴 불일치: 나쁜 URL 패턴: 목록 페이지만
+        ❌ Validation failed (Stage 1): 나쁜 URL 패턴: 목록 페이지만
+   ✅ 리스트 페이지 크롤링 완료 (길이: 3,141자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 3,141자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 374개 링크 발견
+     🔍 정규식 필터링: 24개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ⚠️  JSON 파싱 실패, 정규식으로 URL 추출
+     ✅ AI 검증 완료: 23개 링크
+   🔗 추출된 링크: 23개
+[MasterCollector]    🔗 추출된 링크: 23개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+     📥 Fetching: https://www.sejong.go.kr/bbs/R0071/view.do;jsessionid=E6E469C8E825046DA1E4BF4BAEBAE622.portal1?nttId=B000000145833Ya0kL5c&cmsNoStr=
+  ❌ HTML 구조 부적합 (15점)
+        ❌ Validation failed (Stage 2): 적당한 문서 길이 (1,703자); 날짜 형식 발견
+      📥 크롤링 완료 (길이: 1,703자)
+[MasterCollector]       📥 크롤링 완료 (길이: 1,703자)
+     🤖 Analyzing: 
+        ✅ Score: 0, Genuine: Yes
+      🤖 분석 완료: 점수=0, 진위=Yes
+[MasterCollector]       🤖 분석 완료: 점수=0, 진위=Yes
+        ❌ AUTO REJECTED: 관련성 낮음 (점수: 0)
+      ❌ 거절
+[MasterCollector]       ❌ 거절
+   ✅ 완료: 승인=0, 거절=1, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=1, 보류=0
+
+📡 처리 중: 판교테크노밸리 (성남시)
+[MasterCollector] 📡 처리 중: 판교테크노밸리 (성남시)
+   📋 리스트 페이지: https://www.pangyotechnovalley.org/base/menu/baseView?menuLevel=1&menuNo=4
+[MasterCollector]    📋 리스트 페이지: https://www.pangyotechnovalley.org/base/menu/baseView?menuLevel=1&menuNo=4
+     📥 Fetching: https://www.pangyotechnovalley.org/base/menu/baseView?menuLevel=1&menuNo=4
+  ❌ URL 패턴 불일치: 나쁜 URL 패턴: 메뉴 페이지
+        ❌ Validation failed (Stage 1): 나쁜 URL 패턴: 메뉴 페이지
+   ✅ 리스트 페이지 크롤링 완료 (길이: 1,863자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 1,863자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 102개 링크 발견
+     🔍 정규식 필터링: 0개 후보
+     ⚠️  정규식 필터링 결과 없음, 전체 링크를 AI로 검증
+   🔗 추출된 링크: 11개
+[MasterCollector]    🔗 추출된 링크: 11개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+     📥 Fetching: https://www.pangyoinnovalley.org/base/main/view
+        ❌ Error: cURL error: Could not resolve host: www.pangyoinnovalley.org
+ContentCrawler error for https://www.pangyoinnovalley.org/base/main/view: cURL error: Could not resolve host: www.pangyoinnovalley.org
+      ❌ 크롤링 실패
+[MasterCollector]       ❌ 크롤링 실패
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+📡 처리 중: 강남구
+[MasterCollector] 📡 처리 중: 강남구
+   📋 리스트 페이지: https://www.gangnam.go.kr/board/B_000001/list.do?mid=ID02_01080901
+[MasterCollector]    📋 리스트 페이지: https://www.gangnam.go.kr/board/B_000001/list.do?mid=ID02_01080901
+     📥 Fetching: https://www.gangnam.go.kr/board/B_000001/list.do?mid=ID02_01080901
+  ❌ HTML 구조 부적합 (20점)
+        ❌ Validation failed (Stage 2): 적당한 문서 길이 (1,802자); 날짜 형식 발견; 정책사업 관련 키워드
+   ✅ 리스트 페이지 크롤링 완료 (길이: 1,802자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 1,802자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 712개 링크 발견
+     🔍 정규식 필터링: 10개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 10개 링크
+   🔗 추출된 링크: 10개
+[MasterCollector]    🔗 추출된 링크: 10개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+📡 처리 중: 한국생산기술연구원
+[MasterCollector] 📡 처리 중: 한국생산기술연구원
+   📋 리스트 페이지: https://www.kitech.re.kr/cop/bbs/BBSMSTR_000000000024/selectBoardList.do
+[MasterCollector]    📋 리스트 페이지: https://www.kitech.re.kr/cop/bbs/BBSMSTR_000000000024/selectBoardList.do
+     📥 Fetching: https://www.kitech.re.kr/cop/bbs/BBSMSTR_000000000024/selectBoardList.do
+        ❌ Error: HTTP 404
+ContentCrawler error for https://www.kitech.re.kr/cop/bbs/BBSMSTR_000000000024/selectBoardList.do: HTTP 404
+   ❌ 리스트 페이지 크롤링 실패
+
+[MasterCollector]    ❌ 리스트 페이지 크롤링 실패
+
+📡 처리 중: 한국산업은행 (KDB)
+[MasterCollector] 📡 처리 중: 한국산업은행 (KDB)
+   📋 리스트 페이지: https://www.kdb.co.kr/st?m=7007
+[MasterCollector]    📋 리스트 페이지: https://www.kdb.co.kr/st?m=7007
+     📥 Fetching: https://www.kdb.co.kr/st?m=7007
+        ❌ Error: HTTP 404
+ContentCrawler error for https://www.kdb.co.kr/st?m=7007: HTTP 404
+   ❌ 리스트 페이지 크롤링 실패
+
+[MasterCollector]    ❌ 리스트 페이지 크롤링 실패
+
+📡 처리 중: 기술보증기금
+[MasterCollector] 📡 처리 중: 기술보증기금
+   📋 리스트 페이지: https://tb.kibo.or.kr/ktbs/tech/support/searchproject/searchProjectListView.do
+[MasterCollector]    📋 리스트 페이지: https://tb.kibo.or.kr/ktbs/tech/support/searchproject/searchProjectListView.do
+     📥 Fetching: https://tb.kibo.or.kr/ktbs/tech/support/searchproject/searchProjectListView.do
+  🤖 AI 최종 검증 중 (구조 점수: 45점)...
+        ❌ Validation failed (Stage 3): AI 판단: 제공된 내용은 R&D 및 지원사업 목록 페이지로, 여러 사업을 나열하는 테이블 구조이며 특정 정책사업의 상세 정보(접수기간, 지원대상, 지원내용, 신청방법 등)가 포함되어 있지 않음
+   ✅ 리스트 페이지 크롤링 완료 (길이: 1,374자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 1,374자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 83개 링크 발견
+     🔍 정규식 필터링: 1개 후보
+     🤖 DeepSeek AI 최종 검증 중...
+     ✅ AI 검증 완료: 1개 링크
+   🔗 추출된 링크: 1개
+[MasterCollector]    🔗 추출된 링크: 1개
+   🎯 처리할 링크: 1개
+[MasterCollector]    🎯 처리할 링크: 1개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+     📥 Fetching: https://www.kibo.or.kr/ktbs/consignment/consignmentInfoView.do
+        ❌ Error: HTTP 404
+ContentCrawler error for https://www.kibo.or.kr/ktbs/consignment/consignmentInfoView.do: HTTP 404
+      ❌ 크롤링 실패
+[MasterCollector]       ❌ 크롤링 실패
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+📡 처리 중: 신용보증기금
+[MasterCollector] 📡 처리 중: 신용보증기금
+   📋 리스트 페이지: https://www.kodit.co.kr/kodit/na/ntt/selectNttList.do?bbsId=148&mi=2638
+[MasterCollector]    📋 리스트 페이지: https://www.kodit.co.kr/kodit/na/ntt/selectNttList.do?bbsId=148&mi=2638
+     📥 Fetching: https://www.kodit.co.kr/kodit/na/ntt/selectNttList.do?bbsId=148&mi=2638
+  ❌ HTML 구조 부적합 (20점)
+        ❌ Validation failed (Stage 2): 적당한 문서 길이 (2,401자); 날짜 형식 발견; 정책사업 관련 키워드
+   ✅ 리스트 페이지 크롤링 완료 (길이: 2,401자)
+[MasterCollector]    ✅ 리스트 페이지 크롤링 완료 (길이: 2,401자)
+  🤖 DeepSeek AI 하이브리드 링크 추출 중...
+     📋 HTML에서 총 425개 링크 발견
+     🔍 정규식 필터링: 118개 후보
+     ⚠️  링크 너무 많음 (118개), AI 생략하고 정규식 결과 사용
+   🔗 추출된 링크: 100개
+[MasterCollector]    🔗 추출된 링크: 100개
+   🎯 처리할 링크: 3개
+[MasterCollector]    🎯 처리할 링크: 3개
+   [1] 처리: Link 1
+[MasterCollector]    [1] 처리: Link 1
+     📥 Fetching: https://www.kodit.co.kr/usr/cmm/pblancView/#container
+        ❌ Error: HTTP 404
+ContentCrawler error for https://www.kodit.co.kr/usr/cmm/pblancView/#container: HTTP 404
+      ❌ 크롤링 실패
+[MasterCollector]       ❌ 크롤링 실패
+   [2] 처리: Link 2
+[MasterCollector]    [2] 처리: Link 2
+     📥 Fetching: https://www.kodit.co.kr/usr/cmm/pblancView/#gnb
+        ❌ Error: HTTP 404
+ContentCrawler error for https://www.kodit.co.kr/usr/cmm/pblancView/#gnb: HTTP 404
+      ❌ 크롤링 실패
+[MasterCollector]       ❌ 크롤링 실패
+   [3] 처리: Link 3
+[MasterCollector]    [3] 처리: Link 3
+      ⚠️  중복 (이미 수집됨)
+[MasterCollector]       ⚠️  중복 (이미 수집됨)
+   ✅ 완료: 승인=0, 거절=0, 보류=0
+
+[MasterCollector]    ✅ 완료: 승인=0, 거절=0, 보류=0
+
+
+========================================
+[MasterCollector] 
+========================================
+✅ 수집 완료!
+[MasterCollector] ✅ 수집 완료!
+========================================
+[MasterCollector] ========================================
+처리 소스: 31/31개
+[MasterCollector] 처리 소스: 31/31개
+검색 결과: 51개
+[MasterCollector] 검색 결과: 51개
+크롤링 완료: 17개
+[MasterCollector] 크롤링 완료: 17개
+AI 분석: 17개
+[MasterCollector] AI 분석: 17개
+자동 승인: 0개 ✅
+[MasterCollector] 자동 승인: 0개 ✅
+자동 거절: 17개 ❌
+[MasterCollector] 자동 거절: 17개 ❌
+수동 검토: 0개 ⏳
+[MasterCollector] 수동 검토: 0개 ⏳
+중복 제외: 25개
+[MasterCollector] 중복 제외: 25개
+
+실행 시간: 641.44초
+[MasterCollector] 
+실행 시간: 641.44초
+종료 시간: 2026-01-06 09:27:17
+[MasterCollector] 종료 시간: 2026-01-06 09:27:17
+========================================
+
+[MasterCollector] ========================================
+
+
+========================================
+📊 수집 결과 요약
+========================================
+소스 총 개수: 31
+처리 완료: 31
+처리 실패: 0
+검색된 항목: 51
+수집된 항목: 17
+분석된 항목: 17
+✅ 승인: 0
+❌ 거절: 17
+⏳ 보류: 0
+🔄 중복: 25
+승인율: 0%
+========================================
+
+📋 소스별 상세 결과:
+
+  [중소벤처기업부]
+    검색: 1, 수집: 0, 분석: 1
+    ✅ 승인: 0, ❌ 거절: 1, ⏳ 보류: 0, 🔄 중복: 0
+
+  [K-Startup]
+    검색: 1, 수집: 0, 분석: 1
+    ✅ 승인: 0, ❌ 거절: 1, ⏳ 보류: 0, 🔄 중복: 0
+
+  [NIPA (정보통신산업진흥원)]
+    검색: 3, 수집: 0, 분석: 3
+    ✅ 승인: 0, ❌ 거절: 3, ⏳ 보류: 0, 🔄 중복: 0
+
+  [산업통상자원부]
+    검색: 3, 수집: 0, 분석: 3
+    ✅ 승인: 0, ❌ 거절: 3, ⏳ 보류: 0, 🔄 중복: 0
+
+  [고용노동부]
+    검색: 3, 수집: 0, 분석: 3
+    ✅ 승인: 0, ❌ 거절: 3, ⏳ 보류: 0, 🔄 중복: 0
+
+  [ETRI (한국전자통신연구원)]
+    검색: 1, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 0
+
+  [KISTI (한국과학기술정보연구원)]
+    검색: 3, 수집: 0, 분석: 3
+    ✅ 승인: 0, ❌ 거절: 3, ⏳ 보류: 0, 🔄 중복: 0
+
+  [기업마당 (통합공고)]
+    검색: 3, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 3
+
+  [중소벤처24]
+    검색: 1, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 1
+
+  [서울특별시 (AI 허브)]
+    검색: 3, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 3
+
+  [경기테크노파크]
+    검색: 3, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 3
+
+  [인천광역시]
+    검색: 3, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 0
+
+  [부산광역시]
+    검색: 3, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 3
+
+  [대구광역시]
+    검색: 3, 수집: 0, 분석: 2
+    ✅ 승인: 0, ❌ 거절: 2, ⏳ 보류: 0, 🔄 중복: 1
+
+  [광주광역시]
+    검색: 1, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 0
+
+  [대전광역시]
+    검색: 3, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 3
+
+  [세종특별자치시]
+    검색: 3, 수집: 0, 분석: 1
+    ✅ 승인: 0, ❌ 거절: 1, ⏳ 보류: 0, 🔄 중복: 2
+
+  [판교테크노밸리 (성남시)]
+    검색: 3, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 2
+
+  [강남구]
+    검색: 3, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 3
+
+  [기술보증기금]
+    검색: 1, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 0
+
+  [신용보증기금]
+    검색: 3, 수집: 0, 분석: 0
+    ✅ 승인: 0, ❌ 거절: 0, ⏳ 보류: 0, 🔄 중복: 1
+
+
+완료 시간: 2026-01-06 09:27:17
+========================================

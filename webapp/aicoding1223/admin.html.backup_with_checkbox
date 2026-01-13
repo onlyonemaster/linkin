@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자 대시보드 - AI 코딩 맞춤형 교육</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container { 
+            max-width: 1800px; 
+            margin: 0 auto; 
+            background: white; 
+            border-radius: 16px; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        /* 헤더 */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .header-left p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .header-right {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .btn-home {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .btn-home:hover:not(:disabled) {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn-refresh {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-refresh:hover:not(:disabled) {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+        
+        .btn-logout {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .btn-logout:hover:not(:disabled) {
+            background: rgba(255,50,50,0.3);
+        }
+        
+        /* 통계 카드 */
+        .stats-section {
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        /* 필터 및 액션 */
+        .filter-section {
+            padding: 20px 30px;
+            background: white;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #e9ecef;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+        
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 8px 15px;
+            gap: 10px;
+            flex: 1;
+            max-width: 400px;
+        }
+        
+        .search-box i {
+            color: #6c757d;
+        }
+        
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        /* 일괄 작업 바 */
+        .bulk-actions-bar {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            border-bottom: 1px solid #e9ecef;
+            display: none;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .bulk-actions-bar.active {
+            display: flex;
+        }
+        
+        .bulk-info {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .bulk-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-bulk {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .btn-bulk-pending {
+            background: #ffc107;
+            color: white;
+        }
+        
+        .btn-bulk-contacted {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .btn-bulk-completed {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-bulk:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        /* 테이블 */
+        .table-section {
+            padding: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        
+        thead {
+            background: #f8f9fa;
+        }
+        
+        th {
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+            position: sticky;
+            top: 0;
+            background: #f8f9fa;
+            z-index: 10;
+        }
+        
+        th.checkbox-col {
+            width: 40px;
+            text-align: center;
+        }
+        
+        td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: top;
+        }
+        
+        td.checkbox-col {
+            text-align: center;
+        }
+        
+        tbody tr {
+            transition: background 0.2s;
+        }
+        
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        tbody tr.selected {
+            background: #e7f3ff;
+        }
+        
+        /* 체크박스 */
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        /* 상태 배지 */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-contacted {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        /* 메모 */
+        .memo-cell {
+            max-width: 300px;
+        }
+        
+        .memo-display {
+            color: #6c757d;
+            font-size: 13px;
+            line-height: 1.5;
+            max-height: 60px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+        
+        .memo-display:hover {
+            color: #667eea;
+        }
+        
+        .memo-empty {
+            color: #adb5bd;
+            font-style: italic;
+        }
+        
+        .btn-edit-memo {
+            padding: 4px 10px;
+            font-size: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        
+        .btn-edit-memo:hover {
+            background: #5568d3;
+        }
+        
+        /* 모달 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            font-size: 20px;
+            color: #333;
+        }
+        
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6c757d;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+        
+        .btn-close:hover {
+            color: #333;
+        }
+        
+        .modal-body {
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .btn-save {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-save:hover {
+            background: #5568d3;
+        }
+        
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-cancel:hover {
+            background: #5a6268;
+        }
+        
+        /* 메시지 */
+        .message {
+            padding: 15px 30px;
+            margin: 0;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* 로딩 */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #6c757d;
+        }
+        
+        .loading i {
+            font-size: 48px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* 빈 상태 */
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            color: #6c757d;
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+        
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 10px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-chart-line"></i> 관리자 대시보드</h1>
+                <p>AI 코딩 맞춤형 교육 신청 관리</p>
+            </div>
+            <div class="header-right">
+                <a href="index.html" class="btn btn-home">
+                    <i class="fas fa-home"></i> 홈으로
+                </a>
+                <button class="btn btn-refresh" onclick="loadData()">
+                    <i class="fas fa-sync-alt"></i> 새로고침
+                </button>
+                <button class="btn btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> 로그아웃
+                </button>
+            </div>
+        </div>
+        
+        <!-- 통계 -->
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-label">총 신청 수</div>
+                    <div class="stat-value" id="totalCount">0</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-label">미처리</div>
+                    <div class="stat-value" id="pendingCount">0</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="stat-label">연락 완료</div>
+                    <div class="stat-value" id="contactedCount">0</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-label">처리 완료</div>
+                    <div class="stat-value" id="completedCount">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 필터 -->
+        <div class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterData('all')">
+                    전체
+                </button>
+                <button class="filter-btn" onclick="filterData('pending')">
+                    미처리
+                </button>
+                <button class="filter-btn" onclick="filterData('contacted')">
+                    연락완료
+                </button>
+                <button class="filter-btn" onclick="filterData('completed')">
+                    처리완료
+                </button>
+            </div>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="이름, 이메일, 전화번호 검색..." onkeyup="searchData()">
+            </div>
+        </div>
+        
+        <!-- 일괄 작업 바 -->
+        <div class="bulk-actions-bar" id="bulkActionsBar">
+            <div class="bulk-info">
+                <span id="selectedCount">0</span>개 선택됨
+            </div>
+            <div class="bulk-actions">
+                <button class="btn-bulk btn-bulk-pending" onclick="bulkUpdateStatus('pending')">
+                    <i class="fas fa-clock"></i> 미처리로 변경
+                </button>
+                <button class="btn-bulk btn-bulk-contacted" onclick="bulkUpdateStatus('contacted')">
+                    <i class="fas fa-phone"></i> 연락완료로 변경
+                </button>
+                <button class="btn-bulk btn-bulk-completed" onclick="bulkUpdateStatus('completed')">
+                    <i class="fas fa-check-circle"></i> 처리완료로 변경
+                </button>
+            </div>
+        </div>
+        
+        <!-- 메시지 -->
+        <div id="messageContainer"></div>
+        
+        <!-- 테이블 -->
+        <div class="table-section">
+            <div id="tableContent">
+                <div class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p style="margin-top: 20px;">데이터 로딩 중...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 메모 수정 모달 -->
+    <div class="modal" id="memoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sticky-note"></i> 관리자 메모 수정</h2>
+                <button class="btn-close" onclick="closeMemoModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>신청자 정보</label>
+                    <div id="applicantInfo" style="padding: 10px; background: #f8f9fa; border-radius: 6px; margin-bottom: 15px;"></div>
+                </div>
+                <div class="form-group">
+                    <label for="memoTextarea">메모 내용</label>
+                    <textarea id="memoTextarea" placeholder="관리자 메모를 입력하세요..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" onclick="closeMemoModal()">취소</button>
+                <button class="btn btn-save" onclick="saveMemo()">저장</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ==========================================
+        // 관리자 인증 체크
+        // ==========================================
+        function checkAuth() {
+            const isAuth = sessionStorage.getItem('adminAuth');
+            const loginTime = sessionStorage.getItem('loginTime');
+            
+            if (!isAuth || isAuth !== 'true') {
+                window.location.href = 'login.html';
+                return false;
+            }
+            
+            // 세션 타임아웃 체크 (2시간)
+            if (loginTime) {
+                const elapsed = Date.now() - parseInt(loginTime);
+                if (elapsed > 2 * 60 * 60 * 1000) {
+                    alert('세션이 만료되었습니다. 다시 로그인해주세요.');
+                    sessionStorage.clear();
+                    window.location.href = 'login.html';
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        function logout() {
+            if (confirm('로그아웃 하시겠습니까?')) {
+                sessionStorage.clear();
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // 페이지 로드 시 인증 체크
+        if (!checkAuth()) {
+            throw new Error('Authentication required');
+        }
+        
+        // ==========================================
+        // 데이터 관리
+        // ==========================================
+        let allApplications = [];
+        let filteredApplications = [];
+        let currentFilter = 'all';
+        let selectedIds = new Set();
+        let currentEditingId = null;
+        
+        // 페이지 로드 시 데이터 가져오기
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+        });
+        
+        // 데이터 로드
+        async function loadData() {
+            try {
+                const response = await fetch('/api/tables/applications?limit=1000');
+                const data = await response.json();
+                
+                if (!response.ok) throw new Error('API 요청 실패');
+                
+                allApplications = data.data || [];
+                filterData(currentFilter);
+                updateStats();
+                
+                showMessage('success', `✅ 데이터 로드 성공! 총 ${data.total}개의 신청을 불러왔습니다.`);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('tableContent').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>데이터를 불러올 수 없습니다.</p>
+                        <p style="font-size: 14px; margin-top: 10px;">${error.message}</p>
+                    </div>
+                `;
+                showMessage('error', '❌ 데이터 로드 실패: ' + error.message);
+            }
+        }
+        
+        // 통계 업데이트
+        function updateStats() {
+            const total = allApplications.length;
+            const pending = allApplications.filter(a => a.status === 'pending').length;
+            const contacted = allApplications.filter(a => a.status === 'contacted').length;
+            const completed = allApplications.filter(a => a.status === 'completed').length;
+            
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('contactedCount').textContent = contacted;
+            document.getElementById('completedCount').textContent = completed;
+        }
+        
+        // 필터링
+        function filterData(status) {
+            currentFilter = status;
+            
+            // 필터 버튼 활성화 상태 변경
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event?.target?.classList.add('active');
+            
+            // 데이터 필터링
+            if (status === 'all') {
+                filteredApplications = [...allApplications];
+            } else {
+                filteredApplications = allApplications.filter(app => app.status === status);
+            }
+            
+            // 검색어 적용
+            const searchTerm = document.getElementById('searchInput').value;
+            if (searchTerm) {
+                searchData();
+            } else {
+                renderTable();
+            }
+        }
+        
+        // 검색
+        function searchData() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                filterData(currentFilter);
+                return;
+            }
+            
+            let baseData = currentFilter === 'all' ? allApplications : 
+                          allApplications.filter(app => app.status === currentFilter);
+            
+            filteredApplications = baseData.filter(app => 
+                app.name.toLowerCase().includes(searchTerm) ||
+                app.email.toLowerCase().includes(searchTerm) ||
+                (app.phone && app.phone.includes(searchTerm))
+            );
+            
+            renderTable();
+        }
+        
+        // 테이블 렌더링
+        function renderTable() {
+            selectedIds.clear();
+            updateBulkActionsBar();
+            
+            if (filteredApplications.length === 0) {
+                document.getElementById('tableContent').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>신청 내역이 없습니다.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const tableHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="checkbox-col">
+                                <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                            </th>
+                            <th>신청일시</th>
+                            <th>이름</th>
+                            <th>이메일</th>
+                            <th>전화번호</th>
+                            <th>직업</th>
+                            <th>참여방식</th>
+                            <th>목표</th>
+                            <th>상태</th>
+                            <th>관리자 메모</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filteredApplications.map(app => `
+                            <tr id="row-${app.id}" class="${selectedIds.has(app.id) ? 'selected' : ''}">
+                                <td class="checkbox-col">
+                                    <input type="checkbox" 
+                                           value="${app.id}" 
+                                           onchange="toggleSelect(${app.id})"
+                                           ${selectedIds.has(app.id) ? 'checked' : ''}>
+                                </td>
+                                <td>${formatDate(app.created_at)}</td>
+                                <td><strong>${app.name}</strong></td>
+                                <td>${app.email}</td>
+                                <td>${app.phone || '-'}</td>
+                                <td>${app.occupation || '-'}</td>
+                                <td>${app.participation_type || '-'}</td>
+                                <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${app.goals || '-'}</td>
+                                <td>
+                                    <span class="status-badge status-${app.status}">
+                                        ${getStatusText(app.status)}
+                                    </span>
+                                </td>
+                                <td class="memo-cell">
+                                    <div class="memo-display ${app.admin_memo ? '' : 'memo-empty'}" 
+                                         onclick="openMemoModal(${app.id})">
+                                        ${app.admin_memo || '메모를 추가하려면 클릭하세요'}
+                                    </div>
+                                    <button class="btn-edit-memo" onclick="openMemoModal(${app.id})">
+                                        <i class="fas fa-edit"></i> 수정
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            
+            document.getElementById('tableContent').innerHTML = tableHTML;
+        }
+        
+        // 체크박스 전체 선택/해제
+        function toggleSelectAll() {
+            const checked = document.getElementById('selectAll').checked;
+            
+            if (checked) {
+                filteredApplications.forEach(app => selectedIds.add(app.id));
+            } else {
+                selectedIds.clear();
+            }
+            
+            renderTable();
+            updateBulkActionsBar();
+        }
+        
+        // 개별 체크박스 선택/해제
+        function toggleSelect(id) {
+            if (selectedIds.has(id)) {
+                selectedIds.delete(id);
+            } else {
+                selectedIds.add(id);
+            }
+            
+            const row = document.getElementById(`row-${id}`);
+            if (row) {
+                row.classList.toggle('selected', selectedIds.has(id));
+            }
+            
+            updateBulkActionsBar();
+        }
+        
+        // 일괄 작업 바 업데이트
+        function updateBulkActionsBar() {
+            const bar = document.getElementById('bulkActionsBar');
+            const count = document.getElementById('selectedCount');
+            
+            count.textContent = selectedIds.size;
+            
+            if (selectedIds.size > 0) {
+                bar.classList.add('active');
+            } else {
+                bar.classList.remove('active');
+            }
+        }
+        
+        // 일괄 상태 업데이트
+        async function bulkUpdateStatus(newStatus) {
+            if (selectedIds.size === 0) {
+                alert('선택된 항목이 없습니다.');
+                return;
+            }
+            
+            const statusText = getStatusText(newStatus);
+            if (!confirm(`선택한 ${selectedIds.size}개 항목을 "${statusText}"로 변경하시겠습니까?`)) {
+                return;
+            }
+            
+            try {
+                const token = sessionStorage.getItem('adminToken');
+                let successCount = 0;
+                
+                for (const id of selectedIds) {
+                    const response = await fetch(`/api/tables/applications/${id}`, {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ status: newStatus })
+                    });
+                    
+                    if (response.ok) {
+                        successCount++;
+                        // 로컬 데이터 업데이트
+                        const app = allApplications.find(a => a.id === id);
+                        if (app) app.status = newStatus;
+                    }
+                }
+                
+                if (successCount > 0) {
+                    showMessage('success', `✅ ${successCount}개 항목이 "${statusText}"로 변경되었습니다.`);
+                    selectedIds.clear();
+                    updateStats();
+                    filterData(currentFilter);
+                }
+                
+            } catch (error) {
+                console.error('Bulk update error:', error);
+                showMessage('error', '❌ 상태 변경 중 오류가 발생했습니다.');
+            }
+        }
+        
+        // 메모 모달 열기
+        function openMemoModal(id) {
+            currentEditingId = id;
+            const app = allApplications.find(a => a.id === id);
+            
+            if (!app) return;
+            
+            document.getElementById('applicantInfo').innerHTML = `
+                <strong>${app.name}</strong> (${app.email})<br>
+                신청일: ${formatDate(app.created_at)}
+            `;
+            
+            document.getElementById('memoTextarea').value = app.admin_memo || '';
+            document.getElementById('memoModal').classList.add('active');
+        }
+        
+        // 메모 모달 닫기
+        function closeMemoModal() {
+            document.getElementById('memoModal').classList.remove('active');
+            currentEditingId = null;
+        }
+        
+        // 메모 저장
+        async function saveMemo() {
+            if (!currentEditingId) return;
+            
+            const memo = document.getElementById('memoTextarea').value.trim();
+            
+            try {
+                const token = sessionStorage.getItem('adminToken');
+                const response = await fetch(`/api/tables/applications/${currentEditingId}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ admin_memo: memo })
+                });
+                
+                if (!response.ok) throw new Error('메모 저장 실패');
+                
+                // 로컬 데이터 업데이트
+                const app = allApplications.find(a => a.id === currentEditingId);
+                if (app) app.admin_memo = memo;
+                
+                renderTable();
+                closeMemoModal();
+                showMessage('success', '✅ 메모가 저장되었습니다.');
+                
+            } catch (error) {
+                console.error('Save memo error:', error);
+                showMessage('error', '❌ 메모 저장에 실패했습니다.');
+            }
+        }
+        
+        // 날짜 포맷
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            return `${year}-${month}-${day} ${hours}:${minutes}`;
+        }
+        
+        // 상태 텍스트
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': '미처리',
+                'contacted': '연락완료',
+                'completed': '처리완료'
+            };
+            return statusMap[status] || status;
+        }
+        
+        // 메시지 표시
+        function showMessage(type, message) {
+            const container = document.getElementById('messageContainer');
+            container.innerHTML = `<div class="message ${type}">${message}</div>`;
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

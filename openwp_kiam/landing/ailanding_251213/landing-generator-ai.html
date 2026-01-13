@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 랜딩페이지 자동 생성기</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B5CF6;
+            --primary-dark: #7C3AED;
+            --secondary: #EC4899;
+            --bg-dark: #1a1a2e;
+            --bg-card: #252541;
+            --text: #ffffff;
+            --text-gray: #a0a0c0;
+            --border: #3a3a5a;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: var(--text-gray);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .feature-cards {
+            display: grid;
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .form-panel {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .form-panel h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 14px;
+            font-family: 'Noto Sans KR', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .color-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .color-option {
+            width: 100%;
+            height: 50px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-option:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .color-option.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+
+        .style-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .style-btn {
+            padding: 10px;
+            background: var(--bg-dark);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .style-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .style-btn.selected {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-color: transparent;
+            color: white;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.5);
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .recommendation {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .recommendation h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .recommendation p {
+            font-size: 16px;
+            color: var(--text-gray);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            color: #1a1a2e;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-header h3 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--border);
+        }
+
+        .preview-frame {
+            width: 100%;
+            min-height: 600px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: white;
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: var(--bg-dark);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .color-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modal-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header">
+            <h1>🤖 AI 랜딩페이지 자동 생성기</h1>
+            <p>간단한 정보 입력만으로 완성도 높은 랜딩페이지를 3초 만에 생성하세요</p>
+        </div>
+
+        <!-- 메인 콘텐츠 -->
+        <div class="main-content">
+            <!-- 왼쪽: 기능 카드 -->
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>개발한 서비스를 즉시 배포하고 수익으로 연결</h3>
+                    <p>완성하게 그저이자 막막함, 운영도 어렵고, 서비스 실제 출시 전 시간은 걸리는데, 모든것은 지금대로다. 스포고 모든것을 지금하고 제대로 하며 성공실전으로 가실 수 있습니다.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>기업·기관과 연결되는 'AI 실전 서비스 전문가' 양성</h3>
+                    <p>분명한 숫자치가 가는, 소년관이, 기관에서 원것 뗄 내집 또는 건축을 가능 벗경제 서도 국가, 상업 프로젝트 국기를 어는 세육반니다.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>평생 사용 가능한 AI코딩 실전 역량 완성</h3>
+                    <p>다음이 드구 시세한뷰 배우는 것이 아니라, 시 완성하는 건 경첵 상을, 실무 더 이용하세요 누구 도 노선 할 경험을 신발 들을 갖게 합니다. 얘술하던 AI 서비스 마하부식한 운영도 배정선 발 순산 소기업들 없는 기능도 되습니다.</p>
+                </div>
+            </div>
+
+            <!-- 우측: 입력 폼 -->
+            <div class="form-panel">
+                <h2>✨ 렉스 스타일 랩핑</h2>
+
+                <div class="form-group">
+                    <label>서비스 이름</label>
+                    <input type="text" id="serviceName" placeholder="예: AI 코딩 교육 플랫폼">
+                </div>
+
+                <div class="form-group">
+                    <label>주요 혜택</label>
+                    <textarea id="mainBenefit" placeholder="예: 3개월 만에 AI 서비스 개발자로 성장"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>글꼴 크기 (px)</label>
+                    <input type="number" id="fontSize" value="16" min="12" max="24">
+                </div>
+
+                <div class="form-group">
+                    <label>글꼴 주기</label>
+                    <select id="fontWeight">
+                        <option value="300">Light (300)</option>
+                        <option value="400" selected>Regular (400)</option>
+                        <option value="500">Medium (500)</option>
+                        <option value="600">SemiBold (600)</option>
+                        <option value="700">Bold (700)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>색상 테마</label>
+                    <div class="color-options">
+                        <div class="color-option selected" data-color="purple" style="background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);"></div>
+                        <div class="color-option" data-color="blue" style="background: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);"></div>
+                        <div class="color-option" data-color="green" style="background: linear-gradient(135deg, #10B981 0%, #34D399 100%);"></div>
+                        <div class="color-option" data-color="orange" style="background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>레이아웃 스타일</label>
+                    <div class="style-buttons">
+                        <button class="style-btn selected" data-style="modern">🎨 현대적</button>
+                        <button class="style-btn" data-style="minimal">📐 미니멀</button>
+                        <button class="style-btn" data-style="business">💼 비즈니스</button>
+                        <button class="style-btn" data-style="creative">✨ 창의적</button>
+                    </div>
+                </div>
+
+                <button class="generate-btn" onclick="generateLanding()">
+                    <span id="generateText">🚀 스타일 박찰</span>
+                </button>
+
+                <div style="margin-top: 15px; text-align: center; font-size: 12px; color: var(--text-gray);">
+                    약 3초 소요 예상되며
+                </div>
+            </div>
+        </div>
+
+        <!-- 추천 섹션 -->
+        <div class="recommendation">
+            <h2>이런 분들께 추천합니다</h2>
+            <p>개발지 / 실무자 / 대표 / 예비 창업자 / 강사 지망생 모두 환영합니다</p>
+        </div>
+    </div>
+
+    <!-- 미리보기 모달 -->
+    <div class="modal" id="previewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🎉 AI 랜딩페이지가 생성되었습니다!</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            
+            <div id="previewContainer" class="preview-frame"></div>
+
+            <div class="modal-actions">
+                <button class="action-btn secondary" onclick="editInBuilder()">
+                    ✏️ 빌더에서 편집하기
+                </button>
+                <button class="action-btn primary" onclick="downloadHTML()">
+                    📥 HTML 다운로드
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✅</span>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        let generatedHTML = '';
+        let formData = {};
+
+        // 색상 옵션 선택
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.color-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // 스타일 버튼 선택
+        document.querySelectorAll('.style-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // 랜딩페이지 생성
+        async function generateLanding() {
+            // 폼 데이터 수집
+            const serviceName = document.getElementById('serviceName').value;
+            const mainBenefit = document.getElementById('mainBenefit').value;
+            const fontSize = document.getElementById('fontSize').value;
+            const fontWeight = document.getElementById('fontWeight').value;
+            const selectedColor = document.querySelector('.color-option.selected').dataset.color;
+            const selectedStyle = document.querySelector('.style-btn.selected').dataset.style;
+
+            if (!serviceName || !mainBenefit) {
+                showToast('서비스 이름과 주요 혜택을 입력해주세요', '❌');
+                return;
+            }
+
+            // 로딩 상태
+            const btn = document.querySelector('.generate-btn');
+            const btnText = document.getElementById('generateText');
+            btn.disabled = true;
+            btnText.innerHTML = '<span class="loading"></span> AI가 생성 중...';
+
+            // 폼 데이터 저장
+            formData = {
+                serviceName,
+                mainBenefit,
+                fontSize,
+                fontWeight,
+                selectedColor,
+                selectedStyle
+            };
+
+            // 3초 대기 (AI 생성 시뮬레이션)
+            await new Promise(resolve => setTimeout(resolve, 3000));
+
+            // HTML 생성
+            generatedHTML = generateHTMLCode(formData);
+
+            // 버튼 복구
+            btn.disabled = false;
+            btnText.innerHTML = '🚀 스타일 박찰';
+
+            // 미리보기 표시
+            showPreview();
+            showToast('랜딩페이지가 생성되었습니다!', '✅');
+        }
+
+        // HTML 코드 생성
+        function generateHTMLCode(data) {
+            const colorThemes = {
+                purple: { primary: '#8B5CF6', secondary: '#EC4899', gradient: 'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)' },
+                blue: { primary: '#3B82F6', secondary: '#06B6D4', gradient: 'linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%)' },
+                green: { primary: '#10B981', secondary: '#34D399', gradient: 'linear-gradient(135deg, #10B981 0%, #34D399 100%)' },
+                orange: { primary: '#F59E0B', secondary: '#EF4444', gradient: 'linear-gradient(135deg, #F59E0B 0%, #EF4444 100%)' }
+            };
+
+            const theme = colorThemes[data.selectedColor];
+            
+            return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${data.serviceName}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: ${data.fontSize}px;
+            font-weight: ${data.fontWeight};
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: ${theme.gradient};
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: ${parseInt(data.fontSize) * 3}px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: ${parseInt(data.fontSize) * 1.5}px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: white;
+            color: ${theme.primary};
+            font-size: ${parseInt(data.fontSize) * 1.2}px;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .features {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: ${parseInt(data.fontSize) * 2.5}px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 60px;
+            background: ${theme.gradient};
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: ${parseInt(data.fontSize) * 1.5}px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: ${theme.primary};
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: ${parseInt(data.fontSize) * 2}px;
+            }
+
+            .hero p {
+                font-size: ${data.fontSize}px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>${data.serviceName}</h1>
+            <p>${data.mainBenefit}</p>
+            <a href="#" class="cta-button">지금 시작하기 →</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">핵심 기능</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>즉시 수익 창출</h3>
+                    <p>개발한 서비스를 즉시 배포하고 수익으로 연결할 수 있습니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>전문가 양성</h3>
+                    <p>기업·기관과 연결되는 AI 실전 서비스 전문가로 성장합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>평생 역량</h3>
+                    <p>평생 사용 가능한 AI코딩 실전 역량을 완성합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>`;
+        }
+
+        // 미리보기 표시
+        function showPreview() {
+            const modal = document.getElementById('previewModal');
+            const container = document.getElementById('previewContainer');
+            
+            // iframe으로 미리보기
+            container.innerHTML = `<iframe srcdoc="${generatedHTML.replace(/"/g, '&quot;')}" style="width: 100%; height: 600px; border: none; border-radius: 12px;"></iframe>`;
+            
+            modal.classList.add('active');
+        }
+
+        // 모달 닫기
+        function closeModal() {
+            document.getElementById('previewModal').classList.remove('active');
+        }
+
+        // 빌더에서 편집
+        function editInBuilder() {
+            // JSON 형태로 데이터 저장
+            const builderData = {
+                version: '1.0',
+                background: formData.selectedColor === 'purple' ? 'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)' : '#ffffff',
+                elements: [
+                    {
+                        type: 'text',
+                        subtype: 'heading',
+                        content: formData.serviceName,
+                        styles: `font-size: ${parseInt(formData.fontSize) * 3}px; font-weight: 900;`
+                    },
+                    {
+                        type: 'text',
+                        subtype: 'paragraph',
+                        content: formData.mainBenefit,
+                        styles: `font-size: ${parseInt(formData.fontSize) * 1.5}px;`
+                    }
+                ]
+            };
+
+            // localStorage에 저장
+            localStorage.setItem('builderImport', JSON.stringify(builderData));
+            
+            // 빌더로 이동
+            window.open('landing-builder-enhanced.html', '_blank');
+            showToast('빌더로 데이터가 전송되었습니다', '✅');
+        }
+
+        // HTML 다운로드
+        function downloadHTML() {
+            const blob = new Blob([generatedHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${formData.serviceName.replace(/\s+/g, '-')}-landing.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('HTML 파일이 다운로드되었습니다', '✅');
+        }
+
+        // 토스트 알림
+        function showToast(message, icon) {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toastIcon.textContent = icon;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

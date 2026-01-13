@@ -1,0 +1,260 @@
+[
+    {
+        "id": 1,
+        "name": "중소벤처기업부",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 2,
+        "name": "K-Startup",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 3,
+        "name": "NIPA (정보통신산업진흥원)",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 5,
+        "name": "과학기술정보통신부",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 6,
+        "name": "산업통상자원부",
+        "status": "verified",
+        "valid": true,
+        "reason": "정상",
+        "policy_count": 4,
+        "html_size": 161732,
+        "sample_titles": [
+            "산업통상부 블로그 : 네이버 블로그",
+            "산업통상부 블로그 : 네이버 블로그",
+            "산업통상부 블로그 : 네이버 블로그"
+        ]
+    },
+    {
+        "id": 7,
+        "name": "고용노동부",
+        "status": "verified",
+        "valid": true,
+        "reason": "정상",
+        "policy_count": 10,
+        "html_size": 255411,
+        "sample_titles": [
+            "[공고]2026년 고용평등상담실 운영 희망단체 공모",
+            "[공고]외국인근로자 지역정착 지원사업 운영 자치단체 추가 모집 공모",
+            "[공고]2026년 가사서비스종합지원센터 수행기관 선정 입찰 공고(수정)"
+        ]
+    },
+    {
+        "id": 8,
+        "name": "IITP (정보통신기획평가원)",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 10,
+        "name": "ETRI (한국전자통신연구원)",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 11,
+        "name": "KISTI (한국과학기술정보연구원)",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 12,
+        "name": "KIAT (한국산업기술진흥원)",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 14,
+        "name": "중소기업기술정보진흥원 (TIPA)",
+        "status": "no_url",
+        "valid": false,
+        "reason": "URL이 설정되지 않음"
+    },
+    {
+        "id": 15,
+        "name": "중소기업진흥공단",
+        "status": "download_failed",
+        "valid": false,
+        "reason": "페이지 다운로드 실패"
+    },
+    {
+        "id": 16,
+        "name": "기업마당 (통합공고)",
+        "status": "verified",
+        "valid": false,
+        "reason": "유효한 제목이 없음",
+        "policy_count": 15,
+        "html_size": 92429,
+        "sample_titles": []
+    },
+    {
+        "id": 17,
+        "name": "중소벤처24",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 18,
+        "name": "서울특별시 (AI 허브)",
+        "status": "verified",
+        "valid": true,
+        "reason": "정상",
+        "policy_count": 35,
+        "html_size": 175217,
+        "sample_titles": [
+            "비밀번호 확인",
+            "비밀번호 확인",
+            "비밀번호 확인"
+        ]
+    },
+    {
+        "id": 19,
+        "name": "서울산업진흥원 (SBA)",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 20,
+        "name": "경기도",
+        "status": "download_failed",
+        "valid": false,
+        "reason": "페이지 다운로드 실패"
+    },
+    {
+        "id": 21,
+        "name": "경기테크노파크",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 22,
+        "name": "인천광역시",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 23,
+        "name": "부산광역시",
+        "status": "verified",
+        "valid": true,
+        "reason": "정상",
+        "policy_count": 11,
+        "html_size": 113593,
+        "sample_titles": [
+            "부산뉴스",
+            "Page Not Found | Busan Metropolitan City",
+            "Page Not Found | Busan Metropolitan City"
+        ]
+    },
+    {
+        "id": 24,
+        "name": "대구광역시",
+        "status": "verified",
+        "valid": true,
+        "reason": "정상",
+        "policy_count": 1,
+        "html_size": 215486,
+        "sample_titles": [
+            "정과추억을 사고파는 그곳 전통시장 통통"
+        ]
+    },
+    {
+        "id": 25,
+        "name": "광주광역시",
+        "status": "download_failed",
+        "valid": false,
+        "reason": "페이지 다운로드 실패"
+    },
+    {
+        "id": 26,
+        "name": "대전광역시",
+        "status": "verified",
+        "valid": true,
+        "reason": "정상",
+        "policy_count": 1,
+        "html_size": 148277,
+        "sample_titles": [
+            "프로그램안내"
+        ]
+    },
+    {
+        "id": 27,
+        "name": "울산광역시",
+        "status": "download_failed",
+        "valid": false,
+        "reason": "페이지 다운로드 실패"
+    },
+    {
+        "id": 28,
+        "name": "세종특별자치시",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 29,
+        "name": "판교테크노밸리 (성남시)",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 30,
+        "name": "강남구",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 32,
+        "name": "한국생산기술연구원",
+        "status": "download_failed",
+        "valid": false,
+        "reason": "페이지 다운로드 실패"
+    },
+    {
+        "id": 33,
+        "name": "한국산업은행 (KDB)",
+        "status": "download_failed",
+        "valid": false,
+        "reason": "페이지 다운로드 실패"
+    },
+    {
+        "id": 34,
+        "name": "기술보증기금",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    },
+    {
+        "id": 35,
+        "name": "신용보증기금",
+        "status": "no_policies",
+        "valid": false,
+        "reason": "정책 URL을 찾을 수 없음"
+    }
+]

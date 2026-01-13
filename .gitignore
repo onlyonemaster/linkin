@@ -1,0 +1,11 @@
+backup/
+
+# Large backup files
+*.tar.gz
+*.zip
+*.sql.gz
+
+# Backup directories
+backup/
+*_backup_*/
+

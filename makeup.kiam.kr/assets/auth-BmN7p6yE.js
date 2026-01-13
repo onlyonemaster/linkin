@@ -1,0 +1,1 @@
+import{a as t}from"./axios-BlHFhbuz.js";const r=async s=>(await t.post("/auth/login",s)).data,n=async s=>(await t.post("/auth/register",s)).data,o=async()=>(await t.get("/auth/me")).data,p=async s=>(await t.put("/auth/profile",s)).data;export{o as g,r as l,n as r,p as u};

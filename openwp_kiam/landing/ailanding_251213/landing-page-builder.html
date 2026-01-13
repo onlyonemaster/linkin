@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 랜딩페이지 빌더</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --bg: #f8fafc;
+            --sidebar-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        /* 레이아웃 */
+        .builder-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            height: 100vh;
+            gap: 0;
+        }
+
+        /* 좌측 패널 */
+        .left-panel {
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .panel-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .panel-header h1 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .panel-header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .panel-section {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .element-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .element-btn:hover {
+            border-color: var(--primary);
+            background: #f8faff;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        .element-btn .icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .ai-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+
+        .ai-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* 중앙 캔버스 */
+        .canvas-area {
+            background: var(--bg);
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+        }
+
+        .canvas-toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .toolbar-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toolbar-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .toolbar-btn.primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .toolbar-btn.primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .canvas {
+            background: white;
+            min-height: 800px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            padding: 40px;
+            position: relative;
+        }
+
+        .canvas.empty::before {
+            content: '요소를 드래그하여 추가하거나\n좌측 패널에서 요소를 선택하세요';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: var(--text-light);
+            font-size: 16px;
+            white-space: pre-line;
+            pointer-events: none;
+        }
+
+        /* 편집 가능한 요소 */
+        .editable-element {
+            position: relative;
+            margin: 15px 0;
+            padding: 15px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: move;
+            transition: all 0.2s;
+        }
+
+        .editable-element:hover {
+            border-color: var(--primary);
+            background: #f8faff;
+        }
+
+        .editable-element.selected {
+            border-color: var(--primary);
+            background: #f8faff;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .element-controls {
+            position: absolute;
+            top: -35px;
+            right: 0;
+            display: none;
+            gap: 5px;
+            background: white;
+            padding: 5px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .editable-element:hover .element-controls,
+        .editable-element.selected .element-controls {
+            display: flex;
+        }
+
+        .control-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .control-btn:hover {
+            background: var(--bg);
+        }
+
+        .control-btn.delete:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* 텍스트 요소 */
+        .text-element {
+            min-height: 40px;
+        }
+
+        .text-element [contenteditable] {
+            outline: none;
+            min-height: 30px;
+        }
+
+        /* 이미지 요소 */
+        .image-element {
+            text-align: center;
+        }
+
+        .image-element img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .image-placeholder {
+            background: var(--bg);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .image-placeholder:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* 컨테이너 요소 */
+        .container-element {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 30px;
+            min-height: 200px;
+        }
+
+        /* 우측 패널 */
+        .right-panel {
+            background: var(--sidebar-bg);
+            border-left: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .properties-section {
+            margin-bottom: 25px;
+        }
+
+        .properties-section h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .property-group {
+            margin-bottom: 15px;
+        }
+
+        .property-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-light);
+        }
+
+        .property-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .property-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .property-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .color-input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        input[type="color"] {
+            width: 50px;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .select-input {
+            appearance: none;
+            background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 9L1 4h10z'/%3E%3C/svg%3E") no-repeat right 10px center;
+            padding-right: 35px;
+        }
+
+        .range-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .range-group input[type="range"] {
+            flex: 1;
+        }
+
+        .range-group .value-display {
+            min-width: 50px;
+            text-align: right;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        /* 모달 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--bg);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--border);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            resize: vertical;
+        }
+
+        /* 반응형 */
+        @media (max-width: 1200px) {
+            .builder-container {
+                grid-template-columns: 250px 1fr 280px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .builder-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+            }
+
+            .left-panel,
+            .right-panel {
+                display: none;
+            }
+
+            .left-panel.mobile-visible,
+            .right-panel.mobile-visible {
+                display: flex;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 100;
+            }
+        }
+
+        /* 알림 토스트 */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        /* 로딩 */
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="builder-container">
+        <!-- 좌측 패널 -->
+        <div class="left-panel">
+            <div class="panel-header">
+                <h1>🎨 랜딩페이지 빌더</h1>
+                <p>요소를 선택하거나 드래그하세요</p>
+            </div>
+
+            <div class="panel-section">
+                <h3>📝 기본 요소</h3>
+                <button class="element-btn" onclick="addElement('text', 'heading')">
+                    <span class="icon">T</span>
+                    <span>제목 추가</span>
+                </button>
+                <button class="element-btn" onclick="addElement('text', 'paragraph')">
+                    <span class="icon">¶</span>
+                    <span>본문 추가</span>
+                </button>
+                <button class="element-btn" onclick="addElement('image')">
+                    <span class="icon">🖼️</span>
+                    <span>이미지 추가</span>
+                </button>
+                <button class="element-btn" onclick="addElement('container')">
+                    <span class="icon">📦</span>
+                    <span>컨테이너 추가</span>
+                </button>
+            </div>
+
+            <div class="panel-section">
+                <h3>🤖 AI 자동 생성</h3>
+                <button class="element-btn ai-btn" onclick="showAIModal('text')">
+                    <span class="icon">✨</span>
+                    <span>AI 문구 생성</span>
+                </button>
+                <button class="element-btn ai-btn" onclick="showAIModal('layout')">
+                    <span class="icon">🎯</span>
+                    <span>AI 레이아웃 생성</span>
+                </button>
+            </div>
+
+            <div class="panel-section">
+                <h3>💾 파일 관리</h3>
+                <button class="element-btn" onclick="saveJSON()">
+                    <span class="icon">💾</span>
+                    <span>JSON 저장</span>
+                </button>
+                <button class="element-btn" onclick="loadJSON()">
+                    <span class="icon">📂</span>
+                    <span>JSON 불러오기</span>
+                </button>
+                <button class="element-btn" onclick="exportHTML()">
+                    <span class="icon">📤</span>
+                    <span>HTML 내보내기</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 중앙 캔버스 -->
+        <div class="canvas-area">
+            <div class="canvas-toolbar">
+                <button class="toolbar-btn" onclick="undo()">
+                    <span>↶</span>
+                    <span>실행 취소</span>
+                </button>
+                <button class="toolbar-btn" onclick="redo()">
+                    <span>↷</span>
+                    <span>다시 실행</span>
+                </button>
+                <button class="toolbar-btn" onclick="clearCanvas()">
+                    <span>🗑️</span>
+                    <span>전체 삭제</span>
+                </button>
+                <button class="toolbar-btn primary" onclick="preview()">
+                    <span>👁️</span>
+                    <span>미리보기</span>
+                </button>
+            </div>
+
+            <div id="canvas" class="canvas empty">
+                <!-- 요소들이 여기에 추가됩니다 -->
+            </div>
+        </div>
+
+        <!-- 우측 패널 -->
+        <div class="right-panel" id="rightPanel">
+            <div class="properties-section">
+                <h4>✨ 속성 편집</h4>
+                <p style="font-size: 13px; color: var(--text-light); margin-top: -8px;">요소를 선택하세요</p>
+            </div>
+
+            <div id="propertiesContent">
+                <!-- 선택된 요소의 속성이 여기에 표시됩니다 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- AI 모달 -->
+    <div class="modal" id="aiModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="aiModalTitle">AI 문구 생성</h3>
+                <button class="modal-close" onclick="closeModal('aiModal')">×</button>
+            </div>
+            <div id="aiModalContent">
+                <!-- AI 관련 컨텐츠 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Export 모달 -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>HTML 코드</h3>
+                <button class="modal-close" onclick="closeModal('exportModal')">×</button>
+            </div>
+            <textarea id="exportCode" readonly></textarea>
+            <button class="toolbar-btn primary" style="margin-top: 15px; width: 100%;" onclick="copyCode()">
+                📋 코드 복사
+            </button>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div class="toast" id="toast">
+        <span id="toastIcon"></span>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- 숨겨진 파일 입력 -->
+    <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+    <input type="file" id="jsonInput" accept=".json" style="display: none;" onchange="handleJSONUpload(event)">
+
+    <script>
+        // 전역 상태 관리
+        const state = {
+            elements: [],
+            selectedElement: null,
+            history: [],
+            historyIndex: -1,
+            currentImageElement: null
+        };
+
+        // 캔버스 초기화
+        const canvas = document.getElementById('canvas');
+        
+        // SortableJS 초기화
+        const sortable = Sortable.create(canvas, {
+            animation: 150,
+            handle: '.editable-element',
+            ghostClass: 'sortable-ghost',
+            onEnd: function() {
+                updateState();
+                showToast('순서가 변경되었습니다', 'success');
+            }
+        });
+
+        // 요소 추가 함수
+        function addElement(type, subtype = null) {
+            const element = createElementHTML(type, subtype);
+            canvas.appendChild(element);
+            canvas.classList.remove('empty');
+            
+            updateState();
+            selectElement(element);
+            showToast(`${getElementName(type, subtype)}가 추가되었습니다`, 'success');
+        }
+
+        // 요소 HTML 생성
+        function createElementHTML(type, subtype) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'editable-element';
+            wrapper.dataset.type = type;
+            wrapper.dataset.subtype = subtype || '';
+            
+            wrapper.innerHTML = `
+                <div class="element-controls">
+                    <button class="control-btn" onclick="duplicateElement(this.parentElement.parentElement)" title="복제">📋</button>
+                    <button class="control-btn delete" onclick="deleteElement(this.parentElement.parentElement)" title="삭제">🗑️</button>
+                </div>
+            `;
+
+            if (type === 'text') {
+                const content = document.createElement('div');
+                content.className = 'text-element';
+                if (subtype === 'heading') {
+                    content.innerHTML = '<h2 contenteditable="true" style="font-size: 32px; font-weight: 700; color: #1e293b;">새 제목을 입력하세요</h2>';
+                } else {
+                    content.innerHTML = '<p contenteditable="true" style="font-size: 16px; color: #475569; line-height: 1.6;">본문 내용을 입력하세요. 여기에 원하는 텍스트를 작성할 수 있습니다.</p>';
+                }
+                wrapper.appendChild(content);
+            } else if (type === 'image') {
+                const content = document.createElement('div');
+                content.className = 'image-element';
+                content.innerHTML = `
+                    <div class="image-placeholder" onclick="selectImageForElement(this.parentElement.parentElement)">
+                        📷 클릭하여 이미지 업로드
+                    </div>
+                `;
+                wrapper.appendChild(content);
+            } else if (type === 'container') {
+                const content = document.createElement('div');
+                content.className = 'container-element';
+                content.innerHTML = '<div style="text-align: center; color: #94a3b8;">컨테이너 영역<br>여기에 다른 요소를 추가할 수 있습니다</div>';
+                wrapper.appendChild(content);
+            }
+
+            // 클릭 이벤트
+            wrapper.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('control-btn')) {
+                    selectElement(wrapper);
+                }
+            });
+
+            return wrapper;
+        }
+
+        // 요소 이름 가져오기
+        function getElementName(type, subtype) {
+            if (type === 'text') {
+                return subtype === 'heading' ? '제목' : '본문';
+            } else if (type === 'image') {
+                return '이미지';
+            } else if (type === 'container') {
+                return '컨테이너';
+            }
+            return '요소';
+        }
+
+        // 요소 선택
+        function selectElement(element) {
+            // 이전 선택 해제
+            document.querySelectorAll('.editable-element.selected').forEach(el => {
+                el.classList.remove('selected');
+            });
+
+            // 새 요소 선택
+            element.classList.add('selected');
+            state.selectedElement = element;
+
+            // 속성 패널 업데이트
+            updatePropertiesPanel(element);
+        }
+
+        // 속성 패널 업데이트
+        function updatePropertiesPanel(element) {
+            const panel = document.getElementById('propertiesContent');
+            const type = element.dataset.type;
+            const subtype = element.dataset.subtype;
+
+            let html = '';
+
+            // 공통 속성
+            html += `
+                <div class="properties-section">
+                    <h4>📐 크기 및 여백</h4>
+                    <div class="property-group">
+                        <label>너비</label>
+                        <div class="range-group">
+                            <input type="range" min="10" max="100" value="100" 
+                                   oninput="updateStyle('width', this.value + '%')"
+                                   class="property-input">
+                            <span class="value-display">100%</span>
+                        </div>
+                    </div>
+                    <div class="property-group">
+                        <label>여백</label>
+                        <div class="property-row">
+                            <input type="number" placeholder="상하" value="15" 
+                                   oninput="updateMargin('y', this.value)"
+                                   class="property-input">
+                            <input type="number" placeholder="좌우" value="0" 
+                                   oninput="updateMargin('x', this.value)"
+                                   class="property-input">
+                        </div>
+                    </div>
+                    <div class="property-group">
+                        <label>패딩</label>
+                        <input type="number" placeholder="패딩" value="15" 
+                               oninput="updateStyle('padding', this.value + 'px')"
+                               class="property-input">
+                    </div>
+                </div>
+            `;
+
+            // 텍스트 속성
+            if (type === 'text') {
+                const textElement = element.querySelector('[contenteditable]');
+                const computed = window.getComputedStyle(textElement);
+                
+                html += `
+                    <div class="properties-section">
+                        <h4>✏️ 텍스트 스타일</h4>
+                        <div class="property-group">
+                            <label>글꼴 크기</label>
+                            <div class="range-group">
+                                <input type="range" min="12" max="72" value="${parseInt(computed.fontSize)}" 
+                                       oninput="updateTextStyle('fontSize', this.value + 'px'); this.nextElementSibling.textContent = this.value + 'px'"
+                                       class="property-input">
+                                <span class="value-display">${computed.fontSize}</span>
+                            </div>
+                        </div>
+                        <div class="property-group">
+                            <label>글꼴 두께</label>
+                            <select onchange="updateTextStyle('fontWeight', this.value)" class="property-input select-input">
+                                <option value="300">Light (300)</option>
+                                <option value="400" ${computed.fontWeight === '400' ? 'selected' : ''}>Regular (400)</option>
+                                <option value="500">Medium (500)</option>
+                                <option value="600">SemiBold (600)</option>
+                                <option value="700" ${computed.fontWeight === '700' ? 'selected' : ''}>Bold (700)</option>
+                            </select>
+                        </div>
+                        <div class="property-group">
+                            <label>텍스트 색상</label>
+                            <div class="color-input-group">
+                                <input type="color" value="${rgbToHex(computed.color)}" 
+                                       oninput="updateTextStyle('color', this.value)"
+                                       class="property-input">
+                                <input type="text" value="${computed.color}" 
+                                       oninput="updateTextStyle('color', this.value)"
+                                       class="property-input">
+                            </div>
+                        </div>
+                        <div class="property-group">
+                            <label>정렬</label>
+                            <div class="property-row">
+                                <button class="toolbar-btn" onclick="updateTextStyle('textAlign', 'left')" style="flex: 1;">왼쪽</button>
+                                <button class="toolbar-btn" onclick="updateTextStyle('textAlign', 'center')" style="flex: 1;">중앙</button>
+                                <button class="toolbar-btn" onclick="updateTextStyle('textAlign', 'right')" style="flex: 1;">오른쪽</button>
+                            </div>
+                        </div>
+                        <div class="property-group">
+                            <label>줄 간격</label>
+                            <div class="range-group">
+                                <input type="range" min="1" max="3" step="0.1" value="${parseFloat(computed.lineHeight) || 1.5}" 
+                                       oninput="updateTextStyle('lineHeight', this.value); this.nextElementSibling.textContent = this.value"
+                                       class="property-input">
+                                <span class="value-display">${parseFloat(computed.lineHeight) || 1.5}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 이미지 속성
+            if (type === 'image') {
+                html += `
+                    <div class="properties-section">
+                        <h4>🖼️ 이미지 설정</h4>
+                        <div class="property-group">
+                            <button class="toolbar-btn primary" onclick="selectImageForElement(state.selectedElement)" style="width: 100%;">
+                                📷 이미지 변경
+                            </button>
+                        </div>
+                        <div class="property-group">
+                            <label>모서리 둥글기</label>
+                            <div class="range-group">
+                                <input type="range" min="0" max="50" value="8" 
+                                       oninput="updateImageStyle('borderRadius', this.value + 'px'); this.nextElementSibling.textContent = this.value + 'px'"
+                                       class="property-input">
+                                <span class="value-display">8px</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 컨테이너 속성
+            if (type === 'container') {
+                const containerElement = element.querySelector('.container-element');
+                const computed = window.getComputedStyle(containerElement);
+                
+                html += `
+                    <div class="properties-section">
+                        <h4>📦 컨테이너 설정</h4>
+                        <div class="property-group">
+                            <label>배경색</label>
+                            <div class="color-input-group">
+                                <input type="color" value="${rgbToHex(computed.backgroundColor)}" 
+                                       oninput="updateContainerStyle('backgroundColor', this.value)"
+                                       class="property-input">
+                                <input type="text" value="${computed.backgroundColor}" 
+                                       oninput="updateContainerStyle('backgroundColor', this.value)"
+                                       class="property-input">
+                            </div>
+                        </div>
+                        <div class="property-group">
+                            <label>모서리 둥글기</label>
+                            <div class="range-group">
+                                <input type="range" min="0" max="50" value="${parseInt(computed.borderRadius)}" 
+                                       oninput="updateContainerStyle('borderRadius', this.value + 'px'); this.nextElementSibling.textContent = this.value + 'px'"
+                                       class="property-input">
+                                <span class="value-display">${computed.borderRadius}</span>
+                            </div>
+                        </div>
+                        <div class="property-group">
+                            <label>최소 높이</label>
+                            <input type="number" value="${parseInt(computed.minHeight)}" 
+                                   oninput="updateContainerStyle('minHeight', this.value + 'px')"
+                                   class="property-input">
+                        </div>
+                    </div>
+                `;
+            }
+
+            panel.innerHTML = html;
+        }
+
+        // 스타일 업데이트 함수들
+        function updateStyle(property, value) {
+            if (!state.selectedElement) return;
+            state.selectedElement.style[property] = value;
+            updateState();
+        }
+
+        function updateMargin(direction, value) {
+            if (!state.selectedElement) return;
+            if (direction === 'y') {
+                state.selectedElement.style.marginTop = value + 'px';
+                state.selectedElement.style.marginBottom = value + 'px';
+            } else {
+                state.selectedElement.style.marginLeft = value + 'px';
+                state.selectedElement.style.marginRight = value + 'px';
+            }
+            updateState();
+        }
+
+        function updateTextStyle(property, value) {
+            if (!state.selectedElement) return;
+            const textElement = state.selectedElement.querySelector('[contenteditable]');
+            if (textElement) {
+                textElement.style[property] = value;
+                updateState();
+            }
+        }
+
+        function updateImageStyle(property, value) {
+            if (!state.selectedElement) return;
+            const img = state.selectedElement.querySelector('img');
+            if (img) {
+                img.style[property] = value;
+                updateState();
+            }
+        }
+
+        function updateContainerStyle(property, value) {
+            if (!state.selectedElement) return;
+            const container = state.selectedElement.querySelector('.container-element');
+            if (container) {
+                container.style[property] = value;
+                updateState();
+            }
+        }
+
+        // RGB to HEX 변환
+        function rgbToHex(rgb) {
+            if (rgb.startsWith('#')) return rgb;
+            const values = rgb.match(/\d+/g);
+            if (!values) return '#000000';
+            return '#' + values.slice(0, 3).map(x => {
+                const hex = parseInt(x).toString(16);
+                return hex.length === 1 ? '0' + hex : hex;
+            }).join('');
+        }
+
+        // 이미지 업로드
+        function selectImageForElement(element) {
+            state.currentImageElement = element;
+            document.getElementById('imageInput').click();
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imageElement = state.currentImageElement;
+                if (!imageElement) return;
+
+                const content = imageElement.querySelector('.image-element');
+                content.innerHTML = `<img src="${e.target.result}" alt="업로드된 이미지" style="max-width: 100%; height: auto; border-radius: 8px;">`;
+                
+                updateState();
+                showToast('이미지가 업로드되었습니다', 'success');
+            };
+            reader.readAsDataURL(file);
+
+            // Reset input
+            event.target.value = '';
+        }
+
+        // 요소 복제
+        function duplicateElement(element) {
+            const clone = element.cloneNode(true);
+            element.parentNode.insertBefore(clone, element.nextSibling);
+            
+            // 이벤트 리스너 재부착
+            clone.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('control-btn')) {
+                    selectElement(clone);
+                }
+            });
+
+            updateState();
+            showToast('요소가 복제되었습니다', 'success');
+        }
+
+        // 요소 삭제
+        function deleteElement(element) {
+            if (confirm('이 요소를 삭제하시겠습니까?')) {
+                element.remove();
+                
+                if (canvas.children.length === 0) {
+                    canvas.classList.add('empty');
+                }
+
+                updateState();
+                showToast('요소가 삭제되었습니다', 'success');
+
+                // 속성 패널 초기화
+                document.getElementById('propertiesContent').innerHTML = '';
+                state.selectedElement = null;
+            }
+        }
+
+        // 상태 저장 (히스토리)
+        function updateState() {
+            const currentState = canvas.innerHTML;
+            
+            // 히스토리 추가
+            state.history = state.history.slice(0, state.historyIndex + 1);
+            state.history.push(currentState);
+            state.historyIndex++;
+
+            // 히스토리 제한 (최대 50개)
+            if (state.history.length > 50) {
+                state.history.shift();
+                state.historyIndex--;
+            }
+        }
+
+        // 실행 취소
+        function undo() {
+            if (state.historyIndex > 0) {
+                state.historyIndex--;
+                canvas.innerHTML = state.history[state.historyIndex];
+                reattachEventListeners();
+                showToast('실행 취소되었습니다', 'success');
+            }
+        }
+
+        // 다시 실행
+        function redo() {
+            if (state.historyIndex < state.history.length - 1) {
+                state.historyIndex++;
+                canvas.innerHTML = state.history[state.historyIndex];
+                reattachEventListeners();
+                showToast('다시 실행되었습니다', 'success');
+            }
+        }
+
+        // 이벤트 리스너 재부착
+        function reattachEventListeners() {
+            document.querySelectorAll('.editable-element').forEach(el => {
+                el.addEventListener('click', function(e) {
+                    if (!e.target.classList.contains('control-btn')) {
+                        selectElement(el);
+                    }
+                });
+            });
+        }
+
+        // 캔버스 초기화
+        function clearCanvas() {
+            if (confirm('모든 요소를 삭제하시겠습니까?')) {
+                canvas.innerHTML = '';
+                canvas.classList.add('empty');
+                state.selectedElement = null;
+                document.getElementById('propertiesContent').innerHTML = '';
+                updateState();
+                showToast('캔버스가 초기화되었습니다', 'success');
+            }
+        }
+
+        // JSON 저장
+        function saveJSON() {
+            const data = {
+                version: '1.0',
+                elements: [],
+                timestamp: new Date().toISOString()
+            };
+
+            canvas.querySelectorAll('.editable-element').forEach(el => {
+                data.elements.push({
+                    type: el.dataset.type,
+                    subtype: el.dataset.subtype,
+                    html: el.innerHTML,
+                    styles: el.getAttribute('style')
+                });
+            });
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `landing-page-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showToast('JSON 파일이 저장되었습니다', 'success');
+        }
+
+        // JSON 불러오기
+        function loadJSON() {
+            document.getElementById('jsonInput').click();
+        }
+
+        function handleJSONUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    // 캔버스 초기화
+                    canvas.innerHTML = '';
+                    canvas.classList.remove('empty');
+
+                    // 요소 추가
+                    data.elements.forEach(elData => {
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'editable-element';
+                        wrapper.dataset.type = elData.type;
+                        wrapper.dataset.subtype = elData.subtype;
+                        wrapper.innerHTML = elData.html;
+                        if (elData.styles) {
+                            wrapper.setAttribute('style', elData.styles);
+                        }
+
+                        // 이벤트 리스너 부착
+                        wrapper.addEventListener('click', function(e) {
+                            if (!e.target.classList.contains('control-btn')) {
+                                selectElement(wrapper);
+                            }
+                        });
+
+                        canvas.appendChild(wrapper);
+                    });
+
+                    updateState();
+                    showToast('JSON 파일이 로드되었습니다', 'success');
+                } catch (error) {
+                    showToast('JSON 파일을 읽을 수 없습니다', 'error');
+                }
+            };
+            reader.readAsText(file);
+
+            // Reset input
+            event.target.value = '';
+        }
+
+        // HTML Export
+        function exportHTML() {
+            const html = generateHTML();
+            document.getElementById('exportCode').value = html;
+            document.getElementById('exportModal').classList.add('active');
+        }
+
+        function generateHTML() {
+            let html = `<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>랜딩페이지</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .text-element h2 {
+            margin-bottom: 20px;
+        }
+        
+        .text-element p {
+            margin-bottom: 15px;
+        }
+        
+        .image-element {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .image-element img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .container-element {
+            margin: 30px 0;
+            padding: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .text-element h2 {
+                font-size: 24px !important;
+            }
+            
+            .text-element p {
+                font-size: 14px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+`;
+
+            canvas.querySelectorAll('.editable-element').forEach(el => {
+                const clone = el.cloneNode(true);
+                
+                // 컨트롤 버튼 제거
+                const controls = clone.querySelector('.element-controls');
+                if (controls) controls.remove();
+                
+                // 이미지 placeholder 제거
+                const placeholder = clone.querySelector('.image-placeholder');
+                if (placeholder && !clone.querySelector('img')) {
+                    clone.remove();
+                    return;
+                }
+
+                // 스타일 정리
+                let styleAttr = el.getAttribute('style') || '';
+                clone.removeAttribute('class');
+                clone.removeAttribute('data-type');
+                clone.removeAttribute('data-subtype');
+                clone.setAttribute('style', styleAttr);
+
+                html += `        ${clone.outerHTML}\n`;
+            });
+
+            html += `    </div>
+</body>
+</html>`;
+
+            return html;
+        }
+
+        function copyCode() {
+            const code = document.getElementById('exportCode');
+            code.select();
+            document.execCommand('copy');
+            showToast('코드가 복사되었습니다', 'success');
+        }
+
+        // AI 모달
+        function showAIModal(type) {
+            const modal = document.getElementById('aiModal');
+            const title = document.getElementById('aiModalTitle');
+            const content = document.getElementById('aiModalContent');
+
+            if (type === 'text') {
+                title.textContent = '✨ AI 문구 생성';
+                content.innerHTML = `
+                    <div class="property-group">
+                        <label>문구 주제 또는 키워드</label>
+                        <input type="text" id="aiTextPrompt" placeholder="예: IT 교육 서비스 소개" class="property-input" style="margin-bottom: 10px;">
+                        <button class="toolbar-btn primary" onclick="generateAIText()" style="width: 100%;">
+                            <span class="loading" id="aiTextLoading" style="display: none;"></span>
+                            <span id="aiTextBtnText">✨ 문구 생성</span>
+                        </button>
+                    </div>
+                    <div id="aiTextResult" style="margin-top: 20px; display: none;">
+                        <label>생성된 문구</label>
+                        <textarea id="aiGeneratedText" class="property-input" style="min-height: 150px; margin-top: 10px;"></textarea>
+                        <button class="toolbar-btn primary" onclick="applyAIText()" style="width: 100%; margin-top: 10px;">
+                            📝 캔버스에 추가
+                        </button>
+                    </div>
+                `;
+            } else if (type === 'layout') {
+                title.textContent = '🎯 AI 레이아웃 생성';
+                content.innerHTML = `
+                    <div class="property-group">
+                        <label>레이아웃 유형</label>
+                        <select id="aiLayoutType" class="property-input select-input" style="margin-bottom: 10px;">
+                            <option value="hero">히어로 섹션</option>
+                            <option value="features">기능 소개</option>
+                            <option value="pricing">가격표</option>
+                            <option value="testimonial">고객 후기</option>
+                            <option value="cta">행동 유도</option>
+                        </select>
+                        <label>키워드 (선택)</label>
+                        <input type="text" id="aiLayoutKeyword" placeholder="예: AI 교육, 빠른 학습" class="property-input" style="margin-bottom: 10px;">
+                        <button class="toolbar-btn primary" onclick="generateAILayout()" style="width: 100%;">
+                            <span class="loading" id="aiLayoutLoading" style="display: none;"></span>
+                            <span id="aiLayoutBtnText">🎯 레이아웃 생성</span>
+                        </button>
+                    </div>
+                `;
+            }
+
+            modal.classList.add('active');
+        }
+
+        // AI 문구 생성 (Mock)
+        function generateAIText() {
+            const prompt = document.getElementById('aiTextPrompt').value;
+            if (!prompt) {
+                showToast('주제를 입력해주세요', 'error');
+                return;
+            }
+
+            const loading = document.getElementById('aiTextLoading');
+            const btnText = document.getElementById('aiTextBtnText');
+            loading.style.display = 'inline-block';
+            btnText.textContent = '생성 중...';
+
+            // Mock AI 생성 (2초 대기)
+            setTimeout(() => {
+                const samples = [
+                    `🚀 ${prompt}로 더 빠르게 성장하세요\n\n우리의 혁신적인 솔루션으로 당신의 비즈니스를 한 단계 업그레이드하세요. 전문가팀이 함께합니다.`,
+                    `✨ ${prompt}의 새로운 시대\n\n최첨단 기술과 전문성을 바탕으로 최고의 결과를 제공합니다. 지금 시작하세요!`,
+                    `💡 ${prompt}로 성공의 길을 열어보세요\n\n검증된 방법론과 실전 경험을 통해 확실한 성과를 만들어드립니다.`
+                ];
+
+                const result = samples[Math.floor(Math.random() * samples.length)];
+                document.getElementById('aiGeneratedText').value = result;
+                document.getElementById('aiTextResult').style.display = 'block';
+
+                loading.style.display = 'none';
+                btnText.textContent = '✨ 문구 생성';
+
+                showToast('AI 문구가 생성되었습니다', 'success');
+            }, 2000);
+        }
+
+        function applyAIText() {
+            const text = document.getElementById('aiGeneratedText').value;
+            if (!text) return;
+
+            const lines = text.split('\n\n');
+            
+            lines.forEach(line => {
+                if (line.trim()) {
+                    const isHeading = line.length < 100 || line.includes('🚀') || line.includes('✨') || line.includes('💡');
+                    addElement('text', isHeading ? 'heading' : 'paragraph');
+                    
+                    const lastElement = canvas.lastElementChild;
+                    const textEl = lastElement.querySelector('[contenteditable]');
+                    if (textEl) {
+                        textEl.textContent = line.trim();
+                    }
+                }
+            });
+
+            closeModal('aiModal');
+            showToast('AI 문구가 추가되었습니다', 'success');
+        }
+
+        // AI 레이아웃 생성 (Mock)
+        function generateAILayout() {
+            const type = document.getElementById('aiLayoutType').value;
+            const keyword = document.getElementById('aiLayoutKeyword').value || '우리 서비스';
+
+            const loading = document.getElementById('aiLayoutLoading');
+            const btnText = document.getElementById('aiLayoutBtnText');
+            loading.style.display = 'inline-block';
+            btnText.textContent = '생성 중...';
+
+            setTimeout(() => {
+                if (type === 'hero') {
+                    addElement('text', 'heading');
+                    let el = canvas.lastElementChild.querySelector('[contenteditable]');
+                    el.textContent = `🚀 ${keyword}로 성공을 시작하세요`;
+                    el.style.fontSize = '48px';
+                    el.style.textAlign = 'center';
+
+                    addElement('text', 'paragraph');
+                    el = canvas.lastElementChild.querySelector('[contenteditable]');
+                    el.textContent = `최고의 솔루션으로 당신의 목표를 달성하세요. 지금 바로 시작할 수 있습니다.`;
+                    el.style.textAlign = 'center';
+                    el.style.fontSize = '18px';
+
+                    addElement('image');
+                } else if (type === 'features') {
+                    addElement('text', 'heading');
+                    let el = canvas.lastElementChild.querySelector('[contenteditable]');
+                    el.textContent = `✨ ${keyword}의 핵심 기능`;
+                    el.style.textAlign = 'center';
+
+                    for (let i = 1; i <= 3; i++) {
+                        addElement('container');
+                        const container = canvas.lastElementChild.querySelector('.container-element');
+                        container.innerHTML = `<h3 style="font-size: 24px; margin-bottom: 10px;">기능 ${i}</h3><p>이 기능에 대한 설명을 여기에 작성하세요.</p>`;
+                    }
+                } else if (type === 'pricing') {
+                    addElement('text', 'heading');
+                    let el = canvas.lastElementChild.querySelector('[contenteditable]');
+                    el.textContent = `💰 ${keyword} 요금제`;
+                    el.style.textAlign = 'center';
+
+                    for (let i = 1; i <= 3; i++) {
+                        addElement('container');
+                        const container = canvas.lastElementChild.querySelector('.container-element');
+                        container.style.backgroundColor = i === 2 ? '#6366f1' : '#f8fafc';
+                        container.style.color = i === 2 ? 'white' : '#1e293b';
+                        container.innerHTML = `<h3 style="font-size: 24px; margin-bottom: 10px;">${['Basic', 'Pro', 'Enterprise'][i-1]}</h3><p style="font-size: 32px; font-weight: 700; margin: 15px 0;">${[29, 99, 299][i-1]}$</p><p>플랜 설명을 여기에 작성하세요.</p>`;
+                    }
+                }
+
+                loading.style.display = 'none';
+                btnText.textContent = '🎯 레이아웃 생성';
+
+                closeModal('aiModal');
+                showToast('AI 레이아웃이 생성되었습니다', 'success');
+            }, 2000);
+        }
+
+        // 미리보기
+        function preview() {
+            const html = generateHTML();
+            const win = window.open('', '_blank');
+            win.document.write(html);
+            win.document.close();
+        }
+
+        // 모달 닫기
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // 토스트 알림
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            const msg = document.getElementById('toastMessage');
+
+            icon.textContent = type === 'success' ? '✅' : '❌';
+            msg.textContent = message;
+            toast.className = `toast ${type} active`;
+
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // 초기 상태 저장
+        updateState();
+
+        // 페이지 로드 시 안내
+        window.addEventListener('load', () => {
+            showToast('🎨 랜딩페이지 빌더에 오신 것을 환영합니다!', 'success');
+        });
+    </script>
+</body>
+</html>

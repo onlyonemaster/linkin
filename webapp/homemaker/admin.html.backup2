@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자 대시보드 - AI 코딩 맞춤형 교육</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container { 
+            max-width: 1600px; 
+            margin: 0 auto; 
+            background: white; 
+            border-radius: 16px; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        /* 헤더 */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .header-left p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .header-right {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .btn-home {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .btn-home:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn-refresh {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-refresh:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+        
+        .btn-logout {
+            background: rgba(220, 53, 69, 0.9);
+            color: white;
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+        
+        .btn-logout:hover {
+            background: #dc3545;
+            transform: translateY(-2px);
+        }
+        
+        /* 통계 카드 */
+        .stats-section {
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #212529;
+        }
+        
+        /* 필터 섹션 */
+        .filter-section {
+            padding: 20px 30px;
+            background: white;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid #dee2e6;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8f9fa;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 14px;
+            width: 200px;
+        }
+        
+        .search-box i {
+            color: #6c757d;
+        }
+        
+        /* 테이블 */
+        .table-section {
+            padding: 30px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        
+        thead {
+            background: #f8f9fa;
+        }
+        
+        th {
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+            white-space: nowrap;
+        }
+        
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e9ecef;
+            color: #212529;
+        }
+        
+        tbody tr {
+            transition: all 0.2s;
+        }
+        
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-contacted {
+            background: #cfe2ff;
+            color: #084298;
+        }
+        
+        .status-completed {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+        
+        .goals-cell {
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        /* 로딩 & 메시지 */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #6c757d;
+        }
+        
+        .loading i {
+            font-size: 48px;
+            color: #667eea;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #6c757d;
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            color: #dee2e6;
+            margin-bottom: 20px;
+        }
+        
+        .message {
+            padding: 15px 30px;
+            margin: 20px 30px;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        
+        .message.success {
+            background: #d1e7dd;
+            color: #0f5132;
+            border-color: #0f5132;
+        }
+        
+        .message.error {
+            background: #f8d7da;
+            color: #842029;
+            border-color: #842029;
+        }
+        
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .header-right {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+            
+            .btn {
+                flex: 1;
+                justify-content: center;
+                min-width: 120px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .table-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header">
+            <div class="header-left">
+                <h1>📊 관리자 대시보드</h1>
+                <p>AI 코딩 맞춤형 교육 - 신청자 관리</p>
+            </div>
+            <div class="header-right">
+                <a href="index.html" class="btn btn-home">
+                    <i class="fas fa-home"></i> 홈페이지
+                </a>
+                <button onclick="refreshData()" class="btn btn-refresh">
+                    <i class="fas fa-sync-alt"></i> 새로고침
+                </button>
+                <button onclick="logout()" class="btn btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> 로그아웃
+                </button>
+            </div>
+        </div>
+        
+        <!-- 통계 -->
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-label">총 신청 수</div>
+                    <div class="stat-value" id="totalCount">0</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-label">미처리</div>
+                    <div class="stat-value" id="pendingCount">0</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="stat-label">연락 완료</div>
+                    <div class="stat-value" id="contactedCount">0</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-label">처리 완료</div>
+                    <div class="stat-value" id="completedCount">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 필터 -->
+        <div class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterData('all')">전체</button>
+                <button class="filter-btn" onclick="filterData('pending')">미처리</button>
+                <button class="filter-btn" onclick="filterData('contacted')">연락완료</button>
+                <button class="filter-btn" onclick="filterData('completed')">처리완료</button>
+            </div>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="이름, 이메일, 전화번호 검색..." onkeyup="searchData()">
+            </div>
+        </div>
+        
+        <!-- 메시지 -->
+        <div id="messageContainer"></div>
+        
+        <!-- 테이블 -->
+        <div class="table-section">
+            <div id="tableContent">
+                <div class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p style="margin-top: 20px;">데이터 로딩 중...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ==========================================
+        // 관리자 인증 체크
+        // ==========================================
+        function checkAuth() {
+            const isAuth = sessionStorage.getItem('adminAuth');
+            const loginTime = sessionStorage.getItem('loginTime');
+            
+            if (!isAuth || isAuth !== 'true') {
+                // 인증되지 않은 경우 로그인 페이지로
+                window.location.href = 'login.html';
+                return false;
+            }
+            
+            // 세션 타임아웃 체크 (2시간)
+            if (loginTime) {
+                const currentTime = new Date().getTime();
+                const timeDiff = currentTime - parseInt(loginTime);
+                const twoHours = 2 * 60 * 60 * 1000;
+                
+                if (timeDiff > twoHours) {
+                    // 세션 만료
+                    sessionStorage.removeItem('adminAuth');
+                    sessionStorage.removeItem('adminUsername');
+                    sessionStorage.removeItem('loginTime');
+                    alert('세션이 만료되었습니다. 다시 로그인해주세요.');
+                    window.location.href = 'login.html';
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        // 로그아웃 함수
+        function logout() {
+            if (confirm('로그아웃 하시겠습니까?')) {
+                sessionStorage.removeItem('adminAuth');
+                sessionStorage.removeItem('adminUsername');
+                sessionStorage.removeItem('loginTime');
+                sessionStorage.removeItem('adminToken');
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // 페이지 로드 시 인증 체크
+        if (!checkAuth()) {
+            // 인증 실패 시 스크립트 중단
+            throw new Error('Authentication required');
+        }
+        
+        // ==========================================
+        // 데이터 관리
+        // ==========================================
+        let allApplications = [];
+        let filteredApplications = [];
+        let currentFilter = 'all';
+        
+        // 페이지 로드 시 데이터 가져오기
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+        });
+        
+        // 데이터 로드 (verify_applications.html과 동일한 방식)
+        async function loadData() {
+            try {
+                // 간단한 API 호출 (sort 파라미터 없이)
+                const response = await fetch('/api/tables/applications?limit=50');
+                const data = await response.json();
+                
+                if (!response.ok) throw new Error('API 요청 실패');
+                
+                const total = data.total;
+                const applications = data.data;
+                
+                allApplications = applications || [];
+                filteredApplications = allApplications;
+                
+                updateStats();
+                renderTable();
+                showMessage('success', `✅ 데이터 로드 성공! 총 ${total}개의 신청을 불러왔습니다.`);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('tableContent').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>데이터를 불러올 수 없습니다.</p>
+                        <p style="font-size: 14px; margin-top: 10px;">${error.message}</p>
+                    </div>
+                `;
+                showMessage('error', '❌ 데이터 로드 실패: ' + error.message);
+            }
+        }
+        
+        // 통계 업데이트
+        function updateStats() {
+            const total = allApplications.length;
+            const pending = allApplications.filter(a => a.status === 'pending').length;
+            const contacted = allApplications.filter(a => a.status === 'contacted').length;
+            const completed = allApplications.filter(a => a.status === 'completed').length;
+            
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('contactedCount').textContent = contacted;
+            document.getElementById('completedCount').textContent = completed;
+        }
+        
+        // 테이블 렌더링
+        function renderTable() {
+            if (filteredApplications.length === 0) {
+                document.getElementById('tableContent').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>신청 내역이 없습니다.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const tableHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">#</th>
+                            <th>신청일시</th>
+                            <th>이름</th>
+                            <th>이메일</th>
+                            <th>전화번호</th>
+                            <th>직업</th>
+                            <th>참여방식</th>
+                            <th>목표</th>
+                            <th>상태</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filteredApplications.map((app, index) => `
+                            <tr>
+                                <td>${index + 1}</td>
+                                <td>${formatDate(app.created_at)}</td>
+                                <td><strong>${app.name}</strong></td>
+                                <td>${app.email}</td>
+                                <td>${app.phone}</td>
+                                <td>${app.occupation}</td>
+                                <td>${app.participation_type}</td>
+                                <td class="goals-cell" title="${app.goals || ''}">${app.goals || '-'}</td>
+                                <td>
+                                    <span class="status-badge status-${app.status}">
+                                        ${getStatusText(app.status)}
+                                    </span>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            
+            document.getElementById('tableContent').innerHTML = tableHTML;
+        }
+        
+        // 필터링
+        function filterData(filter) {
+            currentFilter = filter;
+            
+            // 버튼 활성화 상태 변경
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // 데이터 필터링
+            if (filter === 'all') {
+                filteredApplications = allApplications;
+            } else {
+                filteredApplications = allApplications.filter(a => a.status === filter);
+            }
+            
+            // 검색어 적용
+            const searchTerm = document.getElementById('searchInput').value;
+            if (searchTerm) {
+                searchData();
+            } else {
+                renderTable();
+            }
+        }
+        
+        // 검색
+        function searchData() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (!searchTerm) {
+                filterData(currentFilter);
+                return;
+            }
+            
+            const baseData = currentFilter === 'all' ? allApplications : 
+                           allApplications.filter(a => a.status === currentFilter);
+            
+            filteredApplications = baseData.filter(app => 
+                app.name.toLowerCase().includes(searchTerm) ||
+                app.email.toLowerCase().includes(searchTerm) ||
+                app.phone.includes(searchTerm)
+            );
+            
+            renderTable();
+        }
+        
+        // 새로고침
+        function refreshData() {
+            const btn = event.target.closest('.btn-refresh');
+            const icon = btn.querySelector('i');
+            icon.style.animation = 'spin 1s linear infinite';
+            
+            loadData().then(() => {
+                setTimeout(() => {
+                    icon.style.animation = '';
+                }, 1000);
+            });
+        }
+        
+        // 날짜 포맷
+        function formatDate(timestamp) {
+            const date = new Date(timestamp);
+            return date.toLocaleString('ko-KR', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        // 상태 텍스트
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': '미처리',
+                'contacted': '연락완료',
+                'completed': '처리완료'
+            };
+            return statusMap[status] || status;
+        }
+        
+        // 메시지 표시
+        function showMessage(type, text) {
+            const container = document.getElementById('messageContainer');
+            container.innerHTML = `<div class="message ${type}">${text}</div>`;
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

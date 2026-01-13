@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자 페이지 플로우 테스트</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: transform 0.2s;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 관리자 페이지 플로우 테스트</h1>
+        
+        <div class="test-section">
+            <h2>1. 로그인 테스트</h2>
+            <button class="button" onclick="testLogin()">로그인 API 테스트</button>
+            <div id="loginResult"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>2. 신청 데이터 조회 (인증 포함)</h2>
+            <button class="button" onclick="testGetApplications()">데이터 조회 테스트</button>
+            <button class="button" onclick="testGetApplicationsNoAuth()">데이터 조회 (인증 없음)</button>
+            <div id="applicationsResult"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>3. 통계 정보</h2>
+            <div class="stats" id="statsContainer"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>4. 최근 신청 목록</h2>
+            <div id="recentApplications"></div>
+        </div>
+    </div>
+
+    <script>
+        let authToken = null;
+        
+        async function testLogin() {
+            const resultDiv = document.getElementById('loginResult');
+            resultDiv.innerHTML = '<div class="result info">로그인 중...</div>';
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: 'admin',
+                        password: 'admin2025!'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    authToken = data.token;
+                    sessionStorage.setItem('adminToken', authToken);
+                    sessionStorage.setItem('adminAuth', 'true');
+                    sessionStorage.setItem('adminUsername', data.user.username);
+                    sessionStorage.setItem('loginTime', new Date().getTime());
+                    
+                    resultDiv.innerHTML = `<div class="result success">✅ 로그인 성공!
+토큰: ${authToken.substring(0, 50)}...
+사용자: ${data.user.username}
+역할: ${data.user.role}</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="result error">❌ 로그인 실패: ${data.message || '알 수 없는 오류'}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="result error">❌ 로그인 오류: ${error.message}</div>`;
+            }
+        }
+        
+        async function testGetApplications() {
+            const resultDiv = document.getElementById('applicationsResult');
+            
+            if (!authToken && !sessionStorage.getItem('adminToken')) {
+                resultDiv.innerHTML = '<div class="result error">❌ 먼저 로그인해주세요!</div>';
+                return;
+            }
+            
+            const token = authToken || sessionStorage.getItem('adminToken');
+            resultDiv.innerHTML = '<div class="result info">데이터 조회 중...</div>';
+            
+            try {
+                const response = await fetch('/api/tables/applications?limit=50', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    displayStatistics(data);
+                    displayRecentApplications(data.data);
+                    resultDiv.innerHTML = `<div class="result success">✅ 데이터 조회 성공!
+총 ${data.total}개의 신청 데이터
+현재 페이지: ${data.page}
+페이지당 개수: ${data.limit}
+실제 조회된 데이터: ${data.data.length}개</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="result error">❌ 데이터 조회 실패: ${data.message || '알 수 없는 오류'}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="result error">❌ 데이터 조회 오류: ${error.message}</div>`;
+            }
+        }
+        
+        async function testGetApplicationsNoAuth() {
+            const resultDiv = document.getElementById('applicationsResult');
+            resultDiv.innerHTML = '<div class="result info">데이터 조회 중 (인증 없음)...</div>';
+            
+            try {
+                const response = await fetch('/api/tables/applications?limit=10', {
+                    method: 'GET'
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `<div class="result success">✅ 인증 없이 데이터 조회 성공!
+총 ${data.total}개의 신청 데이터
+조회된 데이터: ${data.data.length}개
+
+참고: GET /api/tables/applications는 인증 없이도 작동합니다.</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="result error">❌ 데이터 조회 실패: ${data.message || '알 수 없는 오류'}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="result error">❌ 데이터 조회 오류: ${error.message}</div>`;
+            }
+        }
+        
+        function displayStatistics(data) {
+            const statsContainer = document.getElementById('statsContainer');
+            const applications = data.data || [];
+            
+            const total = applications.length;
+            const pending = applications.filter(app => app.status === 'pending').length;
+            const contacted = applications.filter(app => app.status === 'contacted').length;
+            const completed = applications.filter(app => app.status === 'completed').length;
+            
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${total}</div>
+                    <div class="stat-label">전체 신청</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${pending}</div>
+                    <div class="stat-label">대기중</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${contacted}</div>
+                    <div class="stat-label">연락완료</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${completed}</div>
+                    <div class="stat-label">처리완료</div>
+                </div>
+            `;
+        }
+        
+        function displayRecentApplications(applications) {
+            const recentDiv = document.getElementById('recentApplications');
+            
+            if (!applications || applications.length === 0) {
+                recentDiv.innerHTML = '<div class="result info">신청 데이터가 없습니다.</div>';
+                return;
+            }
+            
+            let html = '<table style="width:100%; border-collapse: collapse;">';
+            html += '<thead><tr style="background:#667eea; color:white;">';
+            html += '<th style="padding:10px; text-align:left;">이름</th>';
+            html += '<th style="padding:10px; text-align:left;">이메일</th>';
+            html += '<th style="padding:10px; text-align:left;">전화번호</th>';
+            html += '<th style="padding:10px; text-align:left;">직업</th>';
+            html += '<th style="padding:10px; text-align:left;">상태</th>';
+            html += '<th style="padding:10px; text-align:left;">신청일</th>';
+            html += '</tr></thead><tbody>';
+            
+            applications.slice(0, 10).forEach((app, index) => {
+                const bgColor = index % 2 === 0 ? '#f8f9fa' : 'white';
+                html += `<tr style="background:${bgColor};">`;
+                html += `<td style="padding:10px;">${app.name}</td>`;
+                html += `<td style="padding:10px;">${app.email}</td>`;
+                html += `<td style="padding:10px;">${app.phone}</td>`;
+                html += `<td style="padding:10px;">${app.occupation}</td>`;
+                html += `<td style="padding:10px;"><span style="background:#ffc107; padding:3px 8px; border-radius:4px; font-size:12px;">${app.status}</span></td>`;
+                html += `<td style="padding:10px;">${new Date(app.created_at).toLocaleString('ko-KR')}</td>`;
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table>';
+            recentDiv.innerHTML = html;
+        }
+        
+        // 페이지 로드 시 세션에서 토큰 확인
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedToken = sessionStorage.getItem('adminToken');
+            if (savedToken) {
+                authToken = savedToken;
+                document.getElementById('loginResult').innerHTML = '<div class="result success">✅ 저장된 세션 발견! 바로 데이터 조회 가능합니다.</div>';
+            }
+        });
+    </script>
+</body>
+</html>

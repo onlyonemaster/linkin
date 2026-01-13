@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>국민AI역량진흥문화원 - 오픈 서비스 플랫폼</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .service-desc {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .service-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .services {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 국민AI역량진흥문화원</h1>
+        <p class="subtitle">AI 교육 및 서비스 플랫폼</p>
+        
+        <div class="services">
+            <a href="/landing/aimatch/" class="service-card">
+                <div class="service-icon">🎯</div>
+                <div class="service-title">AI 코딩 매칭</div>
+                <div class="service-desc">AI 코딩 공개강좌 신청 및 매칭 서비스</div>
+                <span class="service-badge">최신</span>
+            </a>
+
+            <a href="/landing/aimatching/" class="service-card">
+                <div class="service-icon">🤝</div>
+                <div class="service-title">AI 매칭 세미나</div>
+                <div class="service-desc">AI코딩 매칭 세미나 신청 페이지</div>
+            </a>
+
+            <a href="/landing/ailanding_251213/" class="service-card">
+                <div class="service-icon">📚</div>
+                <div class="service-title">AI 공개강좌</div>
+                <div class="service-desc">AI 코딩 공개강좌 안내 및 신청</div>
+            </a>
+
+            <a href="/landing/AIfestival/" class="service-card">
+                <div class="service-icon">🎉</div>
+                <div class="service-title">AI Festival</div>
+                <div class="service-desc">AI 페스티벌 행사 안내</div>
+            </a>
+
+            <a href="/landing/aimaker/" class="service-card">
+                <div class="service-icon">🛠️</div>
+                <div class="service-title">AI Maker</div>
+                <div class="service-desc">AI 코딩 실습 및 제작 플랫폼</div>
+            </a>
+
+            <a href="/landing/aico_landing/" class="service-card">
+                <div class="service-icon">💡</div>
+                <div class="service-title">AICO Landing</div>
+                <div class="service-desc">AI 코딩 소개 페이지</div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
