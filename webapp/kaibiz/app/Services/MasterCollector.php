@@ -384,7 +384,7 @@ class MasterCollector
                     $url,
                     $content['title'],
                     $content['content'],
-                    $item['html'] ?? null,
+                    $content['html'] ?? null,  // 🔥 수정: $item['html'] → $content['html']
                     json_encode([
                         'snippet' => $item['snippet'] ?? '',
                         'length' => $content['length'],
