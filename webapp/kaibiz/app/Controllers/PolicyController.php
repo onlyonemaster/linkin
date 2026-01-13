@@ -44,6 +44,9 @@ class PolicyController extends BaseController {
             $whereConditions = ["p.title != ''"];
             $params = [];
             
+            // 🆕 마감된 공모 필터링 추가
+            $whereConditions[] = "(p.end_date IS NULL OR p.end_date >= CURDATE())";
+            
             if ($search) {
                 $whereConditions[] = "p.title LIKE :search";
                 $params[':search'] = "%{$search}%";
@@ -94,31 +97,57 @@ class PolicyController extends BaseController {
             // 분야 필터가 없는 경우 기존 쿼리 사용
             $query = $this->db->table('policy_raw_data');
             
-            // 기본 필터: status가 pending이 아닌 것들만 (분석 완료된 것만)
-            // 또는 title이 있는 것들만
+            // 기본 필터: title이 있고 승인된 것들만
             $query->where('title', '!=', '');
+            $query->where('status', '=', 'approved');
             
-            // 검색어 필터
+            // 🆕 마감된 공모 필터링 (raw SQL 사용)
+            $pdo = $this->db->getConnection();
+            
+            // Raw SQL로 변경
+            $sql = "SELECT * FROM policy_raw_data 
+                    WHERE title != '' 
+                      AND status = 'approved'
+                      AND (end_date IS NULL OR end_date >= CURDATE())";
+            
+            // 검색어 추가
+            $params = [];
             if ($search) {
-                $query->where('title', 'LIKE', "%{$search}%");
+                $sql .= " AND title LIKE ?";
+                $params[] = "%{$search}%";
             }
             
-            // 담당기관 필터
+            // 담당기관 추가
             if ($organization) {
-                $query->where('organization', 'LIKE', "%{$organization}%");
+                $sql .= " AND organization LIKE ?";
+                $params[] = "%{$organization}%";
             }
             
-            // 전체 개수 조회
-            $totalQuery = clone $query;
-            $total = $totalQuery->count();
+            // 총 개수 조회
+            $countSql = "SELECT COUNT(*) as total FROM policy_raw_data 
+                         WHERE title != '' 
+                           AND status = 'approved'
+                           AND (end_date IS NULL OR end_date >= CURDATE())";
+            if ($search) {
+                $countSql .= " AND title LIKE ?";
+            }
+            if ($organization) {
+                $countSql .= " AND organization LIKE ?";
+            }
+            
+            $countStmt = $pdo->prepare($countSql);
+            $countStmt->execute($params);
+            $total = $countStmt->fetchColumn();
             
             // 페이징 적용
             $offset = ($page - 1) * $perPage;
-            $policies = $query
-                ->orderBy('collected_at', 'DESC')
-                ->limit($perPage)
-                ->offset($offset)
-                ->get();
+            $sql .= " ORDER BY collected_at DESC LIMIT ? OFFSET ?";
+            $params[] = $perPage;
+            $params[] = $offset;
+            
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute($params);
+            $policies = $stmt->fetchAll(\PDO::FETCH_ASSOC);
         }
         
         // 담당기관 목록 조회 (필터용)
