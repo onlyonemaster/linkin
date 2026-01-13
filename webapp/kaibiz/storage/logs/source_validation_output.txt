@@ -1,0 +1,176 @@
+Loading config file: app
+[Database] Connecting to: host=localhost, port=3306, db=kaibizdb, user=kaibiz
+[Database] Connection successful
+=== 정책 소스 URL 검증 시작 ===
+총 31개 소스를 검증합니다.
+
+[1] 중소벤처기업부
+  URL: https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 253,743 bytes
+
+[2] K-Startup
+  URL: https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 175,130 bytes
+
+[3] NIPA (정보통신산업진흥원)
+  URL: https://www.nipa.kr/home/bsnsAll/0/nttList?bbsNo=4
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 112,464 bytes
+
+[5] 과학기술정보통신부
+  URL: https://www.msit.go.kr/bbs/list.do?sCode=user&mId=311&mPid=121
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 169,138 bytes
+
+[6] 산업통상자원부
+  URL: https://www.motie.go.kr/kor/article/ATCL2826a2625
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 162,170 bytes
+
+[7] 고용노동부
+  URL: https://www.moel.go.kr/info/govsupport/govsupportcon/govSupportSubList.do
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 255,440 bytes
+
+[8] IITP (정보통신기획평가원)
+  URL: https://www.msit.go.kr/bbs/list.do?sCode=user&mId=311&mPid=121
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 169,138 bytes
+
+[9] KISA (한국인터넷진흥원)
+  URL: https://www.kisa.or.kr/403
+  ✅ 유효한 정책 리스트: 공고, 사업, 정책, 지원, 공모
+  📄 페이지 크기: 48,970 bytes
+
+[10] ETRI (한국전자통신연구원)
+  URL: https://pcm.etri.re.kr/pcmx/comm/anno/annoList.do
+  ✅ 유효한 정책 리스트: 공고, 사업, 지원, 신청, 접수
+  📄 페이지 크기: 39,766 bytes
+
+[11] KISTI (한국과학기술정보연구원)
+  URL: https://www.kisti.re.kr/notifications/post/research-task?t=1638863254286
+  ✅ 유효한 정책 리스트: 사업, 정책, 지원, 신청, 접수
+  📄 페이지 크기: 140,221 bytes
+
+[12] KIAT (한국산업기술진흥원)
+  URL: https://kiat.or.kr/front/board/boardContentsListPage.do?board_id=90
+  ✅ 유효한 정책 리스트: 공고, 사업, 정책, 지원, 접수
+  📄 페이지 크기: 55,267 bytes
+
+[14] 중소기업기술정보진흥원 (TIPA)
+  URL: https://www.smtech.go.kr/front/ifg/no/notice02_list.do
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 지원, 신청
+  📄 페이지 크기: 133,934 bytes
+
+[15] 중소기업진흥공단
+  URL: https://www.kosmes.or.kr/sbc/SH/NTS/SHNTS001M0.do
+  ❌ 접근 오류: OpenSSL SSL_connect: SSL_ERROR_ZERO_RETURN in connection to www.kosmes.or.kr:443 
+
+[16] 기업마당 (통합공고)
+  URL: https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 92,582 bytes
+
+[17] 중소벤처24
+  URL: https://www.smes.go.kr/main/sportsBsnsPolicy
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 166,573 bytes
+
+[18] 서울특별시 (AI 허브)
+  URL: https://www.seoulaihub.kr/
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 175,159 bytes
+
+[19] 서울산업진흥원 (SBA)
+  URL: https://www.sba.seoul.kr/Pages/BusinessApply/Posting.aspx
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 379,545 bytes
+
+[20] 경기도
+  URL: https://www.gg.go.kr/bbs/board.do?bsIdx=469&menuId=1547#page=1
+  ✅ 유효한 정책 리스트: 공고, 사업, 정책, 지원, 신청
+  📄 페이지 크기: 509,942 bytes
+
+[21] 경기테크노파크
+  URL: https://pms.gtp.or.kr/web/business/webBusinessList.do
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 지원, 접수
+  📄 페이지 크기: 60,768 bytes
+
+[22] 인천광역시
+  URL: https://bizok.incheon.go.kr/open_content/support/application.jsp
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 42,782 bytes
+
+[23] 부산광역시
+  URL: https://www.busan.go.kr/nbgosi?curPage=2
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 113,431 bytes
+
+[24] 대구광역시
+  URL: https://www.daegu.go.kr/index.do?menu_id=00940170
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 215,272 bytes
+
+[25] 광주광역시
+  URL: https://www.gjbizinfo.or.kr/online.do?pageId=www48&catecd=ST
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 지원, 신청
+  📄 페이지 크기: 29,496 bytes
+
+[26] 대전광역시
+  URL: https://www.daejeon.go.kr/drh/drhGosiList.do?menuSeq=1908
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 149,085 bytes
+
+[27] 울산광역시
+  URL: https://www.ulsan.go.kr/u/rep/main.ulsan
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 219,270 bytes
+
+[28] 세종특별자치시
+  URL: https://www.sejong.go.kr/prog/publicNotice/kor/sub02_030301/C1_1/list.do
+  ✅ 유효한 정책 리스트: 공고, 사업, 정책, 지원, 신청
+  📄 페이지 크기: 223,421 bytes
+
+[29] 판교테크노밸리 (성남시)
+  URL: https://www.pangyotechnovalley.org/base/menu/baseView?menuLevel=1&menuNo=4
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 지원, 신청
+  📄 페이지 크기: 96,400 bytes
+
+[30] 강남구
+  URL: https://www.gangnam.go.kr/board/B_000001/list.do?mid=ID02_01080901
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 정책, 지원
+  📄 페이지 크기: 476,975 bytes
+
+[32] 한국생산기술연구원
+  URL: https://www.kitech.re.kr/research/page1-1.php
+  ❌ 정책 리스트 아님: 키워드 없음
+  📄 페이지 크기: 62,810 bytes
+
+[34] 기술보증기금
+  URL: https://tb.kibo.or.kr/ktbs/tech/support/searchproject/searchProjectListView.do
+  ✅ 유효한 정책 리스트: 사업, 지원, 신청, 접수, 공모
+  📄 페이지 크기: 183,600 bytes
+
+[35] 신용보증기금
+  URL: https://www.kodit.co.kr/kodit/cm/cntnts/cntntsView.do?mi=2566&cntntsId=11096
+  ✅ 유효한 정책 리스트: 공고, 모집, 사업, 지원, 신청
+  📄 페이지 크기: 177,011 bytes
+
+
+=== 검증 완료 ===
+총: 31개
+유효: 29개 ✅
+의심: 0개 ⚠️
+무효: 2개 ❌
+
+📊 상세 보고서: /var/www/webapp/kaibiz/scripts/../storage/logs/source_validation_20260114_062356.json
+
+=== 무효한 소스 목록 ===
+  [15] 중소기업진흥공단
+      이유: OpenSSL SSL_connect: SSL_ERROR_ZERO_RETURN in connection to www.kosmes.or.kr:443 
+      URL: https://www.kosmes.or.kr/sbc/SH/NTS/SHNTS001M0.do
+  [32] 한국생산기술연구원
+      이유: 정책 관련 키워드 없음
+      URL: https://www.kitech.re.kr/research/page1-1.php
