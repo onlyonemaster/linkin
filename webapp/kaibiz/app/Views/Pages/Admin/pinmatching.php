@@ -156,7 +156,7 @@
                                             </td>
                                             <td>
                                                 <small class="text-muted">
-                                                    <?= date('Y-m-d H:i', strtotime($app['created_at'])) ?>
+                                                    <?= !empty($app['created_at']) ? date('Y-m-d H:i', strtotime($app['created_at'])) : '-' ?>
                                                 </small>
                                             </td>
                                             <td>
