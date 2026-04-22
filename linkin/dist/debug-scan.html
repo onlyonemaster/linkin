@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>QR 디버그</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; color: #fff; font-family: monospace; font-size: 12px; }
+  video { width: 100%; display: block; max-height: 50vh; object-fit: cover; }
+  #log { background: #111; padding: 8px; height: 45vh; overflow-y: auto; }
+  .ok  { color: #4ade80; }
+  .err { color: #f87171; }
+  .inf { color: #60a5fa; }
+  .dim { color: #6b7280; }
+  #btns { display: flex; gap: 4px; padding: 4px; background: #1f2937; }
+  button { flex: 1; padding: 8px 4px; background: #374151; color: #fff; border: none;
+           border-radius: 4px; font-size: 11px; cursor: pointer; }
+  button.active { background: #2563eb; }
+</style>
+</head>
+<body>
+<video id="v" autoplay muted playsinline webkit-playsinline></video>
+<div id="btns">
+  <button onclick="start()" class="active">▶ 시작</button>
+  <button onclick="stop()">⏹ 중지</button>
+  <button onclick="clearLog()">🗑 로그삭제</button>
+</div>
+<div id="log"></div>
+
+<script>
+let stream = null, timer = null, bd = null, ic = null, active = false, n = 0;
+
+const logEl = document.getElementById('log');
+const vid   = document.getElementById('v');
+
+function L(msg, cls='dim') {
+  const t = new Date().toLocaleTimeString('ko',{hour12:false});
+  const d = document.createElement('div');
+  d.className = cls;
+  d.textContent = `[${t}] ${msg}`;
+  logEl.insertBefore(d, logEl.firstChild);
+  console.log(msg);
+}
+function clearLog() { logEl.innerHTML = ''; }
+
+async function start() {
+  stop();
+  active = true; n = 0;
+  L('=== 시작 ===', 'inf');
+
+  // 1) 카메라
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: {ideal:'environment'}, width:{ideal:1280}, height:{ideal:720} },
+      audio: false
+    });
+    vid.srcObject = stream;
+    await vid.play();
+    const t = stream.getVideoTracks()[0];
+    const s = t.getSettings();
+    L(`카메라: ${t.label.slice(0,40)}`, 'ok');
+    L(`해상도: ${s.width}x${s.height}`, 'ok');
+
+    // autofocus
+    try {
+      const caps = t.getCapabilities?.();
+      if (caps?.focusMode?.includes?.('continuous')) {
+        await t.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+        L('autofocus: continuous', 'ok');
+      } else {
+        L(`focusMode 지원: ${JSON.stringify(caps?.focusMode)}`, 'dim');
+      }
+    } catch(e) { L('autofocus ERR: '+e, 'err'); }
+  } catch(e) {
+    L('카메라 ERR: '+e.name+' '+e.message, 'err'); return;
+  }
+
+  // 2) BarcodeDetector
+  if ('BarcodeDetector' in window) {
+    try {
+      const fmts = await BarcodeDetector.getSupportedFormats();
+      L('BD formats: '+fmts.join(', '), 'ok');
+      bd = new BarcodeDetector({formats:['qr_code']});
+      L('BD 초기화 OK', 'ok');
+    } catch(e) { L('BD init ERR: '+e, 'err'); }
+  } else { L('BarcodeDetector 없음', 'err'); }
+
+  // 3) ImageCapture
+  if ('ImageCapture' in window) {
+    try {
+      ic = new ImageCapture(stream.getVideoTracks()[0]);
+      L('ImageCapture OK', 'ok');
+    } catch(e) { L('ImageCapture ERR: '+e, 'err'); }
+  } else { L('ImageCapture 없음', 'err'); }
+
+  // 4) 스캔 루프
+  await new Promise(r => setTimeout(r, 500));
+  loop();
+}
+
+async function loop() {
+  if (!active) return;
+  n++;
+
+  if (n === 1 || n % 20 === 0) {
+    L(`#${n} vid=${vid.videoWidth}x${vid.videoHeight} rs=${vid.readyState}`, 'dim');
+  }
+
+  if (vid.readyState < 2 || !vid.videoWidth) {
+    timer = setTimeout(loop, 200); return;
+  }
+
+  // A: IC.grabFrame → BD
+  if (bd && ic) {
+    try {
+      const bmp = await ic.grabFrame();
+      if (n === 1) L(`grabFrame 성공: ${bmp.width}x${bmp.height}`, 'ok');
+      const codes = await bd.detect(bmp);
+      bmp.close();
+      if (codes.length > 0) {
+        L('✅ IC+BD: ' + codes[0].rawValue, 'ok');
+        showResult(codes[0].rawValue); return;
+      }
+    } catch(e) {
+      L('IC+BD ERR: '+String(e), 'err');
+      ic = null;
+    }
+  }
+
+  // B: canvas(원본) → BD
+  if (bd && !ic) {
+    try {
+      const cvs = document.createElement('canvas');
+      cvs.width = vid.videoWidth; cvs.height = vid.videoHeight;
+      cvs.getContext('2d').drawImage(vid, 0, 0);
+      if (n === 1) L(`CVS: ${cvs.width}x${cvs.height}`, 'inf');
+      const codes = await bd.detect(cvs);
+      if (codes.length > 0) {
+        L('✅ CVS+BD: ' + codes[0].rawValue, 'ok');
+        showResult(codes[0].rawValue); return;
+      }
+    } catch(e) { L('CVS+BD ERR: '+String(e), 'err'); }
+  }
+
+  // C: BD 없으면 로그만
+  if (!bd) { L('BD 없음 - 스캔 불가', 'err'); stop(); return; }
+
+  if (active) timer = setTimeout(loop, 200);
+}
+
+function showResult(text) {
+  active = false;
+  L('=== 결과: ' + text + ' ===', 'ok');
+  alert('QR: ' + text);
+}
+
+function stop() {
+  active = false;
+  if (timer) { clearTimeout(timer); timer = null; }
+  if (stream) { stream.getTracks().forEach(t=>t.stop()); stream = null; }
+  try { vid.pause(); vid.srcObject = null; } catch(_) {}
+  bd = null; ic = null;
+  L('중지', 'inf');
+}
+
+window.onload = () => { start(); };
+</script>
+</body>
+</html>

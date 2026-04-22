@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>QR 스캐너 진단 v2</title>
+<style>
+  body { background:#111; color:#fff; font-family:monospace; padding:12px; font-size:12px; margin:0; }
+  video { width:100%; max-width:480px; display:block; margin:8px 0; border:2px solid #555; background:#000; }
+  canvas { width:100%; max-width:480px; display:block; margin:4px 0; border:1px solid #333; }
+  button { padding:10px 14px; margin:4px 2px; background:#3b82f6; color:#fff; border:none; border-radius:8px; font-size:13px; cursor:pointer; }
+  button.red { background:#dc2626; }
+  button.green { background:#16a34a; }
+  .ok { color:#4ade80; } .err { color:#f87171; } .info { color:#facc15; }
+  #log { background:#000; padding:8px; border-radius:6px; margin-top:8px; max-height:350px; overflow-y:auto; font-size:11px; line-height:1.5; }
+  .result { font-size:15px; font-weight:bold; padding:10px; background:#1a2a1a; border-radius:8px; margin:6px 0; word-break:break-all; color:#4ade80; }
+  h3 { margin:4px 0 8px; font-size:15px; }
+</style>
+</head>
+<body>
+<h3>📷 QR 스캐너 진단 v2</h3>
+
+<div>
+  <button onclick="runDiag()">🔍 진단</button>
+  <button class="green" onclick="startScanBD()">📷 BD스캔(video)</button>
+  <button class="green" onclick="startScanBDCanvas()">📷 BD스캔(canvas)</button>
+  <button class="red" onclick="stopAll()">⏹ 중지</button>
+</div>
+
+<video id="v" autoplay muted playsinline webkit-playsinline></video>
+<canvas id="c" style="display:none"></canvas>
+<div id="result" class="result" style="display:none"></div>
+<div id="log"></div>
+
+<script>
+let stream = null, timer = null, bd = null, active = false;
+const INTERVAL = 200;
+
+function L(msg, cls='') {
+  const d = document.getElementById('log');
+  const t = new Date().toLocaleTimeString('ko-KR',{hour12:false});
+  const div = document.createElement('div');
+  div.className = cls;
+  div.textContent = '['+t+'] ' + msg;
+  d.insertBefore(div, d.firstChild);
+}
+
+/* ─── 진단 ─── */
+async function runDiag() {
+  L('=== 진단 시작 ===', 'info');
+  L('navigator.mediaDevices: ' + (!!navigator.mediaDevices), navigator.mediaDevices?'ok':'err');
+  L('getUserMedia: ' + (!!(navigator.mediaDevices?.getUserMedia)), navigator.mediaDevices?.getUserMedia?'ok':'err');
+  L('BarcodeDetector: ' + ('BarcodeDetector' in window), 'BarcodeDetector' in window?'ok':'err');
+  L('ImageCapture: ' + ('ImageCapture' in window), 'ImageCapture' in window?'ok':'info');
+
+  if ('BarcodeDetector' in window) {
+    try {
+      const fmts = await BarcodeDetector.getSupportedFormats();
+      L('qr_code 지원: ' + fmts.includes('qr_code'), fmts.includes('qr_code')?'ok':'err');
+      L('BD formats: ' + fmts.join(', '), 'ok');
+    } catch(e) { L('BD formats ERR: ' + e, 'err'); }
+  }
+
+  L('UA: ' + navigator.userAgent.slice(0,100), 'info');
+
+  try {
+    const cams = await navigator.mediaDevices.enumerateDevices();
+    const vids = cams.filter(d=>d.kind==='videoinput');
+    const names = vids.map(v=>(v.label||v.deviceId.slice(0,8))+' ['+(v.deviceId.slice(0,6)||'?')+']');
+    L('카메라 '+vids.length+'개: '+names.join(' | '), vids.length?'ok':'err');
+  } catch(e) { L('카메라목록 ERR: '+e, 'err'); }
+}
+
+/* ─── 카메라 시작 ─── */
+async function startCam() {
+  stopAll();
+  const v = document.getElementById('v');
+  const constraints = [
+    { video: { facingMode:{exact:'environment'}, width:{ideal:1920,min:1280}, height:{ideal:1080,min:720} }, audio:false },
+    { video: { facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:720} }, audio:false },
+    { video: { facingMode:'environment' }, audio:false },
+    { video: true, audio:false },
+  ];
+  for (const c of constraints) {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia(c);
+      break;
+    } catch(e) {
+      L('제약 실패('+JSON.stringify(c.video?.facingMode||'any')+'): '+e.name, 'err');
+    }
+  }
+  if (!stream) { L('카메라 열기 실패', 'err'); return false; }
+
+  const t = stream.getVideoTracks()[0];
+  const s = t.getSettings();
+  L('카메라: '+t.label.slice(0,50), 'ok');
+  L('해상도: '+s.width+'x'+s.height+' (요청:1920x1080)', s.width>=1280?'ok':'info');
+
+  v.srcObject = stream;
+  v.muted = true;
+  v.setAttribute('playsinline','');
+  v.setAttribute('webkit-playsinline','');
+  try { await v.play(); L('play() OK', 'ok'); } catch(e) { L('play() ERR: '+e, 'err'); return false; }
+
+  // 해상도 로그 (로드 후)
+  await new Promise(r => { if(v.readyState>=2){r();} else { v.addEventListener('loadedmetadata',r,{once:true}); } });
+  L('videoSize: '+v.videoWidth+'x'+v.videoHeight, 'ok');
+  return true;
+}
+
+/* ─── BD 초기화 ─── */
+async function initBD() {
+  if (!('BarcodeDetector' in window)) { L('BarcodeDetector 없음', 'err'); return false; }
+  try {
+    const fmts = await BarcodeDetector.getSupportedFormats();
+    bd = fmts.includes('qr_code') ? new BarcodeDetector({formats:['qr_code']}) : new BarcodeDetector();
+    L('BD 초기화 OK (qr_code='+fmts.includes('qr_code')+')', 'ok');
+    return true;
+  } catch(e) { L('BD init ERR: '+e, 'err'); return false; }
+}
+
+/* ─── BD스캔 (video element 직접) ─── */
+async function startScanBD() {
+  L('--- BD스캔 시작 (video직접) ---', 'info');
+  const ok = await startCam(); if (!ok) return;
+  const bdOk = await initBD(); if (!bdOk) return;
+
+  const v = document.getElementById('v');
+  active = true;
+  let fc = 0, logEvery = 0;
+
+  const scan = async () => {
+    if (!active) return;
+    if (v.readyState < 2 || !v.videoWidth) { timer = setTimeout(scan, INTERVAL); return; }
+    fc++;
+    if (fc === 1 || ++logEvery >= 15) {
+      logEvery = 0;
+      L('BD scan#'+fc+' video='+v.videoWidth+'x'+v.videoHeight, '');
+    }
+    try {
+      const codes = await bd.detect(v);
+      if (codes.length > 0) {
+        L('✅ BD(video) 인식: '+codes[0].rawValue.slice(0,100), 'ok');
+        showResult(codes[0].rawValue);
+        return;
+      }
+    } catch(e) {
+      L('BD detect ERR: '+String(e).slice(0,60), 'err');
+      active = false; return;
+    }
+    if (active) timer = setTimeout(scan, INTERVAL);
+  };
+  timer = setTimeout(scan, 500); // 카메라 준비 대기
+}
+
+/* ─── BD스캔 (canvas 경유) ─── */
+async function startScanBDCanvas() {
+  L('--- BD스캔 시작 (canvas경유) ---', 'info');
+  const ok = await startCam(); if (!ok) return;
+  const bdOk = await initBD(); if (!bdOk) return;
+
+  const v = document.getElementById('v');
+  const c = document.getElementById('c');
+  c.style.display = 'block';
+  const ctx = c.getContext('2d', {willReadFrequently:true});
+  active = true;
+  let fc = 0, logEvery = 0;
+
+  const scan = async () => {
+    if (!active) return;
+    if (v.readyState < 2 || !v.videoWidth) { timer = setTimeout(scan, INTERVAL); return; }
+
+    const vw = v.videoWidth, vh = v.videoHeight;
+    // 중앙 크롭 (90%)
+    const sz = Math.round(Math.min(vw,vh)*0.9);
+    c.width = sz; c.height = sz;
+    ctx.drawImage(v, Math.floor((vw-sz)/2), Math.floor((vh-sz)/2), sz, sz, 0, 0, sz, sz);
+
+    fc++;
+    if (fc === 1 || ++logEvery >= 15) {
+      logEvery = 0;
+      const px = ctx.getImageData(Math.floor(sz/2), Math.floor(sz/2), 1, 1).data;
+      L('BD(cvs)#'+fc+' src='+vw+'x'+vh+' crop='+sz+'x'+sz+' mid=('+px[0]+','+px[1]+','+px[2]+')', '');
+    }
+
+    try {
+      const codes = await bd.detect(c);
+      if (codes.length > 0) {
+        L('✅ BD(canvas) 인식: '+codes[0].rawValue.slice(0,100), 'ok');
+        showResult(codes[0].rawValue);
+        return;
+      }
+    } catch(e) {
+      L('BD(cvs) detect ERR: '+String(e).slice(0,60), 'err');
+      active = false; return;
+    }
+    if (active) timer = setTimeout(scan, INTERVAL);
+  };
+  timer = setTimeout(scan, 500);
+}
+
+function showResult(text) {
+  active = false;
+  const d = document.getElementById('result');
+  d.style.display = 'block';
+  d.textContent = '✅ ' + text;
+}
+
+function stopAll() {
+  active = false;
+  if (timer) { clearTimeout(timer); timer = null; }
+  if (stream) { stream.getTracks().forEach(t=>t.stop()); stream = null; }
+  const v = document.getElementById('v');
+  try { v.pause(); v.srcObject = null; } catch(_) {}
+  const c = document.getElementById('c');
+  c.style.display = 'none';
+  document.getElementById('result').style.display = 'none';
+  bd = null;
+  L('중지', 'info');
+}
+
+window.onload = runDiag;
+</script>
+</body>
+</html>
