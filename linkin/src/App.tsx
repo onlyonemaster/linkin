@@ -111,109 +111,178 @@ function parseDate(val: any): Date {
 }
 
 // ─── PWA Install Banner ────────────────────────────────────────────────────
+// 설치 완료 전까지 매번 표시. 세션 단위 숨김.
+// Android Chrome은 beforeinstallprompt 이벤트가 잡히는 즉시 원탭 설치가 가능.
+// "설치" 버튼을 누르면 시스템 팝업이 뜨고, 승인 시 바탕화면에 앱 아이콘이 자동 추가됨.
+// iOS Safari는 Apple 정책상 자동 설치 불가 - 공유 메뉴를 통한 수동 추가 가이드만 제공.
 const PWAInstallBanner = () => {
-  const [show, setShow]         = useState(false);
-  const [isIOS, setIsIOS]       = useState(false);
-  const [showIOSGuide, setShowIOSGuide] = useState(false);
+  const [show, setShow] = useState(false);
+  const [guide, setGuide] = useState<null | 'ios' | 'android' | 'manual'>(null);
   const [installed, setInstalled] = useState(false);
+  const [hasPrompt, setHasPrompt] = useState(false);
+
+  // 브라우저 / 플랫폼 판별
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+  const isIOS = /iphone|ipad|ipod/i.test(ua) && !(typeof window !== 'undefined' && (window as any).MSStream);
+  const isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(ua);
+  const isAndroid = /android/i.test(ua);
+  const isChromeAndroid = isAndroid && /chrome\//i.test(ua) && !/samsungbrowser|edg\//i.test(ua);
+  const isSamsung = /samsungbrowser/i.test(ua);
+  const isKakao = /kakaotalk/i.test(ua);
+  const isLine = /\bline\//i.test(ua);
+  const isFB = /fb_iab|fban|fbav|instagram/i.test(ua);
+  const isInApp = isKakao || isLine || isFB;
+  const isMobile = isIOS || isAndroid;
 
   useEffect(() => {
-    // Already running as PWA
+    // 이미 PWA로 실행 중이면 숨김
     const standalone =
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as any).standalone === true;
     if (standalone) { setInstalled(true); return; }
 
-    // Detect iOS (Safari only - Chrome iOS doesn't support PWA install)
-    const ua = navigator.userAgent;
-    const ios = /iphone|ipad|ipod/i.test(ua) && !(window as any).MSStream;
-    const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
-    setIsIOS(ios && isSafari);
+    // 세션내 숨김 확인
+    const dismissed = sessionStorage.getItem('pwa-banner-dismissed') === '1';
+    if (dismissed) return;
 
-    // Listen for install event
+    // 설치 완료 이벤트
     const onInstalled = () => { setInstalled(true); setShow(false); };
     window.addEventListener('pwa-installed', onInstalled);
     window.addEventListener('appinstalled', onInstalled);
 
-    // For iOS Safari: always show (no beforeinstallprompt API)
-    if (ios && isSafari) {
-      setShow(true);
+    // 모바일이면 일단 배너 표시 (beforeinstallprompt 없어도 가이드로 대응)
+    if (isMobile) {
+      // 1.2초 뒤 표시 (페이지 로드 직후 너무 시끄럽지 않게)
+      const t = setTimeout(() => setShow(true), 800);
+
+      // Android Chrome/Samsung: beforeinstallprompt 대기
+      const onBip = (e: Event) => {
+        e.preventDefault();
+        (window as any).__pwaInstallPrompt = e;
+        setHasPrompt(true);
+        setShow(true);
+      };
+      const onReady = () => {
+        if ((window as any).__pwaInstallPrompt) {
+          setHasPrompt(true);
+          setShow(true);
+        }
+      };
+      // 초기 체크 (index.html에서 이미 캐치된 경우)
+      if ((window as any).__pwaInstallPrompt) setHasPrompt(true);
+
+      window.addEventListener('beforeinstallprompt', onBip as EventListener);
+      window.addEventListener('pwa-prompt-ready', onReady);
+
       return () => {
+        clearTimeout(t);
+        window.removeEventListener('beforeinstallprompt', onBip as EventListener);
+        window.removeEventListener('pwa-prompt-ready', onReady);
         window.removeEventListener('pwa-installed', onInstalled);
         window.removeEventListener('appinstalled', onInstalled);
       };
     }
 
-    // For Android Chrome: check if prompt is available immediately or wait for it
-    const tryShow = () => {
-      if ((window as any).__pwaInstallPrompt) {
-        setShow(true);
-      }
-    };
-
-    // Check immediately (prompt may already be stored)
-    tryShow();
-
-    // Also listen for future events
-    const onReady = () => { (window as any).__pwaInstallPrompt && setShow(true); };
-    const onBip = (e: Event) => {
-      e.preventDefault();
-      (window as any).__pwaInstallPrompt = e;
-      setShow(true);
-    };
-    window.addEventListener('pwa-prompt-ready', onReady);
-    window.addEventListener('beforeinstallprompt', onBip as EventListener);
-
     return () => {
       window.removeEventListener('pwa-installed', onInstalled);
       window.removeEventListener('appinstalled', onInstalled);
-      window.removeEventListener('pwa-prompt-ready', onReady);
-      window.removeEventListener('beforeinstallprompt', onBip as EventListener);
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const dismiss = () => {
     setShow(false);
-    setShowIOSGuide(false);
+    setGuide(null);
+    // 세션 단위로만 숨김 (새로고침/재방문 시 다시 노출)
+    try { sessionStorage.setItem('pwa-banner-dismissed', '1'); } catch(_) {}
   };
 
   const install = async () => {
-    if (isIOS) { setShowIOSGuide(true); return; }
+    // 카카오/라인/FB 인앱 브라우저면 외부 브라우저 열기 가이드
+    if (isInApp) { setGuide('manual'); return; }
+    // iOS: Safari 가이드
+    if (isIOS) { setGuide(isSafari ? 'ios' : 'manual'); return; }
+    // Android Chrome/Samsung: beforeinstallprompt 있으면 prompt, 없으면 가이드
     const prompt = (window as any).__pwaInstallPrompt;
-    if (!prompt) return;
-    try {
-      prompt.prompt();
-      const { outcome } = await prompt.userChoice;
-      if (outcome === 'accepted') { setShow(false); setInstalled(true); }
-    } catch (_) { /* ignore */ }
-    (window as any).__pwaInstallPrompt = null;
+    if (prompt && prompt.prompt) {
+      try {
+        prompt.prompt();
+        const { outcome } = await prompt.userChoice;
+        if (outcome === 'accepted') { setShow(false); setInstalled(true); }
+      } catch(_) {}
+      (window as any).__pwaInstallPrompt = null;
+      setHasPrompt(false);
+      return;
+    }
+    // 수동 가이드
+    setGuide('android');
   };
 
   if (installed || !show) return null;
 
+  // 브라우저별 가이드 내용
+  const guideData: Record<string, { title: string; subtitle: string; steps: { step: string; emoji: string; title: string; desc: string; }[]; }> = {
+    ios: {
+      title: '홈 화면에 추가하기',
+      subtitle: 'Safari 브라우저에서 진행하세요',
+      steps: [
+        { step: '1', emoji: '⬆️', title: '공유 버튼 탭', desc: '화면 하단 가운데 공유(□↑) 버튼을 누르세요' },
+        { step: '2', emoji: '➕', title: '홈 화면에 추가', desc: '"홈 화면에 추가"를 선택하세요' },
+        { step: '3', emoji: '✅', title: '추가 완료', desc: '오른쪽 상단 "추가"를 눌러 완료하세요' },
+      ],
+    },
+    android: {
+      title: '홈 화면에 추가하기',
+      subtitle: isSamsung ? 'Samsung Internet' : 'Chrome 브라우저',
+      steps: isSamsung ? [
+        { step: '1', emoji: '☰', title: '메뉴 열기', desc: '하단 우측 메뉴(≡)를 누르세요' },
+        { step: '2', emoji: '➕', title: '페이지 추가 → 홈 화면', desc: '"페이지 추가" → "홈 화면"을 선택' },
+        { step: '3', emoji: '✅', title: '추가 완료', desc: '"추가"를 눌러 완료하세요' },
+      ] : [
+        { step: '1', emoji: '⋮', title: '메뉴 열기', desc: '우측 상단 점 세개(⋮) 버튼을 누르세요' },
+        { step: '2', emoji: '📲', title: '앱 설치 / 홈 화면에 추가', desc: '"앱 설치" 또는 "홈 화면에 추가" 선택' },
+        { step: '3', emoji: '✅', title: '추가 완료', desc: '"설치"를 눌러 완료하세요' },
+      ],
+    },
+    manual: {
+      title: '기본 브라우저에서 열어주세요',
+      subtitle: isInApp ? '카카오톡/라인 내 브라우저에서는 설치가 제한됩니다' : '앱 설치',
+      steps: [
+        { step: '1', emoji: '⋮', title: '메뉴 열기', desc: '우측 상단 점 세개(⋮) 버튼을 누르세요' },
+        { step: '2', emoji: '🌐', title: '다른 브라우저에서 열기', desc: '"Chrome / Safari에서 열기" 선택' },
+        { step: '3', emoji: '📲', title: '앱 설치', desc: '열린 브라우저에서 설치 버튼을 누르세요' },
+      ],
+    },
+  };
+
+  const current = guide ? guideData[guide] : null;
+
   return (
     <>
       {/* 배너 */}
-      {!showIOSGuide && (
+      {!guide && (
         <motion.div
           initial={{ y: 120, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 120, opacity: 0 }}
-          className="fixed bottom-24 left-3 right-3 z-[500] max-w-sm mx-auto"
+          className="fixed bottom-4 left-3 right-3 z-[500] max-w-sm mx-auto"
+          style={{ paddingBottom: 'env(safe-area-inset-bottom, 0)' }}
         >
           <div className="bg-white rounded-[1.75rem] shadow-2xl border border-outline-variant/60 p-4 flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shrink-0">
-              <QrCode size={24} className="text-white" />
+            <div className="w-12 h-12 rounded-2xl overflow-hidden shrink-0 shadow-sm ring-1 ring-black/5 bg-white">
+              <img src="/icons/icon-96x96.png" alt="LinkIn" className="w-full h-full object-cover" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-black text-sm text-on-surface leading-tight">앱으로 설치하기</p>
-              <p className="text-[11px] text-on-surface-variant mt-0.5">홈 화면에 추가하면 앱처럼 사용!</p>
+              <p className="font-black text-sm text-on-surface leading-tight">LinkIn 앱으로 설치</p>
+              <p className="text-[11px] text-on-surface-variant mt-0.5">
+                {isInApp ? '카카오톡 외부 브라우저에서 여세요' : hasPrompt ? '버튼 한 번 → 바탕화면에 자동 설치' : isIOS ? '공유 → 홈 화면에 추가 3단계' : '바탕화면에 앱 아이콘 추가하기'}
+              </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <button onClick={install} className="bg-primary text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1">
+              <button onClick={install} className="bg-primary text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1 shadow-md">
                 <Download size={13} /> 설치
               </button>
-              <button onClick={dismiss} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-container-low">
+              <button onClick={dismiss} className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-container-low text-outline">
                 <X size={16} />
               </button>
             </div>
@@ -221,34 +290,31 @@ const PWAInstallBanner = () => {
         </motion.div>
       )}
 
-      {/* iOS 가이드 모달 */}
-      {showIOSGuide && (
+      {/* 가이드 모달 */}
+      {current && (
         <div className="fixed inset-0 z-[600] flex items-end justify-center">
           <div onClick={dismiss} className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
           <motion.div
             initial={{ y: '100%' }} animate={{ y: 0 }}
             className="relative w-full max-w-md bg-white rounded-t-[2.5rem] px-6 pt-6 pb-10 space-y-5 shadow-2xl"
+            style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0) + 2.5rem)' }}
           >
             <div className="w-10 h-1 bg-outline-variant rounded-full mx-auto" />
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center">
-                <QrCode size={24} className="text-white" />
+              <div className="w-12 h-12 rounded-2xl overflow-hidden ring-1 ring-black/5 bg-white">
+                <img src="/icons/icon-96x96.png" alt="LinkIn" className="w-full h-full object-cover" />
               </div>
-              <div>
-                <h3 className="text-base font-black">홈 화면에 추가하기</h3>
-                <p className="text-xs text-on-surface-variant">Safari 브라우저에서 진행하세요</p>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-base font-black">{current.title}</h3>
+                <p className="text-xs text-on-surface-variant truncate">{current.subtitle}</p>
               </div>
-              <button onClick={dismiss} className="ml-auto p-2 rounded-full text-outline"><X size={20} /></button>
+              <button onClick={dismiss} className="p-2 rounded-full text-outline"><X size={20} /></button>
             </div>
             <div className="space-y-3">
-              {[
-                { step: '1', emoji: '⬆️', title: '공유 버튼 탭', desc: '화면 하단 가운데 공유(□↑) 버튼을 누르세요' },
-                { step: '2', emoji: '➕', title: '홈 화면에 추가', desc: '"홈 화면에 추가"를 선택하세요' },
-                { step: '3', emoji: '✅', title: '추가 완료', desc: '오른쪽 상단 "추가"를 눌러 완료하세요' },
-              ].map((item) => (
+              {current.steps.map((item) => (
                 <div key={item.step} className="flex items-start gap-3 bg-surface-container-low rounded-2xl p-4">
                   <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-black text-sm shrink-0">{item.step}</div>
-                  <div>
+                  <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="text-lg">{item.emoji}</span>
                       <p className="font-bold text-sm">{item.title}</p>
@@ -293,14 +359,20 @@ const BottomNav = ({ currentView, setView, isAdmin }: { currentView: View; setVi
 );
 
 // ─── LoginScreen ───────────────────────────────────────────────────────────
-const LoginScreen = () => {
+const LoginScreen = ({ sponsorUid = '' }: { sponsorUid?: string }) => {
   const { setUser } = useAuth();
   const [error, setError] = useState<string | null>(null);
-  const [isSignUp, setIsSignUp] = useState(false);
-  const [email, setEmail] = useState('');
+  const [isSignUp, setIsSignUp] = useState(!!sponsorUid);
+  // 공통
   const [password, setPassword] = useState('');
-  const [displayName, setDisplayName] = useState('');
   const [loading, setLoading] = useState(false);
+  // 로그인용: 아이디 (이메일도 허용)
+  const [loginId, setLoginId] = useState('');
+  // 회원가입용: 5필드
+  const [displayName, setDisplayName] = useState('');
+  const [username, setUsername] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
 
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -309,9 +381,17 @@ const LoginScreen = () => {
     try {
       let data;
       if (isSignUp) {
-        data = await apiRequest('POST', '/auth/register', { email, password, displayName });
+        data = await apiRequest('POST', '/auth/register', {
+          displayName: displayName.trim(),
+          username: username.trim().toLowerCase(),
+          phone: phone.replace(/[^0-9+]/g, ''),
+          email: email.trim(),
+          password,
+          sponsorUid: sponsorUid || undefined,
+        });
       } else {
-        data = await apiRequest('POST', '/auth/login', { email, password });
+        // 아이디(username) 또는 이메일 둘 다 허용
+        data = await apiRequest('POST', '/auth/login', { username: loginId.trim(), password });
       }
       setToken(data.token);
       setUser(data.user);
@@ -325,8 +405,8 @@ const LoginScreen = () => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-surface space-y-8">
       <div className="flex flex-col items-center space-y-4">
-        <div className="w-20 h-20 bg-primary rounded-3xl flex items-center justify-center shadow-xl">
-          <QrCode size={40} className="text-white" />
+        <div className="w-20 h-20 rounded-3xl overflow-hidden shadow-xl ring-1 ring-black/5 bg-white">
+          <img src="/icons/icon-192x192.png" alt="LinkIn" className="w-full h-full object-cover" />
         </div>
         <div className="text-center space-y-1">
           <h1 className="text-2xl font-extrabold tracking-tight text-primary">LinkIn</h1>
@@ -335,44 +415,109 @@ const LoginScreen = () => {
       </div>
 
       <div className="w-full max-w-sm bg-white p-8 rounded-[2rem] shadow-sm border border-outline-variant space-y-6">
+        {sponsorUid && (
+          <div className="p-3 rounded-2xl bg-primary/5 border border-primary/20 text-center">
+            <p className="text-[11px] font-bold text-primary">🎁 공유 링크로 가입 중</p>
+            <p className="text-[10px] text-on-surface-variant mt-1">가입하면 초대자의 쇼핑 보관함을 그대로 이용할 수 있어요</p>
+          </div>
+        )}
         <h2 className="text-xl font-bold text-center">{isSignUp ? '회원가입' : '로그인'}</h2>
 
         <form onSubmit={handleEmailAuth} className="space-y-4">
-          {isSignUp && (
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold text-outline ml-1">이름</label>
-              <input
-                type="text"
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                placeholder="홍길동"
-                required
-                className="w-full bg-surface-container-low border-none rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20"
-              />
-            </div>
+          {isSignUp ? (
+            <>
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-outline ml-1">이름</label>
+                <input
+                  type="text"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  placeholder="홍길동"
+                  required
+                  maxLength={30}
+                  className="w-full bg-surface-container-low border-none rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-outline ml-1">아이디 <span className="text-outline font-normal">(영문 소문자/숫자/_, 3~30자)</span></label>
+                <input
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))}
+                  placeholder="honggildong"
+                  required
+                  minLength={3}
+                  maxLength={30}
+                  autoComplete="username"
+                  className="w-full bg-surface-container-low border-none rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-outline ml-1">전화번호</label>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="010-1234-5678"
+                  required
+                  autoComplete="tel"
+                  className="w-full bg-surface-container-low border-none rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-outline ml-1">이메일</label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="example@email.com"
+                  required
+                  autoComplete="email"
+                  className="w-full bg-surface-container-low border-none rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-outline ml-1">비밀번호 <span className="text-outline font-normal">(6자 이상)</span></label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  required
+                  minLength={6}
+                  autoComplete="new-password"
+                  className="w-full bg-surface-container-low border-none rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-outline ml-1">아이디 <span className="text-outline font-normal">(이메일도 가능)</span></label>
+                <input
+                  type="text"
+                  value={loginId}
+                  onChange={(e) => setLoginId(e.target.value)}
+                  placeholder="honggildong"
+                  required
+                  autoComplete="username"
+                  className="w-full bg-surface-container-low border-none rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-outline ml-1">비밀번호</label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  required
+                  autoComplete="current-password"
+                  className="w-full bg-surface-container-low border-none rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+            </>
           )}
-          <div className="space-y-1">
-            <label className="text-[10px] font-bold text-outline ml-1">이메일</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="example@email.com"
-              required
-              className="w-full bg-surface-container-low border-none rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20"
-            />
-          </div>
-          <div className="space-y-1">
-            <label className="text-[10px] font-bold text-outline ml-1">비밀번호</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-              className="w-full bg-surface-container-low border-none rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20"
-            />
-          </div>
 
           {error && <p className="text-[10px] text-red-500 font-bold text-center">{error}</p>}
 
@@ -393,6 +538,135 @@ const LoginScreen = () => {
         </p>
       </div>
     </div>
+  );
+};
+
+// ─── PublicShopScreen ─────────────────────────────────────────────────────
+const PublicShopScreen = ({ uid }: { uid: string }) => {
+  const [data, setData] = useState<any | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch(`/api/public/shop/${uid}`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error((await r.json().catch(()=>({}))).error || '쇼핑 페이지를 찾을 수 없습니다.');
+        return r.json();
+      })
+      .then(setData)
+      .catch((e) => setErr(e.message))
+      .finally(() => setLoading(false));
+  }, [uid]);
+
+  const goLogin = (signup: boolean) => {
+    const url = `${window.location.origin}/?ref=${encodeURIComponent(uid)}${signup ? '&signup=1' : ''}`;
+    window.location.href = url;
+  };
+
+  if (loading) return (
+    <div className="min-h-screen flex items-center justify-center">
+      <Loader2 className="animate-spin text-primary" />
+    </div>
+  );
+
+  if (err || !data) return (
+    <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center space-y-4">
+      <ShoppingBag size={64} className="text-outline/20" />
+      <h2 className="text-xl font-black">쇼핑 페이지를 찾을 수 없습니다</h2>
+      <p className="text-sm text-on-surface-variant">{err || '링크가 잘못되었거나 삭제된 페이지입니다.'}</p>
+      <button onClick={() => (window.location.href = '/')} className="text-primary font-bold">홈으로 가기</button>
+    </div>
+  );
+
+  const { owner, settings, products: list } = data;
+  const featured = list.filter((p: any) => p.displayType === 'featured');
+  const htmls = list.filter((p: any) => p.displayType === 'html');
+
+  return (
+    <>
+    <PWAInstallBanner />
+    <div className="pb-32 bg-[#C1D6CC]/30 min-h-screen">
+      <header className="fixed top-0 w-full bg-[#007B83] z-50 px-6 py-4 text-white shadow-md flex justify-between items-center">
+        <h1 className="text-xl font-extrabold tracking-tight flex items-center gap-2">
+          <ShoppingBag size={24} /> {settings.shopName || '쇼핑'}
+        </h1>
+        <div className="flex gap-2">
+          <button onClick={() => goLogin(true)} className="bg-white text-[#007B83] px-3 py-1.5 rounded-full text-xs font-bold shadow-sm">회원가입</button>
+          <button onClick={() => goLogin(false)} className="bg-white/20 text-white px-3 py-1.5 rounded-full text-xs font-bold border border-white/30">로그인</button>
+        </div>
+      </header>
+
+      <main className="pt-24 px-6 max-w-2xl mx-auto space-y-6">
+        <div className="bg-white rounded-3xl p-5 shadow-sm border border-outline-variant flex items-center gap-4">
+          <div className="w-16 h-16 rounded-2xl bg-primary/10 overflow-hidden flex items-center justify-center">
+            {settings.shopIcon ? (
+              <img src={settings.shopIcon} alt="icon" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+            ) : (
+              <ShoppingBag size={32} className="text-primary" />
+            )}
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="font-black text-lg truncate">{settings.shopName || '나의 쇼핑 보관함'}</p>
+            <p className="text-xs text-on-surface-variant mt-1 break-words line-clamp-2">{settings.shopNotice || '제가 찜한 상품들을 구경해보세요!'}</p>
+            <p className="text-[10px] text-outline mt-2">by {owner.displayName || '익명'}</p>
+          </div>
+        </div>
+
+        <div className="bg-gradient-to-br from-orange-400 to-orange-500 text-white rounded-3xl p-5 shadow-md space-y-3">
+          <p className="text-sm font-bold">🎁 지금 가입하면 이 쇼핑 보관함을 그대로 이용할 수 있어요</p>
+          <p className="text-[11px] opacity-90">무료 회원도 초대자의 상품 리스트를 계속 볼 수 있습니다. 직접 관리하고 싶으면 요금제를 구독하세요.</p>
+          <button onClick={() => goLogin(true)} className="w-full bg-white text-orange-600 py-3 rounded-2xl font-bold text-sm shadow-sm">무료 회원가입</button>
+        </div>
+
+        {htmls.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest">추천</p>
+            <div className="flex gap-3 overflow-x-auto pb-2 -mx-6 px-6">
+              {htmls.map((product: any) => (
+                <div key={product.id} className="shrink-0 bg-white rounded-2xl overflow-hidden shadow-sm" dangerouslySetInnerHTML={{ __html: product.htmlCode || '' }} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {featured.length > 0 ? (
+          <div className="space-y-3">
+            <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest">찜한 상품 ({featured.length})</p>
+            <div className="grid grid-cols-2 gap-3">
+              {featured.map((product: any) => (
+                <a key={product.id} href={product.url} target="_blank" rel="noopener noreferrer" className="bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant active:scale-[0.98] transition-transform">
+                  <div className="aspect-square bg-surface-container-low overflow-hidden">
+                    {product.image ? (
+                      <img src={product.image} alt={product.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-outline"><ShoppingBag size={40} /></div>
+                    )}
+                  </div>
+                  <div className="p-3 space-y-1">
+                    <p className="text-xs font-bold line-clamp-2 min-h-[32px]">{product.title}</p>
+                    <p className="text-sm font-black text-primary">{product.price}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : htmls.length === 0 && (
+          <div className="py-16 text-center space-y-3">
+            <ShoppingBag size={48} className="text-outline/30 mx-auto" />
+            <p className="text-sm text-on-surface-variant">아직 등록된 상품이 없어요.</p>
+          </div>
+        )}
+
+        <div className="bg-white rounded-3xl p-5 shadow-sm border border-outline-variant space-y-3 text-center">
+          <p className="text-sm font-bold">LinkIn에서 나만의 쇼핑 보관함을 만들어보세요</p>
+          <div className="grid grid-cols-2 gap-3">
+            <button onClick={() => goLogin(true)} className="bg-primary text-white py-3 rounded-2xl font-bold text-sm shadow-md">회원가입</button>
+            <button onClick={() => goLogin(false)} className="bg-surface-container-low py-3 rounded-2xl font-bold text-sm border border-outline-variant">로그인</button>
+          </div>
+        </div>
+      </main>
+    </div>
+    </>
   );
 };
 
@@ -601,10 +875,13 @@ export default function App() {
 
   const params = new URLSearchParams(window.location.search);
   const publicUid = params.get('uid');
+  const refUid = params.get('ref') || '';
   const isPublicPortfolio = params.get('view') === 'portfolio' && publicUid;
+  const isPublicShop = params.get('view') === 'public-shop' && publicUid;
   if (isPublicPortfolio) return <PublicPortfolioScreen uid={publicUid} />;
+  if (isPublicShop) return <PublicShopScreen uid={publicUid} />;
 
-  if (!user) return <LoginScreen />;
+  if (!user) return (<><PWAInstallBanner /><LoginScreen sponsorUid={refUid} /></>);
 
   const isAdmin = role === 'admin';
 
@@ -905,268 +1182,542 @@ function generateVCard(vcard: { name: string; phone: string; email: string; org:
 const ScanScreen = ({ onBack, onSaved }: {
   onBack: () => void; viewKey?: string; onSaved: () => void;
 }) => {
-  const [phase,   setPhase]   = useState<'idle'|'loading'|'scanning'|'error'|'result'>('idle');
-  const [result,  setResult]  = useState<string|null>(null);
-  const [camErr,  setCamErr]  = useState<string|null>(null);
-  const [saving,  setSaving]  = useState(false);
-  const [dbg,     setDbg]     = useState<string[]>([]);
-  const [showLog, setShowLog] = useState(false);
+  const [phase,      setPhase]      = useState<'idle'|'loading'|'scanning'|'error'|'result'>('idle');
+  const [result,     setResult]     = useState<string|null>(null);
+  const [camErr,     setCamErr]     = useState<string|null>(null);
+  const [saving,     setSaving]     = useState(false);
+  const [saveMsg,    setSaveMsg]    = useState<string|null>(null);
+  const [dbg,        setDbg]        = useState<string[]>([]);
+  const [showLog,    setShowLog]    = useState(false);
+  const [facingMode, setFacingMode] = useState<'environment'|'user'>('environment');
+  const [scanCount,  setScanCount]  = useState(0);
 
   const videoRef   = useRef<HTMLVideoElement>(null);
-  const readerRef  = useRef<any>(null);
+  const canvasRef  = useRef<HTMLCanvasElement>(null);
+  const streamRef  = useRef<MediaStream|null>(null);
+  const rafRef     = useRef<number>(0);
   const activeRef  = useRef(false);
   const tokenRef   = useRef(0);
+  const qrScannerRef = useRef<any>(null);  // qr-scanner instance
 
   const log = (msg: string) => {
     console.log('[QR]', msg);
-    setDbg(prev => [`${new Date().toISOString().slice(11,19)} ${msg}`, ...prev].slice(0, 60));
+    setDbg(prev => [`${new Date().toISOString().slice(11,19)} ${msg}`, ...prev].slice(0, 80));
   };
 
   const stopAll = useCallback(() => {
     activeRef.current = false;
-    tokenRef.current = -1;
-    try { readerRef.current?.reset?.(); } catch(_) {}
-    readerRef.current = null;
-    const v = videoRef.current;
-    if (v) {
-      try {
-        if (v.srcObject) {
-          (v.srcObject as MediaStream).getTracks().forEach(t => t.stop());
-        }
-        v.srcObject = null;
-        v.pause();
-      } catch(_) {}
+    tokenRef.current  = -1;
+    cancelAnimationFrame(rafRef.current);
+    // qr-scanner 인스턴스 정지
+    if (qrScannerRef.current) {
+      try { qrScannerRef.current.stop(); qrScannerRef.current.destroy(); } catch(_) {}
+      qrScannerRef.current = null;
     }
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(t => t.stop());
+      streamRef.current = null;
+    }
+    const v = videoRef.current;
+    if (v) { try { v.srcObject = null; v.pause(); } catch(_) {} }
   }, []);
 
   const handleResult = useCallback((text: string) => {
     stopAll();
     setResult(text);
     setPhase('result');
-    if (text.startsWith('http://') || text.startsWith('https://')) {
-      try { window.open(text, '_blank', 'noopener,noreferrer'); } catch(_) {}
-    }
+    setScanCount(c => c + 1);
   }, [stopAll]);
 
   const startScanner = useCallback(async (face: 'environment'|'user' = 'environment') => {
     stopAll();
+    setFacingMode(face);
     const myToken = Date.now();
     tokenRef.current = myToken;
     activeRef.current = true;
-    setPhase('loading'); setCamErr(null); setResult(null); setDbg([]);
+    setPhase('loading');
+    setCamErr(null);
+    setResult(null);
+    setDbg([]);
     log(`카메라 시작 (${face})`);
 
+    // ── 1. 카메라 획득 ─────────────────────────────────────────────────────
+    let stream: MediaStream;
     try {
-      // ZXing 동적 로드
-      const { BrowserQRCodeReader, IScannerControls } = await import('@zxing/browser');
-      if (tokenRef.current !== myToken) return;
-      log('ZXing 엔진 로드 완료');
-
-      // 사용 가능한 카메라 목록
-      const devices = await BrowserQRCodeReader.listVideoInputDevices();
-      log(`카메라 ${devices.length}개 감지`);
-
-      // 원하는 방향의 카메라 선택
-      let deviceId: string | undefined;
-      const preferred = devices.find(d =>
-        face === 'environment'
-          ? /back|rear|environment|후면/i.test(d.label)
-          : /front|user|전면/i.test(d.label)
-      );
-      deviceId = preferred?.deviceId ?? devices[devices.length > 1 ? (face === 'environment' ? devices.length - 1 : 0) : 0]?.deviceId;
-      if (deviceId) log(`선택: ${devices.find(d=>d.deviceId===deviceId)?.label?.slice(0,30)}`);
-
-      const reader = new BrowserQRCodeReader(undefined, {
-        delayBetweenScanAttempts: 100,
-        delayBetweenScanSuccess: 500,
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: face }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false,
       });
-      readerRef.current = reader;
-      if (tokenRef.current !== myToken) return;
-
-      const vid = videoRef.current!;
-      setPhase('scanning');
-      log('스캔 시작 - ZXing (흐린 이미지 대응)');
-
-      // ZXing으로 연속 스캔
-      const controls = await reader.decodeFromVideoDevice(
-        deviceId,
-        vid,
-        (result, err, controls) => {
-          if (!activeRef.current || tokenRef.current !== myToken) {
-            controls?.stop();
-            return;
-          }
-          if (result) {
-            const text = result.getText();
-            log('✅ ZXing: ' + text.slice(0, 80));
-            handleResult(text);
-          }
-          // err는 "NotFoundException" (미인식)이 정상 - 무시
-        }
-      );
-
-      // 카메라 정보 로그
-      setTimeout(() => {
-        if (!activeRef.current) return;
-        const v = videoRef.current;
-        if (v) log(`해상도: ${v.videoWidth}x${v.videoHeight} / 크기: ${v.clientWidth}x${v.clientHeight}`);
-      }, 1000);
-
     } catch(e: any) {
       if (tokenRef.current !== myToken) return;
-      const msg = String(e?.message ?? e).slice(0, 80);
-      log('❌ 오류: ' + msg);
-      if (msg.includes('Permission') || msg.includes('NotAllowed')) {
+      const name = String(e?.name ?? '');
+      const msg  = String(e?.message ?? e).slice(0, 60);
+      log('❌ 카메라 오류: ' + name + ' ' + msg);
+      if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
         setCamErr('카메라 권한을 허용해 주세요');
+      } else if (name === 'NotFoundError') {
+        setCamErr('카메라를 찾을 수 없습니다');
+      } else if (name === 'NotReadableError') {
+        setCamErr('카메라가 다른 앱에서 사용 중입니다');
       } else {
-        setCamErr('카메라 오류: ' + msg.slice(0, 40));
+        setCamErr('카메라 오류: ' + (name || msg).slice(0, 40));
       }
       setPhase('error');
+      return;
+    }
+    if (tokenRef.current !== myToken) { stream.getTracks().forEach(t => t.stop()); return; }
+
+    streamRef.current = stream;
+    const vid = videoRef.current!;
+    vid.srcObject = stream;
+    vid.setAttribute('playsinline', 'true');
+    vid.setAttribute('webkit-playsinline', 'true');
+    vid.muted = true;
+    try { await vid.play(); } catch(e: any) { log('video.play 오류: ' + String(e).slice(0,40)); }
+
+    // 비디오 준비 대기
+    await new Promise<void>(resolve => {
+      if (vid.readyState >= 2) { resolve(); return; }
+      const onReady = () => { vid.removeEventListener('loadeddata', onReady); resolve(); };
+      vid.addEventListener('loadeddata', onReady);
+      setTimeout(resolve, 3000);
+    });
+    if (tokenRef.current !== myToken) return;
+
+    const track = stream.getVideoTracks()[0];
+    const settings = track?.getSettings?.() ?? {};
+    log(`카메라 연결: ${settings.width??'?'}x${settings.height??'?'}`);
+    setPhase('scanning');
+
+    // ── 2. BarcodeDetector (네이티브 – Chrome Android 등) ──────────────────
+    const BD = (window as any).BarcodeDetector;
+    if (typeof BD !== 'undefined') {
+      try {
+        const formats = await BD.getSupportedFormats?.() ?? ['qr_code'];
+        if (formats.includes('qr_code')) {
+          log('✅ BarcodeDetector 사용');
+          const detector = new BD({ formats: ['qr_code'] });
+          const bdLoop = async () => {
+            if (!activeRef.current || tokenRef.current !== myToken) return;
+            if (vid.readyState >= 2 && vid.videoWidth > 0) {
+              try {
+                const codes: any[] = await detector.detect(vid);
+                if (codes.length > 0 && codes[0].rawValue) {
+                  log('✅ BarcodeDetector 감지: ' + codes[0].rawValue.slice(0,60));
+                  handleResult(codes[0].rawValue);
+                  return;
+                }
+              } catch(e: any) {
+                // 감지 실패는 무시하고 계속
+              }
+            }
+            rafRef.current = requestAnimationFrame(bdLoop);
+          };
+          rafRef.current = requestAnimationFrame(bdLoop);
+          return;
+        }
+      } catch(e) {
+        log('BarcodeDetector 초기화 실패: ' + String(e).slice(0,40));
+      }
+    }
+
+    // ── 3. jsQR (Canvas 기반) ────────────────────────────────────────────────
+    let jsQRFn: ((data: Uint8ClampedArray, width: number, height: number, opts?: any) => any) | null = null;
+    try {
+      const mod: any = await import('jsqr');
+      jsQRFn = mod.default ?? mod;
+      if (typeof jsQRFn !== 'function') jsQRFn = null;
+      if (jsQRFn) log('✅ jsQR 로드 완료');
+      else log('⚠️ jsQR export 형식 오류');
+    } catch(e) {
+      log('jsQR 로드 실패: ' + String(e).slice(0,40));
+    }
+
+    if (jsQRFn) {
+      if (tokenRef.current !== myToken) return;
+      const cvs = document.createElement('canvas');
+      canvasRef.current = cvs;
+      log('jsQR 루프 시작');
+      const loop = () => {
+        if (!activeRef.current || tokenRef.current !== myToken) return;
+        try {
+          if (vid.readyState >= 2 && vid.videoWidth > 0 && vid.videoHeight > 0) {
+            const vw = vid.videoWidth, vh = vid.videoHeight;
+            const side = Math.floor(Math.min(vw, vh) * 0.85);
+            const sx = Math.floor((vw - side) / 2), sy = Math.floor((vh - side) / 2);
+            const dw = Math.min(side, 640), dh = dw;
+            cvs.width = dw; cvs.height = dh;
+            const ctx = cvs.getContext('2d', { willReadFrequently: true });
+            if (ctx && jsQRFn) {
+              ctx.drawImage(vid, sx, sy, side, side, 0, 0, dw, dh);
+              const imgData = ctx.getImageData(0, 0, dw, dh);
+              const code = jsQRFn(imgData.data, dw, dh, { inversionAttempts: 'attemptBoth' });
+              if (code?.data) {
+                log('✅ jsQR 감지: ' + code.data.slice(0,60));
+                handleResult(code.data);
+                return;
+              }
+            }
+          }
+        } catch(e: any) {
+          log('jsQR 루프 오류: ' + String(e).slice(0,30));
+        }
+        rafRef.current = requestAnimationFrame(loop);
+      };
+      rafRef.current = requestAnimationFrame(loop);
+      return;
+    }
+
+    // ── 4. qr-scanner (최후 fallback) ────────────────────────────────────────
+    try {
+      log('qr-scanner fallback 시도');
+      const QS = (await import('qr-scanner')).default;
+      const scanner = new QS(vid, res => {
+        if (!activeRef.current || tokenRef.current !== myToken) return;
+        const text = typeof res === 'string' ? res : (res as any)?.data ?? String(res);
+        log('✅ qr-scanner 감지: ' + text.slice(0,60));
+        handleResult(text);
+      }, {
+        preferredCamera: face,
+        highlightScanRegion: false,
+        returnDetailedScanResult: true,
+      });
+      qrScannerRef.current = scanner;
+      await scanner.start();
+      log('✅ qr-scanner 시작 완료');
+      return;
+    } catch(e2) {
+      log('qr-scanner 실패: ' + String(e2).slice(0,40));
+      setCamErr('QR 엔진을 로드할 수 없습니다');
+      setPhase('error');
+      return;
     }
   }, [stopAll, handleResult]);
 
   const scanFile = async (file: File) => {
+    stopAll();
     setPhase('loading'); setCamErr(null); setResult(null); setDbg([]);
     log('이미지 파일 스캔 중...');
+
+    // jsQR로 시도
+    try {
+      const mod: any = await import('jsqr');
+      const jsQRFn = mod.default ?? mod;
+      if (typeof jsQRFn === 'function') {
+        const bmp = await createImageBitmap(file);
+        const cvs = document.createElement('canvas');
+        cvs.width = bmp.width; cvs.height = bmp.height;
+        const ctx = cvs.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(bmp, 0, 0);
+          const img = ctx.getImageData(0, 0, cvs.width, cvs.height);
+          const code = jsQRFn(img.data, img.width, img.height, { inversionAttempts: 'attemptBoth' });
+          if (code?.data) { log('✅ jsQR 파일: ' + code.data.slice(0,60)); handleResult(code.data); return; }
+        }
+      }
+    } catch(e) { log('jsQR 파일 실패: ' + String(e).slice(0,40)); }
+
+    // qr-scanner로 시도
+    try {
+      const QS = (await import('qr-scanner')).default;
+      const res = await QS.scanImage(file, { returnDetailedScanResult: true });
+      const text = typeof res === 'string' ? res : (res as any)?.data ?? String(res);
+      log('✅ qr-scanner 파일: ' + text.slice(0,60)); handleResult(text); return;
+    } catch(e) { log('qr-scanner 파일 실패: ' + String(e).slice(0,40)); }
+
+    // ZXing으로 시도
     try {
       const { BrowserQRCodeReader } = await import('@zxing/browser');
       const reader = new BrowserQRCodeReader();
       const url = URL.createObjectURL(file);
-      const res = await reader.decodeFromImageUrl(url);
-      URL.revokeObjectURL(url);
-      const text = res.getText();
-      log('✅ ZXing 파일: ' + text.slice(0, 80));
-      handleResult(text);
-    } catch(_) {
-      // fallback: qr-scanner
-      try {
-        const QS = (await import('qr-scanner')).default;
-        const res = await QS.scanImage(file, { returnDetailedScanResult: true });
-        const text = typeof res === 'string' ? res : (res as any)?.data ?? String(res);
-        log('✅ QS 파일: ' + text.slice(0, 80));
-        handleResult(text);
-      } catch(_2) {
-        log('❌ QR코드를 찾지 못했습니다');
-        setCamErr('QR코드를 찾지 못했습니다'); setPhase('error');
-      }
-    }
+      try { const res = await reader.decodeFromImageUrl(url); log('✅ ZXing 파일'); handleResult(res.getText()); }
+      finally { URL.revokeObjectURL(url); }
+      return;
+    } catch(e) { log('ZXing 파일 실패: ' + String(e).slice(0,40)); }
+
+    log('❌ QR코드를 찾지 못했습니다');
+    setCamErr('QR코드를 찾지 못했습니다'); setPhase('error');
   };
 
   const save = async () => {
     if (!result) return;
     setSaving(true);
     try {
-      await apiRequest('POST', '/qrs', { title: result.slice(0,40), type: 'url', description: result });
-      onSaved();
-    } catch(e: any) { alert('저장 실패: '+(e?.message??e)); }
-    finally { setSaving(false); }
+      const isUrl = /^https?:\/\//i.test(result);
+      await apiRequest('POST', '/qrs', {
+        type: isUrl ? 'url' : 'text', title: result.slice(0,40),
+        content: result, description: result, category: 'general', tags: [], image: '',
+      });
+      setSaveMsg('저장되었습니다'); setTimeout(() => setSaveMsg(null), 2000); onSaved();
+    } catch(e: any) {
+      setSaveMsg('저장 실패: ' + String(e?.message??e).slice(0,40));
+      setTimeout(() => setSaveMsg(null), 2500);
+    } finally { setSaving(false); }
   };
 
   useEffect(() => { startScanner('environment'); return stopAll; }, []);
 
-  const logColor = (l: string) =>
-    l.includes('✅') ? '#4ade80'
-    : l.includes('❌') || l.includes('오류') ? '#f87171'
-    : l.includes('ZXing') || l.includes('해상도') ? '#93c5fd'
-    : l.includes('카메라') ? '#a5b4fc'
-    : '#9ca3af';
 
   return (
-    <div style={{
-      position:'fixed', top:0, left:0, right:0, bottom:'84px',
-      display:'flex', flexDirection:'column', background:'#000', zIndex:40,
-    }}>
-      {/* 카메라 뷰 */}
-      <div style={{position:'relative', flex:'1 1 0', overflow:'hidden', minHeight:'100px'}}>
-        <video ref={videoRef}
-          style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',objectFit:'cover',display:'block',background:'#111'}}
-          muted playsInline autoPlay />
+    <motion.div
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      style={{ position:'fixed', top:0, left:0, right:0, bottom:'84px', display:'flex', flexDirection:'column', background:'#0a0f1a', zIndex:40, fontFamily:'Manrope, sans-serif' }}
+    >
+      {/* ── 헤더 ── */}
+      <div style={{
+        position:'absolute', top:0, left:0, right:0, zIndex:20,
+        padding:'16px 20px 12px',
+        background:'linear-gradient(to bottom, rgba(0,96,103,0.95) 0%, rgba(0,96,103,0.0) 100%)',
+        display:'flex', alignItems:'center', justifyContent:'space-between',
+      }}>
+        <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
+          <div style={{ width:38, height:38, borderRadius:14, background:'rgba(255,255,255,0.15)', display:'flex', alignItems:'center', justifyContent:'center', backdropFilter:'blur(10px)' }}>
+            <Scan size={20} color="#fff" />
+          </div>
+          <div>
+            <p style={{ color:'#fff', fontSize:16, fontWeight:800, margin:0, letterSpacing:'-0.3px' }}>QR 스캔</p>
+            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:11, margin:0, fontWeight:500 }}>
+              {phase === 'scanning' ? '코드를 박스 안에 맞춰주세요' : phase === 'loading' ? '카메라 준비 중...' : phase === 'result' ? '스캔 완료!' : phase === 'error' ? '오류 발생' : '준비'}
+            </p>
+          </div>
+        </div>
+        <div style={{ display:'flex', gap:8 }}>
+          <button
+            onClick={() => setShowLog(v => !v)}
+            style={{ width:36, height:36, borderRadius:12, background:'rgba(255,255,255,0.12)', border:'none', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', backdropFilter:'blur(10px)' }}
+          >
+            <span style={{ fontSize:14 }}>{dbg.some(l => l.includes('❌')) ? '⚠️' : '📋'}</span>
+          </button>
+        </div>
+      </div>
 
-        {phase==='scanning' && (
-          <div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',width:'72%',paddingTop:'72%',pointerEvents:'none'}}>
-            <div style={{position:'absolute',inset:0}}>
-              {([
-                {top:0,left:0,borderTop:'3px solid #6366f1',borderLeft:'3px solid #6366f1'},
-                {top:0,right:0,borderTop:'3px solid #6366f1',borderRight:'3px solid #6366f1'},
-                {bottom:0,left:0,borderBottom:'3px solid #6366f1',borderLeft:'3px solid #6366f1'},
-                {bottom:0,right:0,borderBottom:'3px solid #6366f1',borderRight:'3px solid #6366f1'},
-              ] as React.CSSProperties[]).map((s,i)=>(
-                <div key={i} style={{position:'absolute',width:'28px',height:'28px',...s}}/>
+      {/* ── 카메라 뷰 ── */}
+      <div style={{ position:'relative', flex:'1 1 0', overflow:'hidden' }}>
+        <video ref={videoRef}
+          style={{ position:'absolute', top:0, left:0, width:'100%', height:'100%', objectFit:'cover', background:'#0a0f1a' }}
+          muted playsInline autoPlay
+        />
+        <canvas ref={canvasRef} style={{ display:'none' }} />
+
+        {/* 스캔 가이드 박스 */}
+        {phase === 'scanning' && (
+          <div style={{ position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center', paddingBottom:'60px' }}>
+            {/* 어두운 오버레이 (박스 외부) */}
+            <div style={{ position:'absolute', inset:0 }}>
+              <div style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.5)' }} />
+            </div>
+            {/* 스캔 박스 */}
+            <div style={{ position:'relative', width:'72vw', maxWidth:280, aspectRatio:'1', zIndex:2 }}>
+              {/* 박스 외부 어둡게 */}
+              <div style={{
+                position:'absolute',
+                inset:0,
+                boxShadow:'0 0 0 200vw rgba(0,0,0,0.5)',
+                borderRadius:20,
+              }} />
+              {/* 모서리 장식 */}
+              {[
+                { top:0, left:0,     borderTop:'3px solid #00c4ce', borderLeft:'3px solid #00c4ce',   borderTopLeftRadius:16 },
+                { top:0, right:0,    borderTop:'3px solid #00c4ce', borderRight:'3px solid #00c4ce',  borderTopRightRadius:16 },
+                { bottom:0, left:0,  borderBottom:'3px solid #00c4ce', borderLeft:'3px solid #00c4ce', borderBottomLeftRadius:16 },
+                { bottom:0, right:0, borderBottom:'3px solid #00c4ce', borderRight:'3px solid #00c4ce', borderBottomRightRadius:16 },
+              ].map((s, i) => (
+                <div key={i} style={{ position:'absolute', width:32, height:32, ...s }} />
               ))}
-              <div style={{position:'absolute',inset:0,boxShadow:'0 0 0 2000px rgba(0,0,0,0.4)',borderRadius:'4px'}}/>
+              {/* 스캔 라인 애니메이션 */}
+              <div style={{
+                position:'absolute', left:4, right:4, height:2,
+                background:'linear-gradient(90deg, transparent, #00c4ce, #006067, #00c4ce, transparent)',
+                borderRadius:2,
+                animation:'scanline 2s ease-in-out infinite',
+                top:'50%',
+              }} />
+            </div>
+            {/* 하단 안내 텍스트 */}
+            <div style={{
+              position:'absolute', bottom:'20px', left:0, right:0,
+              display:'flex', justifyContent:'center',
+            }}>
+              <div style={{
+                background:'rgba(0,96,103,0.75)', backdropFilter:'blur(12px)',
+                borderRadius:20, padding:'8px 20px', border:'1px solid rgba(0,196,206,0.3)',
+              }}>
+                <p style={{ color:'#a7f3f7', fontSize:12, fontWeight:600, margin:0 }}>📷 QR코드를 박스 안에 맞춰주세요</p>
+              </div>
             </div>
           </div>
         )}
-        {phase==='loading' && (
-          <div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(0,0,0,0.6)'}}>
-            <p style={{color:'#facc15',fontSize:'15px'}}>⏳ 카메라 준비 중...</p>
+
+        {/* 로딩 오버레이 */}
+        {phase === 'loading' && (
+          <div style={{ position:'absolute', inset:0, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', background:'rgba(10,15,26,0.7)', gap:16 }}>
+            <div style={{ width:60, height:60, borderRadius:20, background:'rgba(0,96,103,0.6)', display:'flex', alignItems:'center', justifyContent:'center', border:'1px solid rgba(0,196,206,0.3)' }}>
+              <Loader2 size={28} color="#00c4ce" style={{ animation:'spin 1s linear infinite' }} />
+            </div>
+            <p style={{ color:'#a7f3f7', fontSize:14, fontWeight:600, margin:0 }}>카메라 준비 중...</p>
           </div>
         )}
 
         {/* 로그 오버레이 */}
-        {showLog && (
-          <div onClick={()=>setShowLog(false)} style={{
-            position:'absolute',top:0,left:0,right:0,bottom:0,
-            background:'rgba(0,0,0,0.88)',overflowY:'auto',padding:'10px',zIndex:10,
-          }}>
-            <p style={{color:'#475569',fontSize:'10px',margin:'0 0 6px',textAlign:'center'}}>탭하면 닫힘</p>
-            {dbg.length===0
-              ? <p style={{color:'#475569',fontSize:'11px'}}>로그 없음</p>
-              : dbg.map((l,i)=>(
-                <div key={i} style={{color:logColor(l),fontSize:'11px',fontFamily:'monospace',lineHeight:'1.7',borderBottom:'1px solid #1e293b',paddingBottom:'1px'}}>{l}</div>
-              ))
-            }
-          </div>
-        )}
+        <AnimatePresence>
+          {showLog && (
+            <motion.div
+              initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}
+              onClick={() => setShowLog(false)}
+              style={{ position:'absolute', inset:0, background:'rgba(10,15,26,0.95)', overflowY:'auto', padding:'60px 16px 16px', zIndex:30 }}
+            >
+              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12 }}>
+                <p style={{ color:'#00c4ce', fontSize:13, fontWeight:700, margin:0 }}>📋 디버그 로그</p>
+                <p style={{ color:'#475569', fontSize:11, margin:0 }}>탭하면 닫힘</p>
+              </div>
+              {dbg.length === 0
+                ? <p style={{ color:'#475569', fontSize:12 }}>로그 없음</p>
+                : dbg.map((l, i) => (
+                  <div key={i} style={{
+                    color: l.includes('✅') ? '#4ade80' : l.includes('❌') ? '#f87171' : '#64748b',
+                    fontSize:11, fontFamily:'monospace', lineHeight:1.8,
+                    borderBottom:'1px solid #1e293b', paddingBottom:2,
+                  }}>{l}</div>
+                ))
+              }
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* 스캔 라인 CSS */}
+        <style>{`
+          @keyframes scanline {
+            0%   { top: 10%; opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { top: 90%; opacity: 0; }
+          }
+          @keyframes spin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+          }
+          @keyframes pulse-ring {
+            0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0,196,206,0.4); }
+            70%  { transform: scale(1);    box-shadow: 0 0 0 12px rgba(0,196,206,0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0,196,206,0); }
+          }
+        `}</style>
       </div>
 
-      {/* 컨트롤 패널 */}
-      <div style={{flex:'0 0 auto',background:'#0f172a',padding:'6px 10px',display:'flex',flexDirection:'column',gap:'5px',borderTop:'1px solid #1e293b'}}>
-        {phase==='error' && (
-          <div style={{display:'flex',alignItems:'center',gap:'8px'}}>
-            <span style={{color:'#f87171',fontSize:'12px',flex:1}}>❌ {camErr}</span>
-            <button onClick={()=>startScanner('environment')} style={{padding:'5px 10px',borderRadius:'6px',border:'none',background:'#374151',color:'#fff',fontSize:'12px',cursor:'pointer'}}>🔁 재시도</button>
-          </div>
+      {/* ── 하단 컨트롤 패널 ── */}
+      <div style={{
+        flex:'0 0 auto',
+        background:'linear-gradient(to top, #0a0f1a 0%, rgba(10,15,26,0.97) 100%)',
+        padding:'12px 16px 16px',
+        borderTop:'1px solid rgba(255,255,255,0.06)',
+      }}>
+
+        {/* 에러 상태 */}
+        {phase === 'error' && (
+          <motion.div
+            initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }}
+            style={{
+              background:'rgba(239,68,68,0.1)', border:'1px solid rgba(239,68,68,0.25)',
+              borderRadius:16, padding:'12px 14px', marginBottom:10,
+              display:'flex', alignItems:'center', gap:10,
+            }}
+          >
+            <div style={{ width:36, height:36, borderRadius:12, background:'rgba(239,68,68,0.15)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+              <span style={{ fontSize:18 }}>⚠️</span>
+            </div>
+            <p style={{ color:'#fca5a5', fontSize:12, fontWeight:600, margin:0, flex:1 }}>{camErr}</p>
+            <button
+              onClick={() => startScanner(facingMode)}
+              style={{ padding:'7px 14px', borderRadius:10, border:'none', background:'rgba(239,68,68,0.2)', color:'#fca5a5', fontSize:12, cursor:'pointer', fontWeight:700, whiteSpace:'nowrap' }}
+            >재시도</button>
+          </motion.div>
         )}
-        <div style={{display:'flex',alignItems:'center',gap:'6px'}}>
-          {phase==='scanning' && <p style={{color:'#a5f3fc',fontSize:'11px',margin:0,flex:1}}>📷 QR코드를 박스에 맞춰주세요</p>}
-          {phase==='loading' && <p style={{color:'#fbbf24',fontSize:'11px',margin:0,flex:1}}>⏳ 준비 중...</p>}
-          <button onClick={()=>setShowLog(v=>!v)} style={{
-            flexShrink:0, padding:'4px 8px', borderRadius:'5px', border:'1px solid #334155',
-            background: dbg.some(l=>l.includes('❌')) ? '#450a0a' : '#1e293b',
-            color: dbg.some(l=>l.includes('❌')) ? '#f87171' : '#64748b',
-            fontSize:'10px', cursor:'pointer', whiteSpace:'nowrap',
-          }}>
-            {dbg.some(l=>l.includes('❌')) ? '❌ 오류' : `📋 로그${dbg.length}`} {showLog?'▲':'▼'}
+
+        {/* 결과 상태 */}
+        {phase === 'result' && result && (
+          <motion.div
+            initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }}
+            style={{
+              background:'linear-gradient(135deg, rgba(0,96,103,0.25), rgba(0,123,131,0.15))',
+              border:'1px solid rgba(0,196,206,0.25)',
+              borderRadius:20, padding:'14px 16px', marginBottom:10,
+            }}
+          >
+            <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:10 }}>
+              <div style={{ width:36, height:36, borderRadius:12, background:'rgba(0,196,206,0.15)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, animation:'pulse-ring 2s infinite' }}>
+                <Check size={18} color="#00c4ce" />
+              </div>
+              <div style={{ flex:1, minWidth:0 }}>
+                <p style={{ color:'#a7f3f7', fontSize:11, fontWeight:700, margin:'0 0 2px', textTransform:'uppercase', letterSpacing:'0.5px' }}>인식 완료</p>
+                <p style={{ color:'#e2e8f0', fontSize:12, margin:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{result}</p>
+              </div>
+            </div>
+            {saveMsg && (
+              <p style={{ color: saveMsg.includes('실패') ? '#f87171' : '#4ade80', fontSize:11, fontWeight:600, margin:'0 0 8px', textAlign:'center' }}>{saveMsg}</p>
+            )}
+            <div style={{ display:'flex', gap:8 }}>
+              {/^https?:\/\//i.test(result) && (
+                <a href={result} target="_blank" rel="noopener noreferrer"
+                  style={{ flex:1, padding:'10px', borderRadius:12, background:'rgba(0,96,103,0.4)', color:'#a7f3f7', textDecoration:'none', fontSize:12, fontWeight:700, textAlign:'center', border:'1px solid rgba(0,196,206,0.2)' }}
+                >🔗 열기</a>
+              )}
+              <button onClick={save} disabled={saving}
+                style={{ flex:1, padding:'10px', borderRadius:12, border:'none', background:'linear-gradient(135deg,#006067,#007b83)', color:'#fff', fontSize:12, cursor:'pointer', fontWeight:700 }}
+              >{saving ? '저장 중...' : '💾 저장'}</button>
+              <button onClick={() => startScanner(facingMode)}
+                style={{ padding:'10px 14px', borderRadius:12, border:'1px solid rgba(255,255,255,0.1)', background:'rgba(255,255,255,0.06)', color:'#94a3b8', fontSize:12, cursor:'pointer', fontWeight:600 }}
+              >재스캔</button>
+            </div>
+          </motion.div>
+        )}
+
+        {/* 카메라 전환 + 이미지 버튼 */}
+        <div style={{ display:'flex', gap:10, justifyContent:'center' }}>
+          <button
+            onClick={() => startScanner('environment')}
+            style={{
+              flex:1, padding:'12px 8px', borderRadius:16, border:'none', cursor:'pointer', fontWeight:700, fontSize:12,
+              background: facingMode === 'environment' ? 'linear-gradient(135deg,#006067,#007b83)' : 'rgba(255,255,255,0.07)',
+              color: facingMode === 'environment' ? '#fff' : '#64748b',
+              boxShadow: facingMode === 'environment' ? '0 4px 16px rgba(0,96,103,0.4)' : 'none',
+              border: facingMode === 'environment' ? 'none' : '1px solid rgba(255,255,255,0.08)',
+              display:'flex', alignItems:'center', justifyContent:'center', gap:6,
+              transition:'all 0.2s',
+            }}
+          >
+            <Camera size={15} /> 후면
           </button>
-        </div>
-        <div style={{display:'flex',gap:'6px',justifyContent:'center',alignItems:'center'}}>
-          {(phase==='scanning'||phase==='loading') && <>
-            <button onClick={()=>startScanner('environment')} style={{padding:'7px 14px',borderRadius:'7px',border:'none',background:'#374151',color:'#fff',fontSize:'12px',cursor:'pointer',fontWeight:600}}>🔄 후면</button>
-            <button onClick={()=>startScanner('user')} style={{padding:'7px 14px',borderRadius:'7px',border:'none',background:'#374151',color:'#fff',fontSize:'12px',cursor:'pointer',fontWeight:600}}>🔄 전면</button>
-          </>}
-          <label style={{cursor:'pointer'}}>
-            <div style={{padding:'7px 14px',borderRadius:'7px',background:'#1e293b',color:'#94a3b8',fontSize:'11px',fontWeight:600}}>📁 이미지</div>
-            <input type="file" accept="image/*" onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)scanFile(f);}} style={{display:'none'}}/>
+          <button
+            onClick={() => startScanner('user')}
+            style={{
+              flex:1, padding:'12px 8px', borderRadius:16, border:'none', cursor:'pointer', fontWeight:700, fontSize:12,
+              background: facingMode === 'user' ? 'linear-gradient(135deg,#006067,#007b83)' : 'rgba(255,255,255,0.07)',
+              color: facingMode === 'user' ? '#fff' : '#64748b',
+              boxShadow: facingMode === 'user' ? '0 4px 16px rgba(0,96,103,0.4)' : 'none',
+              border: facingMode === 'user' ? 'none' : '1px solid rgba(255,255,255,0.08)',
+              display:'flex', alignItems:'center', justifyContent:'center', gap:6,
+              transition:'all 0.2s',
+            }}
+          >
+            <FlipHorizontal size={15} /> 전면
+          </button>
+          <label style={{ cursor:'pointer', flex:1 }}>
+            <div style={{
+              padding:'12px 8px', borderRadius:16, background:'rgba(255,255,255,0.07)',
+              color:'#64748b', fontSize:12, fontWeight:700, textAlign:'center',
+              border:'1px solid rgba(255,255,255,0.08)',
+              display:'flex', alignItems:'center', justifyContent:'center', gap:6,
+            }}>
+              <ImageIcon size={15} /> 이미지
+            </div>
+            <input type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; e.target.value=''; if(f) scanFile(f); }} style={{ display:'none' }} />
           </label>
         </div>
-        {phase==='result' && result && (
-          <div style={{background:'#1a2a1a',borderRadius:'8px',padding:'8px 10px'}}>
-            <p style={{color:'#4ade80',fontWeight:700,margin:'0 0 4px',fontSize:'12px'}}>✅ QR 인식 완료</p>
-            <p style={{wordBreak:'break-all',color:'#e5e7eb',margin:'0 0 6px',fontSize:'11px',maxHeight:'36px',overflowY:'auto'}}>{result}</p>
-            <div style={{display:'flex',gap:'5px',flexWrap:'wrap'}}>
-              {result.startsWith('http') && (
-                <a href={result} target="_blank" rel="noopener noreferrer" style={{padding:'5px 10px',borderRadius:'6px',background:'#2563eb',color:'#fff',textDecoration:'none',fontSize:'11px',fontWeight:600}}>🔗 열기</a>
-              )}
-              <button onClick={save} disabled={saving} style={{padding:'5px 10px',borderRadius:'6px',border:'none',background:'#16a34a',color:'#fff',fontSize:'11px',cursor:'pointer',fontWeight:600}}>{saving?'저장 중...':'💾 저장'}</button>
-              <button onClick={()=>startScanner('environment')} style={{padding:'5px 10px',borderRadius:'6px',border:'none',background:'#374151',color:'#fff',fontSize:'11px',cursor:'pointer',fontWeight:600}}>🔁 재스캔</button>
-            </div>
-          </div>
-        )}
       </div>
-    </div>
+    </motion.div>
   );
 };
+
 
 // ─── LibraryScreen ─────────────────────────────────────────────────────────
 const LibraryScreen = ({ items, setView, viewKey, setEditingItem, onRefresh }: { items: LinkQR[]; setView: (v: View) => void; viewKey: string; setEditingItem: (item: LinkQR) => void; onRefresh: () => void }) => {
@@ -1269,8 +1820,10 @@ const LibraryScreen = ({ items, setView, viewKey, setEditingItem, onRefresh }: {
           {filteredItems.map((item) => (
             <div key={item.id} className="bg-surface-container-lowest p-4 rounded-3xl shadow-sm border border-surface-container-low flex gap-4 items-center group relative overflow-hidden active:scale-[0.98] transition-transform">
               <div className="flex-1 flex gap-4 items-center min-w-0 cursor-pointer" onClick={() => handleOpen(item)}>
-                <div className="w-20 h-20 bg-surface-container-low rounded-2xl flex items-center justify-center shrink-0">
-                  {item.qrColor === '#000000' ? (
+                <div className="w-20 h-20 bg-surface-container-low rounded-2xl flex items-center justify-center shrink-0 overflow-hidden">
+                  {item.image ? (
+                    <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                  ) : item.qrColor === '#000000' ? (
                     <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-primary shadow-sm border border-outline-variant"><LinkIcon size={24} /></div>
                   ) : (
                     <QRCodeSVG value={item.content || 'LinkIn'} size={64} fgColor={item.qrColor} />
@@ -1326,6 +1879,16 @@ const LibraryScreen = ({ items, setView, viewKey, setEditingItem, onRefresh }: {
                 <button onClick={() => setSharingItem(selectedItem)} className="p-3 rounded-2xl border border-primary/20 text-primary bg-primary/5"><Share2 size={18} /></button>
               </div>
               <div className="flex-1 overflow-y-auto min-h-0 space-y-6 pr-2">
+                {/* 선택된 항목 이미지 미리보기 */}
+                {selectedItem.image ? (
+                  <div className="bg-white rounded-3xl p-3 border border-outline-variant shadow-sm flex items-center justify-center">
+                    <img src={selectedItem.image} alt={selectedItem.title} className="max-h-[280px] w-auto rounded-2xl object-contain" />
+                  </div>
+                ) : selectedItem.type !== 'vcard' && selectedItem.content ? (
+                  <div className="bg-white rounded-3xl p-4 border border-outline-variant shadow-sm flex items-center justify-center">
+                    <QRCodeSVG value={selectedItem.content} size={220} fgColor={selectedItem.qrColor && selectedItem.qrColor !== '#000000' ? selectedItem.qrColor : '#111827'} />
+                  </div>
+                ) : null}
                 <div className="bg-surface-container-low p-6 rounded-3xl break-words text-sm font-medium text-on-surface leading-relaxed whitespace-pre-wrap border border-outline-variant">
                   {selectedItem.type === 'vcard' && selectedItem.vcard ? (
                     <div className="space-y-3">
@@ -1369,11 +1932,13 @@ const LibraryScreen = ({ items, setView, viewKey, setEditingItem, onRefresh }: {
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="relative w-full max-w-sm bg-white rounded-[40px] p-8 space-y-8 shadow-2xl text-center">
               <button onClick={() => setSharingItem(null)} className="absolute top-6 right-6 p-2 rounded-full hover:bg-surface-container-low transition-colors text-outline"><X size={20} /></button>
               <div className="space-y-2"><h3 className="text-xl font-bold">공유하기</h3><p className="text-xs text-on-surface-variant">{sharingItem.title}</p></div>
-              <div className="bg-surface-container-low p-6 rounded-[32px] inline-block mx-auto border-4 border-white shadow-inner">
-                {sharingItem.qrColor === '#000000' ? (
-                  <div className="w-[160px] h-[160px] bg-white rounded-2xl flex items-center justify-center text-primary"><LinkIcon size={80} /></div>
+              <div className="bg-white p-4 rounded-[32px] inline-block mx-auto border-4 border-white shadow-xl">
+                {sharingItem.image ? (
+                  <img src={sharingItem.image} alt={sharingItem.title} className="w-[220px] h-[220px] object-contain rounded-2xl bg-white" />
+                ) : sharingItem.content ? (
+                  <QRCodeSVG value={sharingItem.content || 'LinkIn'} size={220} fgColor={sharingItem.qrColor && sharingItem.qrColor !== '#000000' ? sharingItem.qrColor : '#111827'} />
                 ) : (
-                  <QRCodeSVG value={sharingItem.content || 'LinkIn'} size={160} fgColor={sharingItem.qrColor} />
+                  <div className="w-[220px] h-[220px] bg-surface-container-low rounded-2xl flex items-center justify-center text-primary"><LinkIcon size={80} /></div>
                 )}
               </div>
               <div className="grid grid-cols-1 gap-3">
@@ -1549,7 +2114,8 @@ const AdminScreen = ({ stats, viewKey }: { stats: Stats | null; viewKey: string 
 
 // ─── ShoppingScreen ────────────────────────────────────────────────────────
 const ShoppingScreen = ({ products, viewKey, onRefresh }: { products: Product[]; viewKey: string; onRefresh: () => void }) => {
-  const { user } = useAuth();
+  const { user, subscription } = useAuth();
+  const isSponsored = (subscription?.plan === 'free') && products.length > 0 && products.every((p: any) => p.__sponsored);
   const [isAdding, setIsAdding] = useState(false);
   const [isEditingSettings, setIsEditingSettings] = useState(false);
   const [shopSettings, setShopSettings] = useState<ShopSettings>({ shopName: '나의 쇼핑 보관함', shopIcon: '', shopNotice: '제가 찜한 상품들을 구경해보세요!' });
@@ -1658,7 +2224,7 @@ const ShoppingScreen = ({ products, viewKey, onRefresh }: { products: Product[];
   };
 
   const handleSharePage = async () => {
-    const shareUrl = `${window.location.origin}/?view=shopping`;
+    const shareUrl = `${window.location.origin}/?view=public-shop&uid=${user?.uid || ''}&ref=${user?.uid || ''}`;
     try {
       if (navigator.share) await navigator.share({ title: '나의 쇼핑 보관함', text: '제가 찜한 상품들을 구경해보세요!', url: shareUrl });
       else { await navigator.clipboard.writeText(shareUrl); alert('쇼핑 페이지 링크가 클립보드에 복사되었습니다.'); }
@@ -1671,14 +2237,24 @@ const ShoppingScreen = ({ products, viewKey, onRefresh }: { products: Product[];
         <h1 className="text-2xl font-extrabold tracking-tight flex items-center gap-2"><ShoppingBag size={28} /> 쇼핑</h1>
         <div className="flex items-center gap-2">
           <button onClick={handleSharePage} className="bg-white/10 text-white p-2 rounded-xl hover:bg-white/20 transition-all"><Share2 size={24} /></button>
-          <button onClick={() => setIsAdding(true)} className="bg-white text-primary p-2 rounded-xl shadow-sm hover:scale-105 transition-all"><Plus size={24} /></button>
+          {!isSponsored && (
+            <button onClick={() => setIsAdding(true)} className="bg-white text-primary p-2 rounded-xl shadow-sm hover:scale-105 transition-all"><Plus size={24} /></button>
+          )}
         </div>
       </header>
 
       <main className="pt-24 space-y-8">
+        {isSponsored && (
+          <div className="px-6 pt-4">
+            <div className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-3xl p-5 shadow-md space-y-2">
+              <p className="text-sm font-bold">🎁 공유받은 쇼핑 보관함</p>
+              <p className="text-[11px] opacity-90">초대자의 상품 리스트를 그대로 이용 중입니다. 직접 관리하려면 유료 요금제를 구독하세요.</p>
+            </div>
+          </div>
+        )}
         <section className="px-6 pt-4">
           <div className="bg-white rounded-[2.5rem] p-8 shadow-sm border border-white flex flex-col items-center text-center space-y-4 relative group">
-            <button onClick={() => setIsEditingSettings(true)} className="absolute top-4 right-4 p-2 bg-surface-container-low text-outline rounded-full opacity-0 group-hover:opacity-100 transition-opacity"><Edit size={16} /></button>
+            {!isSponsored && <button onClick={() => setIsEditingSettings(true)} className="absolute top-4 right-4 p-2 bg-surface-container-low text-outline rounded-full opacity-0 group-hover:opacity-100 transition-opacity"><Edit size={16} /></button>}
             <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center overflow-hidden border-4 border-white shadow-md">
               {shopSettings.shopIcon ? <img src={shopSettings.shopIcon} alt="Shop Icon" className="w-full h-full object-cover" referrerPolicy="no-referrer" /> : <ShoppingBag size={32} className="text-primary" />}
             </div>
@@ -1695,10 +2271,12 @@ const ShoppingScreen = ({ products, viewKey, onRefresh }: { products: Product[];
             <div className="flex overflow-x-auto gap-4 px-6 pb-4 no-scrollbar">
               {products.filter((p) => p.displayType === 'html').map((product) => (
                 <div key={product.id} className="relative group shrink-0">
-                  <div className="absolute -top-2 -right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                    <button onClick={() => handleEdit(product)} className="p-1.5 bg-blue-500 text-white rounded-full shadow-lg"><Edit size={12} /></button>
-                    <button onClick={() => handleDelete(product.id)} className="p-1.5 bg-red-500 text-white rounded-full shadow-lg"><Trash2 size={12} /></button>
-                  </div>
+                  {!isSponsored && (
+                    <div className="absolute -top-2 -right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                      <button onClick={() => handleEdit(product)} className="p-1.5 bg-blue-500 text-white rounded-full shadow-lg"><Edit size={12} /></button>
+                      <button onClick={() => handleDelete(product.id)} className="p-1.5 bg-red-500 text-white rounded-full shadow-lg"><Trash2 size={12} /></button>
+                    </div>
+                  )}
                   <div className="bg-white rounded-2xl overflow-hidden shadow-sm" dangerouslySetInnerHTML={{ __html: product.htmlCode || '' }} />
                 </div>
               ))}
@@ -1714,8 +2292,8 @@ const ShoppingScreen = ({ products, viewKey, onRefresh }: { products: Product[];
                 <div key={product.id} className="w-[160px] shrink-0 bg-white rounded-[2rem] shadow-sm overflow-hidden flex flex-col group relative border border-white">
                   <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
                     <button onClick={() => handleShare(product)} className="p-1.5 bg-white/80 text-primary rounded-full shadow-sm"><Share2 size={12} /></button>
-                    <button onClick={() => handleEdit(product)} className="p-1.5 bg-white/80 text-blue-500 rounded-full shadow-sm"><Edit size={12} /></button>
-                    <button onClick={() => handleDelete(product.id)} className="p-1.5 bg-white/80 text-red-500 rounded-full shadow-sm"><Trash2 size={12} /></button>
+                    {!isSponsored && <button onClick={() => handleEdit(product)} className="p-1.5 bg-white/80 text-blue-500 rounded-full shadow-sm"><Edit size={12} /></button>}
+                    {!isSponsored && <button onClick={() => handleDelete(product.id)} className="p-1.5 bg-white/80 text-red-500 rounded-full shadow-sm"><Trash2 size={12} /></button>}
                   </div>
                   <div className="aspect-[4/5] bg-surface-container-low relative overflow-hidden">
                     <img src={product.image} alt={product.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
@@ -1739,8 +2317,8 @@ const ShoppingScreen = ({ products, viewKey, onRefresh }: { products: Product[];
                 <div key={product.id} className="bg-white rounded-3xl shadow-sm p-3 flex gap-4 group relative border border-white">
                   <div className="absolute -top-2 -right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
                     <button onClick={() => handleShare(product)} className="p-1.5 bg-white text-primary rounded-full shadow-lg border"><Share2 size={12} /></button>
-                    <button onClick={() => handleEdit(product)} className="p-1.5 bg-white text-blue-500 rounded-full shadow-lg border"><Edit size={12} /></button>
-                    <button onClick={() => handleDelete(product.id)} className="p-1.5 bg-white text-red-500 rounded-full shadow-lg border"><Trash2 size={12} /></button>
+                    {!isSponsored && <button onClick={() => handleEdit(product)} className="p-1.5 bg-white text-blue-500 rounded-full shadow-lg border"><Edit size={12} /></button>}
+                    {!isSponsored && <button onClick={() => handleDelete(product.id)} className="p-1.5 bg-white text-red-500 rounded-full shadow-lg border"><Trash2 size={12} /></button>}
                   </div>
                   <div className="w-24 h-24 rounded-2xl overflow-hidden bg-surface-container-low shrink-0">
                     <img src={product.image} alt={product.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
@@ -2212,10 +2790,10 @@ const PricingScreen = ({ onBack, viewKey }: { onBack: () => void; viewKey: strin
   const [loading, setLoading] = useState<string | null>(null);
 
   const plans = [
-    { id: 'free', name: 'Free', price: '무료', limit: 20, features: ['최대 20개 저장', '기본 QR 스타일', '기본 통계'] },
-    { id: 'basic', name: 'Basic', price: '3,300원', limit: 50, features: ['최대 50개 저장', '모든 QR 스타일', '상세 클릭 통계'] },
-    { id: 'pro', name: 'Pro', price: '5,500원', limit: 100, features: ['최대 100개 저장', '맞춤형 카테고리', '우선 고객 지원'] },
-    { id: 'unlimited', name: 'Unlimited', price: '9,900원', limit: Infinity, features: ['무제한 저장', '모든 프리미엄 기능', '광고 제거'] },
+    { id: 'free', name: 'Free', price: '무료', limit: 20, features: ['최대 20개 저장', '기본 QR 스타일', '기본 통계', '나의 쇼핑 자동 공유 수신'] },
+    { id: 'basic', name: 'Basic', price: '3,300원', limit: 50, features: ['최대 50개 저장', '모든 QR 스타일', '상세 클릭 통계', '내 쇼핑 직접 관리'] },
+    { id: 'pro', name: 'Pro', price: '5,500원', limit: 100, features: ['최대 100개 저장', '맞춤형 카테고리', '우선 고객 지원', '내 쇼핑 직접 관리'] },
+    { id: 'unlimited', name: 'Unlimited', price: '9,900원', limit: 300, features: ['최대 300개 저장', '모든 프리미엄 기능', '광고 제거', '내 쇼핑 직접 관리'] },
   ];
 
   const handleSubscribe = async (planId: string) => {
