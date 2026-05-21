@@ -1429,7 +1429,7 @@ const ScanScreen = ({ onBack, onSaved }: {
         )}
       </div>
       {/* 컨트롤 패널 */}
-      <div style={{flex:'0 0 auto',background:'#0f172a',padding:'10px 14px 90px',display:'flex',flexDirection:'column',gap:'8px',borderTop:'1px solid #1e293b'}}>
+      <div style={{flex:'0 0 auto',background:'#0f172a',padding:'10px 14px',paddingBottom:'calc(84px + env(safe-area-inset-bottom, 0px))',display:'flex',flexDirection:'column',gap:'8px',borderTop:'1px solid #1e293b'}}>
         {phase==='error' && (
           <div style={{display:'flex',alignItems:'center',gap:'8px'}}>
             <span style={{color:'#f87171',fontSize:'12px',flex:1}}>❌ {camErr}</span>

@@ -1,5 +1,5 @@
 // LinkIn Service Worker v3.0 - KILL SWITCH: clears all caches, unregisters self
-const CACHE_NAME = 'linkin-v5';
+const CACHE_NAME = 'linkin-v6-icons';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
