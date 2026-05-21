@@ -1385,7 +1385,7 @@ const ScanScreen = ({ onBack, onSaved }: {
 
   return (
     <div style={{
-      position:'fixed', top:0, left:0, right:0, bottom:'84px',
+      position:'fixed', top:0, left:0, right:0, bottom:0,
       display:'flex', flexDirection:'column', background:'#000', zIndex:40,
     }}>
       {/* 카메라 뷰 */}
@@ -1429,32 +1429,32 @@ const ScanScreen = ({ onBack, onSaved }: {
         )}
       </div>
       {/* 컨트롤 패널 */}
-      <div style={{flex:'0 0 auto',background:'#0f172a',padding:'6px 10px',display:'flex',flexDirection:'column',gap:'5px',borderTop:'1px solid #1e293b'}}>
+      <div style={{flex:'0 0 auto',background:'#0f172a',padding:'10px 14px 90px',display:'flex',flexDirection:'column',gap:'8px',borderTop:'1px solid #1e293b'}}>
         {phase==='error' && (
           <div style={{display:'flex',alignItems:'center',gap:'8px'}}>
             <span style={{color:'#f87171',fontSize:'12px',flex:1}}>❌ {camErr}</span>
-            <button onClick={()=>startScanner('environment')} style={{padding:'5px 10px',borderRadius:'6px',border:'none',background:'#374151',color:'#fff',fontSize:'12px',cursor:'pointer'}}>🔁 재시도</button>
+            <button onClick={()=>startScanner('environment')} style={{padding:'11px 20px',borderRadius:'10px',border:'none',background:'#374151',color:'#fff',fontSize:'14px',cursor:'pointer',fontWeight:700}}>🔁 재시도</button>
           </div>
         )}
         <div style={{display:'flex',alignItems:'center',gap:'6px'}}>
-          {phase==='scanning' && <p style={{color:'#a5f3fc',fontSize:'11px',margin:0,flex:1}}>📷 QR코드를 박스에 맞춰주세요</p>}
-          {phase==='loading' && <p style={{color:'#fbbf24',fontSize:'11px',margin:0,flex:1}}>⏳ 준비 중...</p>}
+          {phase==='scanning' && <p style={{color:'#a5f3fc',fontSize:'13px',fontWeight:600,margin:0,flex:1}}>📷 QR코드를 박스에 맞춰주세요</p>}
+          {phase==='loading' && <p style={{color:'#fbbf24',fontSize:'13px',fontWeight:600,margin:0,flex:1}}>⏳ 준비 중...</p>}
           <button onClick={()=>setShowLog(v=>!v)} style={{
             flexShrink:0, padding:'4px 8px', borderRadius:'5px', border:'1px solid #334155',
             background: dbg.some(l=>l.includes('❌')) ? '#450a0a' : '#1e293b',
             color: dbg.some(l=>l.includes('❌')) ? '#f87171' : '#64748b',
-            fontSize:'10px', cursor:'pointer', whiteSpace:'nowrap',
+            fontSize:'12px', cursor:'pointer', whiteSpace:'nowrap',
           }}>
             {dbg.some(l=>l.includes('❌')) ? '❌ 오류' : `📋 로그${dbg.length}`} {showLog?'▲':'▼'}
           </button>
         </div>
         <div style={{display:'flex',gap:'6px',justifyContent:'center',alignItems:'center'}}>
           {(phase==='scanning'||phase==='loading') && <>
-            <button onClick={()=>startScanner('environment')} style={{padding:'7px 14px',borderRadius:'7px',border:'none',background:'#374151',color:'#fff',fontSize:'12px',cursor:'pointer',fontWeight:600}}>🔄 후면</button>
-            <button onClick={()=>startScanner('user')} style={{padding:'7px 14px',borderRadius:'7px',border:'none',background:'#374151',color:'#fff',fontSize:'12px',cursor:'pointer',fontWeight:600}}>🔄 전면</button>
+            <button onClick={()=>startScanner('environment')} style={{padding:'12px 22px',borderRadius:'10px',border:'none',background:'#374151',color:'#fff',fontSize:'15px',cursor:'pointer',fontWeight:700}}>🔄 후면</button>
+            <button onClick={()=>startScanner('user')} style={{padding:'12px 22px',borderRadius:'10px',border:'none',background:'#374151',color:'#fff',fontSize:'15px',cursor:'pointer',fontWeight:700}}>🔄 전면</button>
           </>}
           <label style={{cursor:'pointer'}}>
-            <div style={{padding:'7px 14px',borderRadius:'7px',background:'#1e293b',color:'#94a3b8',fontSize:'11px',fontWeight:600}}>📁 이미지</div>
+            <div style={{padding:'12px 22px',borderRadius:'10px',background:'#1e293b',color:'#94a3b8',fontSize:'15px',fontWeight:700}}>📁 이미지</div>
             <input type="file" accept="image/*" onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)scanFile(f);}} style={{display:'none'}}/>
           </label>
         </div>
@@ -1464,10 +1464,10 @@ const ScanScreen = ({ onBack, onSaved }: {
             <p style={{wordBreak:'break-all',color:'#e5e7eb',margin:'0 0 6px',fontSize:'11px',maxHeight:'36px',overflowY:'auto'}}>{result}</p>
             <div style={{display:'flex',gap:'5px',flexWrap:'wrap'}}>
               {result.startsWith('http') && (
-                <a href={result} target="_blank" rel="noopener noreferrer" style={{padding:'5px 10px',borderRadius:'6px',background:'#2563eb',color:'#fff',textDecoration:'none',fontSize:'11px',fontWeight:600}}>🔗 열기</a>
+                <a href={result} target="_blank" rel="noopener noreferrer" style={{padding:'11px 18px',borderRadius:'10px',background:'#2563eb',color:'#fff',textDecoration:'none',fontSize:'14px',fontWeight:700}}>🔗 열기</a>
               )}
-              <button onClick={save} disabled={saving} style={{padding:'5px 10px',borderRadius:'6px',border:'none',background:'#16a34a',color:'#fff',fontSize:'11px',cursor:'pointer',fontWeight:600}}>{saving?'저장 중...':'💾 저장'}</button>
-              <button onClick={()=>startScanner('environment')} style={{padding:'5px 10px',borderRadius:'6px',border:'none',background:'#374151',color:'#fff',fontSize:'11px',cursor:'pointer',fontWeight:600}}>🔁 재스캔</button>
+              <button onClick={save} disabled={saving} style={{padding:'11px 18px',borderRadius:'10px',border:'none',background:'#16a34a',color:'#fff',fontSize:'14px',cursor:'pointer',fontWeight:700}}>{saving?'저장 중...':'💾 저장'}</button>
+              <button onClick={()=>startScanner('environment')} style={{padding:'11px 18px',borderRadius:'10px',border:'none',background:'#374151',color:'#fff',fontSize:'14px',cursor:'pointer',fontWeight:700}}>🔁 재스캔</button>
             </div>
           </div>
         )}
