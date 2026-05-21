@@ -1178,546 +1178,271 @@ function generateVCard(vcard: { name: string; phone: string; email: string; org:
   return `BEGIN:VCARD\nVERSION:3.0\nFN:${vcard.name}\nORG:${vcard.org}\nTITLE:${vcard.job}\nTEL;TYPE=CELL:${vcard.phone}\nEMAIL:${vcard.email}\nURL:${vcard.url}\nEND:VCARD`;
 }
 
-// ─── ScanScreen ─────────────────────────────────────────────────────────────
 const ScanScreen = ({ onBack, onSaved }: {
   onBack: () => void; viewKey?: string; onSaved: () => void;
 }) => {
-  const [phase,      setPhase]      = useState<'idle'|'loading'|'scanning'|'error'|'result'>('idle');
-  const [result,     setResult]     = useState<string|null>(null);
-  const [camErr,     setCamErr]     = useState<string|null>(null);
-  const [saving,     setSaving]     = useState(false);
-  const [saveMsg,    setSaveMsg]    = useState<string|null>(null);
-  const [dbg,        setDbg]        = useState<string[]>([]);
-  const [showLog,    setShowLog]    = useState(false);
-  const [facingMode, setFacingMode] = useState<'environment'|'user'>('environment');
-  const [scanCount,  setScanCount]  = useState(0);
+  const [phase,   setPhase]   = useState<'idle'|'loading'|'scanning'|'error'|'result'>('idle');
+  const [result,  setResult]  = useState<string|null>(null);
+  const [camErr,  setCamErr]  = useState<string|null>(null);
+  const [saving,  setSaving]  = useState(false);
+  const [dbg,     setDbg]     = useState<string[]>([]);
+  const [showLog, setShowLog] = useState(false);
 
   const videoRef   = useRef<HTMLVideoElement>(null);
-  const canvasRef  = useRef<HTMLCanvasElement>(null);
-  const streamRef  = useRef<MediaStream|null>(null);
-  const rafRef     = useRef<number>(0);
+  const readerRef  = useRef<any>(null);
   const activeRef  = useRef(false);
   const tokenRef   = useRef(0);
-  const qrScannerRef = useRef<any>(null);  // qr-scanner instance
 
   const log = (msg: string) => {
     console.log('[QR]', msg);
-    setDbg(prev => [`${new Date().toISOString().slice(11,19)} ${msg}`, ...prev].slice(0, 80));
+    setDbg(prev => [`${new Date().toISOString().slice(11,19)} ${msg}`, ...prev].slice(0, 60));
   };
 
   const stopAll = useCallback(() => {
     activeRef.current = false;
-    tokenRef.current  = -1;
-    cancelAnimationFrame(rafRef.current);
-    // qr-scanner 인스턴스 정지
-    if (qrScannerRef.current) {
-      try { qrScannerRef.current.stop(); qrScannerRef.current.destroy(); } catch(_) {}
-      qrScannerRef.current = null;
-    }
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach(t => t.stop());
-      streamRef.current = null;
-    }
+    tokenRef.current = -1;
+    try { readerRef.current?.reset?.(); } catch(_) {}
+    readerRef.current = null;
     const v = videoRef.current;
-    if (v) { try { v.srcObject = null; v.pause(); } catch(_) {} }
+    if (v) {
+      try {
+        if (v.srcObject) {
+          (v.srcObject as MediaStream).getTracks().forEach(t => t.stop());
+        }
+        v.srcObject = null;
+        v.pause();
+      } catch(_) {}
+    }
   }, []);
 
   const handleResult = useCallback((text: string) => {
     stopAll();
     setResult(text);
     setPhase('result');
-    setScanCount(c => c + 1);
+    if (text.startsWith('http://') || text.startsWith('https://')) {
+      try { window.open(text, '_blank', 'noopener,noreferrer'); } catch(_) {}
+    }
   }, [stopAll]);
 
   const startScanner = useCallback(async (face: 'environment'|'user' = 'environment') => {
     stopAll();
-    setFacingMode(face);
     const myToken = Date.now();
     tokenRef.current = myToken;
     activeRef.current = true;
-    setPhase('loading');
-    setCamErr(null);
-    setResult(null);
-    setDbg([]);
+    setPhase('loading'); setCamErr(null); setResult(null); setDbg([]);
     log(`카메라 시작 (${face})`);
 
-    // ── 1. 카메라 획득 ─────────────────────────────────────────────────────
-    let stream: MediaStream;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: face }, width: { ideal: 1280 }, height: { ideal: 720 } },
-        audio: false,
+      // ZXing 동적 로드
+      const { BrowserQRCodeReader, IScannerControls } = await import('@zxing/browser');
+      if (tokenRef.current !== myToken) return;
+      log('ZXing 엔진 로드 완료');
+
+      // 사용 가능한 카메라 목록
+      const devices = await BrowserQRCodeReader.listVideoInputDevices();
+      log(`카메라 ${devices.length}개 감지`);
+
+      // 원하는 방향의 카메라 선택
+      let deviceId: string | undefined;
+      const preferred = devices.find(d =>
+        face === 'environment'
+          ? /back|rear|environment|후면/i.test(d.label)
+          : /front|user|전면/i.test(d.label)
+      );
+      deviceId = preferred?.deviceId ?? devices[devices.length > 1 ? (face === 'environment' ? devices.length - 1 : 0) : 0]?.deviceId;
+      if (deviceId) log(`선택: ${devices.find(d=>d.deviceId===deviceId)?.label?.slice(0,30)}`);
+
+      const reader = new BrowserQRCodeReader(undefined, {
+        delayBetweenScanAttempts: 100,
+        delayBetweenScanSuccess: 500,
       });
+      readerRef.current = reader;
+      if (tokenRef.current !== myToken) return;
+
+      const vid = videoRef.current!;
+      setPhase('scanning');
+      log('스캔 시작 - ZXing (흐린 이미지 대응)');
+
+      // ZXing으로 연속 스캔
+      const controls = await reader.decodeFromVideoDevice(
+        deviceId,
+        vid,
+        (result, err, controls) => {
+          if (!activeRef.current || tokenRef.current !== myToken) {
+            controls?.stop();
+            return;
+          }
+          if (result) {
+            const text = result.getText();
+            log('✅ ZXing: ' + text.slice(0, 80));
+            handleResult(text);
+          }
+          // err는 "NotFoundException" (미인식)이 정상 - 무시
+        }
+      );
+
+      // 카메라 정보 로그
+      setTimeout(() => {
+        if (!activeRef.current) return;
+        const v = videoRef.current;
+        if (v) log(`해상도: ${v.videoWidth}x${v.videoHeight} / 크기: ${v.clientWidth}x${v.clientHeight}`);
+      }, 1000);
+
     } catch(e: any) {
       if (tokenRef.current !== myToken) return;
-      const name = String(e?.name ?? '');
-      const msg  = String(e?.message ?? e).slice(0, 60);
-      log('❌ 카메라 오류: ' + name + ' ' + msg);
-      if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+      const msg = String(e?.message ?? e).slice(0, 80);
+      log('❌ 오류: ' + msg);
+      if (msg.includes('Permission') || msg.includes('NotAllowed')) {
         setCamErr('카메라 권한을 허용해 주세요');
-      } else if (name === 'NotFoundError') {
-        setCamErr('카메라를 찾을 수 없습니다');
-      } else if (name === 'NotReadableError') {
-        setCamErr('카메라가 다른 앱에서 사용 중입니다');
       } else {
-        setCamErr('카메라 오류: ' + (name || msg).slice(0, 40));
+        setCamErr('카메라 오류: ' + msg.slice(0, 40));
       }
       setPhase('error');
-      return;
-    }
-    if (tokenRef.current !== myToken) { stream.getTracks().forEach(t => t.stop()); return; }
-
-    streamRef.current = stream;
-    const vid = videoRef.current!;
-    vid.srcObject = stream;
-    vid.setAttribute('playsinline', 'true');
-    vid.setAttribute('webkit-playsinline', 'true');
-    vid.muted = true;
-    try { await vid.play(); } catch(e: any) { log('video.play 오류: ' + String(e).slice(0,40)); }
-
-    // 비디오 준비 대기
-    await new Promise<void>(resolve => {
-      if (vid.readyState >= 2) { resolve(); return; }
-      const onReady = () => { vid.removeEventListener('loadeddata', onReady); resolve(); };
-      vid.addEventListener('loadeddata', onReady);
-      setTimeout(resolve, 3000);
-    });
-    if (tokenRef.current !== myToken) return;
-
-    const track = stream.getVideoTracks()[0];
-    const settings = track?.getSettings?.() ?? {};
-    log(`카메라 연결: ${settings.width??'?'}x${settings.height??'?'}`);
-    setPhase('scanning');
-
-    // ── 2. BarcodeDetector (네이티브 – Chrome Android 등) ──────────────────
-    const BD = (window as any).BarcodeDetector;
-    if (typeof BD !== 'undefined') {
-      try {
-        const formats = await BD.getSupportedFormats?.() ?? ['qr_code'];
-        if (formats.includes('qr_code')) {
-          log('✅ BarcodeDetector 사용');
-          const detector = new BD({ formats: ['qr_code'] });
-          const bdLoop = async () => {
-            if (!activeRef.current || tokenRef.current !== myToken) return;
-            if (vid.readyState >= 2 && vid.videoWidth > 0) {
-              try {
-                const codes: any[] = await detector.detect(vid);
-                if (codes.length > 0 && codes[0].rawValue) {
-                  log('✅ BarcodeDetector 감지: ' + codes[0].rawValue.slice(0,60));
-                  handleResult(codes[0].rawValue);
-                  return;
-                }
-              } catch(e: any) {
-                // 감지 실패는 무시하고 계속
-              }
-            }
-            rafRef.current = requestAnimationFrame(bdLoop);
-          };
-          rafRef.current = requestAnimationFrame(bdLoop);
-          return;
-        }
-      } catch(e) {
-        log('BarcodeDetector 초기화 실패: ' + String(e).slice(0,40));
-      }
-    }
-
-    // ── 3. jsQR (Canvas 기반) ────────────────────────────────────────────────
-    let jsQRFn: ((data: Uint8ClampedArray, width: number, height: number, opts?: any) => any) | null = null;
-    try {
-      const mod: any = await import('jsqr');
-      jsQRFn = mod.default ?? mod;
-      if (typeof jsQRFn !== 'function') jsQRFn = null;
-      if (jsQRFn) log('✅ jsQR 로드 완료');
-      else log('⚠️ jsQR export 형식 오류');
-    } catch(e) {
-      log('jsQR 로드 실패: ' + String(e).slice(0,40));
-    }
-
-    if (jsQRFn) {
-      if (tokenRef.current !== myToken) return;
-      const cvs = document.createElement('canvas');
-      canvasRef.current = cvs;
-      log('jsQR 루프 시작');
-      const loop = () => {
-        if (!activeRef.current || tokenRef.current !== myToken) return;
-        try {
-          if (vid.readyState >= 2 && vid.videoWidth > 0 && vid.videoHeight > 0) {
-            const vw = vid.videoWidth, vh = vid.videoHeight;
-            const side = Math.floor(Math.min(vw, vh) * 0.85);
-            const sx = Math.floor((vw - side) / 2), sy = Math.floor((vh - side) / 2);
-            const dw = Math.min(side, 640), dh = dw;
-            cvs.width = dw; cvs.height = dh;
-            const ctx = cvs.getContext('2d', { willReadFrequently: true });
-            if (ctx && jsQRFn) {
-              ctx.drawImage(vid, sx, sy, side, side, 0, 0, dw, dh);
-              const imgData = ctx.getImageData(0, 0, dw, dh);
-              const code = jsQRFn(imgData.data, dw, dh, { inversionAttempts: 'attemptBoth' });
-              if (code?.data) {
-                log('✅ jsQR 감지: ' + code.data.slice(0,60));
-                handleResult(code.data);
-                return;
-              }
-            }
-          }
-        } catch(e: any) {
-          log('jsQR 루프 오류: ' + String(e).slice(0,30));
-        }
-        rafRef.current = requestAnimationFrame(loop);
-      };
-      rafRef.current = requestAnimationFrame(loop);
-      return;
-    }
-
-    // ── 4. qr-scanner (최후 fallback) ────────────────────────────────────────
-    try {
-      log('qr-scanner fallback 시도');
-      const QS = (await import('qr-scanner')).default;
-      const scanner = new QS(vid, res => {
-        if (!activeRef.current || tokenRef.current !== myToken) return;
-        const text = typeof res === 'string' ? res : (res as any)?.data ?? String(res);
-        log('✅ qr-scanner 감지: ' + text.slice(0,60));
-        handleResult(text);
-      }, {
-        preferredCamera: face,
-        highlightScanRegion: false,
-        returnDetailedScanResult: true,
-      });
-      qrScannerRef.current = scanner;
-      await scanner.start();
-      log('✅ qr-scanner 시작 완료');
-      return;
-    } catch(e2) {
-      log('qr-scanner 실패: ' + String(e2).slice(0,40));
-      setCamErr('QR 엔진을 로드할 수 없습니다');
-      setPhase('error');
-      return;
     }
   }, [stopAll, handleResult]);
 
   const scanFile = async (file: File) => {
-    stopAll();
     setPhase('loading'); setCamErr(null); setResult(null); setDbg([]);
     log('이미지 파일 스캔 중...');
-
-    // jsQR로 시도
-    try {
-      const mod: any = await import('jsqr');
-      const jsQRFn = mod.default ?? mod;
-      if (typeof jsQRFn === 'function') {
-        const bmp = await createImageBitmap(file);
-        const cvs = document.createElement('canvas');
-        cvs.width = bmp.width; cvs.height = bmp.height;
-        const ctx = cvs.getContext('2d');
-        if (ctx) {
-          ctx.drawImage(bmp, 0, 0);
-          const img = ctx.getImageData(0, 0, cvs.width, cvs.height);
-          const code = jsQRFn(img.data, img.width, img.height, { inversionAttempts: 'attemptBoth' });
-          if (code?.data) { log('✅ jsQR 파일: ' + code.data.slice(0,60)); handleResult(code.data); return; }
-        }
-      }
-    } catch(e) { log('jsQR 파일 실패: ' + String(e).slice(0,40)); }
-
-    // qr-scanner로 시도
-    try {
-      const QS = (await import('qr-scanner')).default;
-      const res = await QS.scanImage(file, { returnDetailedScanResult: true });
-      const text = typeof res === 'string' ? res : (res as any)?.data ?? String(res);
-      log('✅ qr-scanner 파일: ' + text.slice(0,60)); handleResult(text); return;
-    } catch(e) { log('qr-scanner 파일 실패: ' + String(e).slice(0,40)); }
-
-    // ZXing으로 시도
     try {
       const { BrowserQRCodeReader } = await import('@zxing/browser');
       const reader = new BrowserQRCodeReader();
       const url = URL.createObjectURL(file);
-      try { const res = await reader.decodeFromImageUrl(url); log('✅ ZXing 파일'); handleResult(res.getText()); }
-      finally { URL.revokeObjectURL(url); }
-      return;
-    } catch(e) { log('ZXing 파일 실패: ' + String(e).slice(0,40)); }
-
-    log('❌ QR코드를 찾지 못했습니다');
-    setCamErr('QR코드를 찾지 못했습니다'); setPhase('error');
+      const res = await reader.decodeFromImageUrl(url);
+      URL.revokeObjectURL(url);
+      const text = res.getText();
+      log('✅ ZXing 파일: ' + text.slice(0, 80));
+      handleResult(text);
+    } catch(_) {
+      // fallback: qr-scanner
+      try {
+        const QS = (await import('qr-scanner')).default;
+        const res = await QS.scanImage(file, { returnDetailedScanResult: true });
+        const text = typeof res === 'string' ? res : (res as any)?.data ?? String(res);
+        log('✅ QS 파일: ' + text.slice(0, 80));
+        handleResult(text);
+      } catch(_2) {
+        log('❌ QR코드를 찾지 못했습니다');
+        setCamErr('QR코드를 찾지 못했습니다'); setPhase('error');
+      }
+    }
   };
 
   const save = async () => {
     if (!result) return;
     setSaving(true);
     try {
-      const isUrl = /^https?:\/\//i.test(result);
-      await apiRequest('POST', '/qrs', {
-        type: isUrl ? 'url' : 'text', title: result.slice(0,40),
-        content: result, description: result, category: 'general', tags: [], image: '',
-      });
-      setSaveMsg('저장되었습니다'); setTimeout(() => setSaveMsg(null), 2000); onSaved();
-    } catch(e: any) {
-      setSaveMsg('저장 실패: ' + String(e?.message??e).slice(0,40));
-      setTimeout(() => setSaveMsg(null), 2500);
-    } finally { setSaving(false); }
+      await apiRequest('POST', '/qrs', { title: result.slice(0,40), type: 'url', description: result });
+      onSaved();
+    } catch(e: any) { alert('저장 실패: '+(e?.message??e)); }
+    finally { setSaving(false); }
   };
 
   useEffect(() => { startScanner('environment'); return stopAll; }, []);
 
+  const logColor = (l: string) =>
+    l.includes('✅') ? '#4ade80'
+    : l.includes('❌') || l.includes('오류') ? '#f87171'
+    : l.includes('ZXing') || l.includes('해상도') ? '#93c5fd'
+    : l.includes('카메라') ? '#a5b4fc'
+    : '#9ca3af';
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      style={{ position:'fixed', top:0, left:0, right:0, bottom:'84px', display:'flex', flexDirection:'column', background:'#0a0f1a', zIndex:40, fontFamily:'Manrope, sans-serif' }}
-    >
-      {/* ── 헤더 ── */}
-      <div style={{
-        position:'absolute', top:0, left:0, right:0, zIndex:20,
-        padding:'16px 20px 12px',
-        background:'linear-gradient(to bottom, rgba(0,96,103,0.95) 0%, rgba(0,96,103,0.0) 100%)',
-        display:'flex', alignItems:'center', justifyContent:'space-between',
-      }}>
-        <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
-          <div style={{ width:38, height:38, borderRadius:14, background:'rgba(255,255,255,0.15)', display:'flex', alignItems:'center', justifyContent:'center', backdropFilter:'blur(10px)' }}>
-            <Scan size={20} color="#fff" />
-          </div>
-          <div>
-            <p style={{ color:'#fff', fontSize:16, fontWeight:800, margin:0, letterSpacing:'-0.3px' }}>QR 스캔</p>
-            <p style={{ color:'rgba(255,255,255,0.65)', fontSize:11, margin:0, fontWeight:500 }}>
-              {phase === 'scanning' ? '코드를 박스 안에 맞춰주세요' : phase === 'loading' ? '카메라 준비 중...' : phase === 'result' ? '스캔 완료!' : phase === 'error' ? '오류 발생' : '준비'}
-            </p>
-          </div>
-        </div>
-        <div style={{ display:'flex', gap:8 }}>
-          <button
-            onClick={() => setShowLog(v => !v)}
-            style={{ width:36, height:36, borderRadius:12, background:'rgba(255,255,255,0.12)', border:'none', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', backdropFilter:'blur(10px)' }}
-          >
-            <span style={{ fontSize:14 }}>{dbg.some(l => l.includes('❌')) ? '⚠️' : '📋'}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* ── 카메라 뷰 ── */}
-      <div style={{ position:'relative', flex:'1 1 0', overflow:'hidden' }}>
+    <div style={{
+      position:'fixed', top:0, left:0, right:0, bottom:'84px',
+      display:'flex', flexDirection:'column', background:'#000', zIndex:40,
+    }}>
+      {/* 카메라 뷰 */}
+      <div style={{position:'relative', flex:'1 1 0', overflow:'hidden', minHeight:'100px'}}>
         <video ref={videoRef}
-          style={{ position:'absolute', top:0, left:0, width:'100%', height:'100%', objectFit:'cover', background:'#0a0f1a' }}
-          muted playsInline autoPlay
-        />
-        <canvas ref={canvasRef} style={{ display:'none' }} />
+          style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',objectFit:'cover',display:'block',background:'#111'}}
+          muted playsInline autoPlay />
 
-        {/* 스캔 가이드 박스 */}
-        {phase === 'scanning' && (
-          <div style={{ position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center', paddingBottom:'60px' }}>
-            {/* 어두운 오버레이 (박스 외부) */}
-            <div style={{ position:'absolute', inset:0 }}>
-              <div style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.5)' }} />
-            </div>
-            {/* 스캔 박스 */}
-            <div style={{ position:'relative', width:'72vw', maxWidth:280, aspectRatio:'1', zIndex:2 }}>
-              {/* 박스 외부 어둡게 */}
-              <div style={{
-                position:'absolute',
-                inset:0,
-                boxShadow:'0 0 0 200vw rgba(0,0,0,0.5)',
-                borderRadius:20,
-              }} />
-              {/* 모서리 장식 */}
-              {[
-                { top:0, left:0,     borderTop:'3px solid #00c4ce', borderLeft:'3px solid #00c4ce',   borderTopLeftRadius:16 },
-                { top:0, right:0,    borderTop:'3px solid #00c4ce', borderRight:'3px solid #00c4ce',  borderTopRightRadius:16 },
-                { bottom:0, left:0,  borderBottom:'3px solid #00c4ce', borderLeft:'3px solid #00c4ce', borderBottomLeftRadius:16 },
-                { bottom:0, right:0, borderBottom:'3px solid #00c4ce', borderRight:'3px solid #00c4ce', borderBottomRightRadius:16 },
-              ].map((s, i) => (
-                <div key={i} style={{ position:'absolute', width:32, height:32, ...s }} />
+        {phase==='scanning' && (
+          <div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',width:'72%',paddingTop:'72%',pointerEvents:'none'}}>
+            <div style={{position:'absolute',inset:0}}>
+              {([
+                {top:0,left:0,borderTop:'3px solid #6366f1',borderLeft:'3px solid #6366f1'},
+                {top:0,right:0,borderTop:'3px solid #6366f1',borderRight:'3px solid #6366f1'},
+                {bottom:0,left:0,borderBottom:'3px solid #6366f1',borderLeft:'3px solid #6366f1'},
+                {bottom:0,right:0,borderBottom:'3px solid #6366f1',borderRight:'3px solid #6366f1'},
+              ] as React.CSSProperties[]).map((s,i)=>(
+                <div key={i} style={{position:'absolute',width:'28px',height:'28px',...s}}/>
               ))}
-              {/* 스캔 라인 애니메이션 */}
-              <div style={{
-                position:'absolute', left:4, right:4, height:2,
-                background:'linear-gradient(90deg, transparent, #00c4ce, #006067, #00c4ce, transparent)',
-                borderRadius:2,
-                animation:'scanline 2s ease-in-out infinite',
-                top:'50%',
-              }} />
-            </div>
-            {/* 하단 안내 텍스트 */}
-            <div style={{
-              position:'absolute', bottom:'20px', left:0, right:0,
-              display:'flex', justifyContent:'center',
-            }}>
-              <div style={{
-                background:'rgba(0,96,103,0.75)', backdropFilter:'blur(12px)',
-                borderRadius:20, padding:'8px 20px', border:'1px solid rgba(0,196,206,0.3)',
-              }}>
-                <p style={{ color:'#a7f3f7', fontSize:12, fontWeight:600, margin:0 }}>📷 QR코드를 박스 안에 맞춰주세요</p>
-              </div>
+              <div style={{position:'absolute',inset:0,boxShadow:'0 0 0 2000px rgba(0,0,0,0.4)',borderRadius:'4px'}}/>
             </div>
           </div>
         )}
-
-        {/* 로딩 오버레이 */}
-        {phase === 'loading' && (
-          <div style={{ position:'absolute', inset:0, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', background:'rgba(10,15,26,0.7)', gap:16 }}>
-            <div style={{ width:60, height:60, borderRadius:20, background:'rgba(0,96,103,0.6)', display:'flex', alignItems:'center', justifyContent:'center', border:'1px solid rgba(0,196,206,0.3)' }}>
-              <Loader2 size={28} color="#00c4ce" style={{ animation:'spin 1s linear infinite' }} />
-            </div>
-            <p style={{ color:'#a7f3f7', fontSize:14, fontWeight:600, margin:0 }}>카메라 준비 중...</p>
+        {phase==='loading' && (
+          <div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(0,0,0,0.6)'}}>
+            <p style={{color:'#facc15',fontSize:'15px'}}>⏳ 카메라 준비 중...</p>
           </div>
         )}
 
         {/* 로그 오버레이 */}
-        <AnimatePresence>
-          {showLog && (
-            <motion.div
-              initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}
-              onClick={() => setShowLog(false)}
-              style={{ position:'absolute', inset:0, background:'rgba(10,15,26,0.95)', overflowY:'auto', padding:'60px 16px 16px', zIndex:30 }}
-            >
-              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:12 }}>
-                <p style={{ color:'#00c4ce', fontSize:13, fontWeight:700, margin:0 }}>📋 디버그 로그</p>
-                <p style={{ color:'#475569', fontSize:11, margin:0 }}>탭하면 닫힘</p>
-              </div>
-              {dbg.length === 0
-                ? <p style={{ color:'#475569', fontSize:12 }}>로그 없음</p>
-                : dbg.map((l, i) => (
-                  <div key={i} style={{
-                    color: l.includes('✅') ? '#4ade80' : l.includes('❌') ? '#f87171' : '#64748b',
-                    fontSize:11, fontFamily:'monospace', lineHeight:1.8,
-                    borderBottom:'1px solid #1e293b', paddingBottom:2,
-                  }}>{l}</div>
-                ))
-              }
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* 스캔 라인 CSS */}
-        <style>{`
-          @keyframes scanline {
-            0%   { top: 10%; opacity: 0; }
-            10%  { opacity: 1; }
-            90%  { opacity: 1; }
-            100% { top: 90%; opacity: 0; }
-          }
-          @keyframes spin {
-            from { transform: rotate(0deg); }
-            to   { transform: rotate(360deg); }
-          }
-          @keyframes pulse-ring {
-            0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0,196,206,0.4); }
-            70%  { transform: scale(1);    box-shadow: 0 0 0 12px rgba(0,196,206,0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0,196,206,0); }
-          }
-        `}</style>
+        {showLog && (
+          <div onClick={()=>setShowLog(false)} style={{
+            position:'absolute',top:0,left:0,right:0,bottom:0,
+            background:'rgba(0,0,0,0.88)',overflowY:'auto',padding:'10px',zIndex:10,
+          }}>
+            <p style={{color:'#475569',fontSize:'10px',margin:'0 0 6px',textAlign:'center'}}>탭하면 닫힘</p>
+            {dbg.length===0
+              ? <p style={{color:'#475569',fontSize:'11px'}}>로그 없음</p>
+              : dbg.map((l,i)=>(
+                <div key={i} style={{color:logColor(l),fontSize:'11px',fontFamily:'monospace',lineHeight:'1.7',borderBottom:'1px solid #1e293b',paddingBottom:'1px'}}>{l}</div>
+              ))
+            }
+          </div>
+        )}
       </div>
 
-      {/* ── 하단 컨트롤 패널 ── */}
-      <div style={{
-        flex:'0 0 auto',
-        background:'linear-gradient(to top, #0a0f1a 0%, rgba(10,15,26,0.97) 100%)',
-        padding:'12px 16px 16px',
-        borderTop:'1px solid rgba(255,255,255,0.06)',
-      }}>
-
-        {/* 에러 상태 */}
-        {phase === 'error' && (
-          <motion.div
-            initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }}
-            style={{
-              background:'rgba(239,68,68,0.1)', border:'1px solid rgba(239,68,68,0.25)',
-              borderRadius:16, padding:'12px 14px', marginBottom:10,
-              display:'flex', alignItems:'center', gap:10,
-            }}
-          >
-            <div style={{ width:36, height:36, borderRadius:12, background:'rgba(239,68,68,0.15)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
-              <span style={{ fontSize:18 }}>⚠️</span>
-            </div>
-            <p style={{ color:'#fca5a5', fontSize:12, fontWeight:600, margin:0, flex:1 }}>{camErr}</p>
-            <button
-              onClick={() => startScanner(facingMode)}
-              style={{ padding:'7px 14px', borderRadius:10, border:'none', background:'rgba(239,68,68,0.2)', color:'#fca5a5', fontSize:12, cursor:'pointer', fontWeight:700, whiteSpace:'nowrap' }}
-            >재시도</button>
-          </motion.div>
+      {/* 컨트롤 패널 */}
+      <div style={{flex:'0 0 auto',background:'#0f172a',padding:'6px 10px',display:'flex',flexDirection:'column',gap:'5px',borderTop:'1px solid #1e293b'}}>
+        {phase==='error' && (
+          <div style={{display:'flex',alignItems:'center',gap:'8px'}}>
+            <span style={{color:'#f87171',fontSize:'12px',flex:1}}>❌ {camErr}</span>
+            <button onClick={()=>startScanner('environment')} style={{padding:'5px 10px',borderRadius:'6px',border:'none',background:'#374151',color:'#fff',fontSize:'12px',cursor:'pointer'}}>🔁 재시도</button>
+          </div>
         )}
-
-        {/* 결과 상태 */}
-        {phase === 'result' && result && (
-          <motion.div
-            initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }}
-            style={{
-              background:'linear-gradient(135deg, rgba(0,96,103,0.25), rgba(0,123,131,0.15))',
-              border:'1px solid rgba(0,196,206,0.25)',
-              borderRadius:20, padding:'14px 16px', marginBottom:10,
-            }}
-          >
-            <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:10 }}>
-              <div style={{ width:36, height:36, borderRadius:12, background:'rgba(0,196,206,0.15)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, animation:'pulse-ring 2s infinite' }}>
-                <Check size={18} color="#00c4ce" />
-              </div>
-              <div style={{ flex:1, minWidth:0 }}>
-                <p style={{ color:'#a7f3f7', fontSize:11, fontWeight:700, margin:'0 0 2px', textTransform:'uppercase', letterSpacing:'0.5px' }}>인식 완료</p>
-                <p style={{ color:'#e2e8f0', fontSize:12, margin:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{result}</p>
-              </div>
-            </div>
-            {saveMsg && (
-              <p style={{ color: saveMsg.includes('실패') ? '#f87171' : '#4ade80', fontSize:11, fontWeight:600, margin:'0 0 8px', textAlign:'center' }}>{saveMsg}</p>
-            )}
-            <div style={{ display:'flex', gap:8 }}>
-              {/^https?:\/\//i.test(result) && (
-                <a href={result} target="_blank" rel="noopener noreferrer"
-                  style={{ flex:1, padding:'10px', borderRadius:12, background:'rgba(0,96,103,0.4)', color:'#a7f3f7', textDecoration:'none', fontSize:12, fontWeight:700, textAlign:'center', border:'1px solid rgba(0,196,206,0.2)' }}
-                >🔗 열기</a>
-              )}
-              <button onClick={save} disabled={saving}
-                style={{ flex:1, padding:'10px', borderRadius:12, border:'none', background:'linear-gradient(135deg,#006067,#007b83)', color:'#fff', fontSize:12, cursor:'pointer', fontWeight:700 }}
-              >{saving ? '저장 중...' : '💾 저장'}</button>
-              <button onClick={() => startScanner(facingMode)}
-                style={{ padding:'10px 14px', borderRadius:12, border:'1px solid rgba(255,255,255,0.1)', background:'rgba(255,255,255,0.06)', color:'#94a3b8', fontSize:12, cursor:'pointer', fontWeight:600 }}
-              >재스캔</button>
-            </div>
-          </motion.div>
-        )}
-
-        {/* 카메라 전환 + 이미지 버튼 */}
-        <div style={{ display:'flex', gap:10, justifyContent:'center' }}>
-          <button
-            onClick={() => startScanner('environment')}
-            style={{
-              flex:1, padding:'12px 8px', borderRadius:16, border:'none', cursor:'pointer', fontWeight:700, fontSize:12,
-              background: facingMode === 'environment' ? 'linear-gradient(135deg,#006067,#007b83)' : 'rgba(255,255,255,0.07)',
-              color: facingMode === 'environment' ? '#fff' : '#64748b',
-              boxShadow: facingMode === 'environment' ? '0 4px 16px rgba(0,96,103,0.4)' : 'none',
-              border: facingMode === 'environment' ? 'none' : '1px solid rgba(255,255,255,0.08)',
-              display:'flex', alignItems:'center', justifyContent:'center', gap:6,
-              transition:'all 0.2s',
-            }}
-          >
-            <Camera size={15} /> 후면
+        <div style={{display:'flex',alignItems:'center',gap:'6px'}}>
+          {phase==='scanning' && <p style={{color:'#a5f3fc',fontSize:'11px',margin:0,flex:1}}>📷 QR코드를 박스에 맞춰주세요</p>}
+          {phase==='loading' && <p style={{color:'#fbbf24',fontSize:'11px',margin:0,flex:1}}>⏳ 준비 중...</p>}
+          <button onClick={()=>setShowLog(v=>!v)} style={{
+            flexShrink:0, padding:'4px 8px', borderRadius:'5px', border:'1px solid #334155',
+            background: dbg.some(l=>l.includes('❌')) ? '#450a0a' : '#1e293b',
+            color: dbg.some(l=>l.includes('❌')) ? '#f87171' : '#64748b',
+            fontSize:'10px', cursor:'pointer', whiteSpace:'nowrap',
+          }}>
+            {dbg.some(l=>l.includes('❌')) ? '❌ 오류' : `📋 로그${dbg.length}`} {showLog?'▲':'▼'}
           </button>
-          <button
-            onClick={() => startScanner('user')}
-            style={{
-              flex:1, padding:'12px 8px', borderRadius:16, border:'none', cursor:'pointer', fontWeight:700, fontSize:12,
-              background: facingMode === 'user' ? 'linear-gradient(135deg,#006067,#007b83)' : 'rgba(255,255,255,0.07)',
-              color: facingMode === 'user' ? '#fff' : '#64748b',
-              boxShadow: facingMode === 'user' ? '0 4px 16px rgba(0,96,103,0.4)' : 'none',
-              border: facingMode === 'user' ? 'none' : '1px solid rgba(255,255,255,0.08)',
-              display:'flex', alignItems:'center', justifyContent:'center', gap:6,
-              transition:'all 0.2s',
-            }}
-          >
-            <FlipHorizontal size={15} /> 전면
-          </button>
-          <label style={{ cursor:'pointer', flex:1 }}>
-            <div style={{
-              padding:'12px 8px', borderRadius:16, background:'rgba(255,255,255,0.07)',
-              color:'#64748b', fontSize:12, fontWeight:700, textAlign:'center',
-              border:'1px solid rgba(255,255,255,0.08)',
-              display:'flex', alignItems:'center', justifyContent:'center', gap:6,
-            }}>
-              <ImageIcon size={15} /> 이미지
-            </div>
-            <input type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; e.target.value=''; if(f) scanFile(f); }} style={{ display:'none' }} />
+        </div>
+        <div style={{display:'flex',gap:'6px',justifyContent:'center',alignItems:'center'}}>
+          {(phase==='scanning'||phase==='loading') && <>
+            <button onClick={()=>startScanner('environment')} style={{padding:'7px 14px',borderRadius:'7px',border:'none',background:'#374151',color:'#fff',fontSize:'12px',cursor:'pointer',fontWeight:600}}>🔄 후면</button>
+            <button onClick={()=>startScanner('user')} style={{padding:'7px 14px',borderRadius:'7px',border:'none',background:'#374151',color:'#fff',fontSize:'12px',cursor:'pointer',fontWeight:600}}>🔄 전면</button>
+          </>}
+          <label style={{cursor:'pointer'}}>
+            <div style={{padding:'7px 14px',borderRadius:'7px',background:'#1e293b',color:'#94a3b8',fontSize:'11px',fontWeight:600}}>📁 이미지</div>
+            <input type="file" accept="image/*" onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)scanFile(f);}} style={{display:'none'}}/>
           </label>
         </div>
+        {phase==='result' && result && (
+          <div style={{background:'#1a2a1a',borderRadius:'8px',padding:'8px 10px'}}>
+            <p style={{color:'#4ade80',fontWeight:700,margin:'0 0 4px',fontSize:'12px'}}>✅ QR 인식 완료</p>
+            <p style={{wordBreak:'break-all',color:'#e5e7eb',margin:'0 0 6px',fontSize:'11px',maxHeight:'36px',overflowY:'auto'}}>{result}</p>
+            <div style={{display:'flex',gap:'5px',flexWrap:'wrap'}}>
+              {result.startsWith('http') && (
+                <a href={result} target="_blank" rel="noopener noreferrer" style={{padding:'5px 10px',borderRadius:'6px',background:'#2563eb',color:'#fff',textDecoration:'none',fontSize:'11px',fontWeight:600}}>🔗 열기</a>
+              )}
+              <button onClick={save} disabled={saving} style={{padding:'5px 10px',borderRadius:'6px',border:'none',background:'#16a34a',color:'#fff',fontSize:'11px',cursor:'pointer',fontWeight:600}}>{saving?'저장 중...':'💾 저장'}</button>
+              <button onClick={()=>startScanner('environment')} style={{padding:'5px 10px',borderRadius:'6px',border:'none',background:'#374151',color:'#fff',fontSize:'11px',cursor:'pointer',fontWeight:600}}>🔁 재스캔</button>
+            </div>
+          </div>
+        )}
       </div>
-    </motion.div>
+    </div>
   );
 };
-
 
 // ─── LibraryScreen ─────────────────────────────────────────────────────────
 const LibraryScreen = ({ items, setView, viewKey, setEditingItem, onRefresh }: { items: LinkQR[]; setView: (v: View) => void; viewKey: string; setEditingItem: (item: LinkQR) => void; onRefresh: () => void }) => {
