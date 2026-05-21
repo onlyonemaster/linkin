@@ -1360,7 +1360,15 @@ const ScanScreen = ({ onBack, onSaved }: {
     if (!result) return;
     setSaving(true);
     try {
-      await apiRequest('POST', '/qrs', { title: result.slice(0,40), type: 'url', description: result });
+      const isUrl = /^https?:\/\//i.test(result);
+      await apiRequest('POST', '/qrs', {
+        type: isUrl ? 'url' : 'text',
+        title: result.slice(0, 40),
+        content: result,
+        description: result,
+        category: 'general',
+        tags: [],
+      });
       onSaved();
     } catch(e: any) { alert('저장 실패: '+(e?.message??e)); }
     finally { setSaving(false); }
