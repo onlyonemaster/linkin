@@ -1178,6 +1178,7 @@ function generateVCard(vcard: { name: string; phone: string; email: string; org:
   return `BEGIN:VCARD\nVERSION:3.0\nFN:${vcard.name}\nORG:${vcard.org}\nTITLE:${vcard.job}\nTEL;TYPE=CELL:${vcard.phone}\nEMAIL:${vcard.email}\nURL:${vcard.url}\nEND:VCARD`;
 }
 
+// ─── ScanScreen ─────────────────────────────────────────────────────────────
 const ScanScreen = ({ onBack, onSaved }: {
   onBack: () => void; viewKey?: string; onSaved: () => void;
 }) => {
@@ -1188,10 +1189,11 @@ const ScanScreen = ({ onBack, onSaved }: {
   const [dbg,     setDbg]     = useState<string[]>([]);
   const [showLog, setShowLog] = useState(false);
 
-  const videoRef   = useRef<HTMLVideoElement>(null);
-  const readerRef  = useRef<any>(null);
-  const activeRef  = useRef(false);
-  const tokenRef   = useRef(0);
+  const videoRef    = useRef<HTMLVideoElement>(null);
+  const streamRef   = useRef<MediaStream|null>(null);
+  const controlsRef = useRef<any>(null);   // ZXing controls
+  const activeRef   = useRef(false);
+  const tokenRef    = useRef(0);
 
   const log = (msg: string) => {
     console.log('[QR]', msg);
@@ -1201,17 +1203,17 @@ const ScanScreen = ({ onBack, onSaved }: {
   const stopAll = useCallback(() => {
     activeRef.current = false;
     tokenRef.current = -1;
-    try { readerRef.current?.reset?.(); } catch(_) {}
-    readerRef.current = null;
+    // ZXing controls 정지
+    try { controlsRef.current?.stop(); } catch(_) {}
+    controlsRef.current = null;
+    // 카메라 스트림 정지
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(t => t.stop());
+      streamRef.current = null;
+    }
     const v = videoRef.current;
     if (v) {
-      try {
-        if (v.srcObject) {
-          (v.srcObject as MediaStream).getTracks().forEach(t => t.stop());
-        }
-        v.srcObject = null;
-        v.pause();
-      } catch(_) {}
+      try { v.srcObject = null; v.pause(); } catch(_) {}
     }
   }, []);
 
@@ -1233,93 +1235,119 @@ const ScanScreen = ({ onBack, onSaved }: {
     log(`카메라 시작 (${face})`);
 
     try {
-      // ZXing 동적 로드
-      const { BrowserQRCodeReader, IScannerControls } = await import('@zxing/browser');
+      // ── 1. 먼저 getUserMedia로 직접 카메라 획득 (iOS 포함 모든 브라우저 호환) ──
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: face },
+          width:  { ideal: 1280 },
+          height: { ideal: 720 },
+        },
+        audio: false,
+      });
+
+      if (tokenRef.current !== myToken) {
+        stream.getTracks().forEach(t => t.stop());
+        return;
+      }
+
+      streamRef.current = stream;
+      const vid = videoRef.current!;
+      vid.srcObject = stream;
+      vid.setAttribute('playsinline', 'true');
+      vid.setAttribute('webkit-playsinline', 'true');
+      vid.muted = true;
+
+      // 비디오 재생 대기
+      await new Promise<void>((resolve) => {
+        if (vid.readyState >= 2) { resolve(); return; }
+        const onLoad = () => { vid.removeEventListener('loadeddata', onLoad); resolve(); };
+        vid.addEventListener('loadeddata', onLoad);
+        setTimeout(resolve, 3000);
+      });
+      try { await vid.play(); } catch(_) {}
+
       if (tokenRef.current !== myToken) return;
-      log('ZXing 엔진 로드 완료');
 
-      // 사용 가능한 카메라 목록
-      const devices = await BrowserQRCodeReader.listVideoInputDevices();
-      log(`카메라 ${devices.length}개 감지`);
+      const settings = stream.getVideoTracks()[0]?.getSettings?.() ?? {};
+      log(`카메라 연결: ${settings.width ?? '?'}x${settings.height ?? '?'}`);
+      setPhase('scanning');
 
-      // 원하는 방향의 카메라 선택
-      let deviceId: string | undefined;
-      const preferred = devices.find(d =>
-        face === 'environment'
-          ? /back|rear|environment|후면/i.test(d.label)
-          : /front|user|전면/i.test(d.label)
-      );
-      deviceId = preferred?.deviceId ?? devices[devices.length > 1 ? (face === 'environment' ? devices.length - 1 : 0) : 0]?.deviceId;
-      if (deviceId) log(`선택: ${devices.find(d=>d.deviceId===deviceId)?.label?.slice(0,30)}`);
+      // ── 2. ZXing decodeFromVideoElement (이미 연결된 video 사용) ──
+      const { BrowserQRCodeReader } = await import('@zxing/browser');
+      if (tokenRef.current !== myToken) return;
+
+      log('ZXing 엔진 로드 완료 - 스캔 시작');
 
       const reader = new BrowserQRCodeReader(undefined, {
-        delayBetweenScanAttempts: 100,
+        delayBetweenScanAttempts: 150,
         delayBetweenScanSuccess: 500,
       });
-      readerRef.current = reader;
-      if (tokenRef.current !== myToken) return;
 
-      const vid = videoRef.current!;
-      setPhase('scanning');
-      log('스캔 시작 - ZXing (흐린 이미지 대응)');
-
-      // ZXing으로 연속 스캔
-      const controls = await reader.decodeFromVideoDevice(
-        deviceId,
+      const controls = await reader.decodeFromVideoElement(
         vid,
-        (result, err, controls) => {
-          if (!activeRef.current || tokenRef.current !== myToken) {
-            controls?.stop();
-            return;
-          }
-          if (result) {
-            const text = result.getText();
-            log('✅ ZXing: ' + text.slice(0, 80));
+        (res, err) => {
+          if (!activeRef.current || tokenRef.current !== myToken) return;
+          if (res) {
+            const text = res.getText();
+            log('✅ QR 인식: ' + text.slice(0, 80));
             handleResult(text);
           }
-          // err는 "NotFoundException" (미인식)이 정상 - 무시
+          // err = NotFoundException (미인식) → 정상, 무시
         }
       );
 
-      // 카메라 정보 로그
+      if (tokenRef.current !== myToken) {
+        controls.stop();
+        return;
+      }
+
+      controlsRef.current = controls;
+
       setTimeout(() => {
         if (!activeRef.current) return;
         const v = videoRef.current;
-        if (v) log(`해상도: ${v.videoWidth}x${v.videoHeight} / 크기: ${v.clientWidth}x${v.clientHeight}`);
+        if (v) log(`해상도: ${v.videoWidth}x${v.videoHeight}`);
       }, 1000);
 
     } catch(e: any) {
       if (tokenRef.current !== myToken) return;
-      const msg = String(e?.message ?? e).slice(0, 80);
-      log('❌ 오류: ' + msg);
-      if (msg.includes('Permission') || msg.includes('NotAllowed')) {
+      const name = String(e?.name ?? '');
+      const msg  = String(e?.message ?? e).slice(0, 80);
+      log('❌ 오류: ' + name + ' ' + msg);
+      if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || msg.includes('Permission') || msg.includes('NotAllowed')) {
         setCamErr('카메라 권한을 허용해 주세요');
+      } else if (name === 'NotFoundError') {
+        setCamErr('카메라를 찾을 수 없습니다');
+      } else if (name === 'NotReadableError') {
+        setCamErr('카메라가 다른 앱에서 사용 중입니다');
       } else {
-        setCamErr('카메라 오류: ' + msg.slice(0, 40));
+        setCamErr('카메라 오류: ' + (name || msg).slice(0, 40));
       }
       setPhase('error');
     }
   }, [stopAll, handleResult]);
 
   const scanFile = async (file: File) => {
+    stopAll();
     setPhase('loading'); setCamErr(null); setResult(null); setDbg([]);
     log('이미지 파일 스캔 중...');
     try {
       const { BrowserQRCodeReader } = await import('@zxing/browser');
       const reader = new BrowserQRCodeReader();
       const url = URL.createObjectURL(file);
-      const res = await reader.decodeFromImageUrl(url);
-      URL.revokeObjectURL(url);
-      const text = res.getText();
-      log('✅ ZXing 파일: ' + text.slice(0, 80));
-      handleResult(text);
+      try {
+        const res = await reader.decodeFromImageUrl(url);
+        log('✅ ZXing 파일: ' + res.getText().slice(0, 80));
+        handleResult(res.getText());
+      } finally {
+        URL.revokeObjectURL(url);
+      }
     } catch(_) {
-      // fallback: qr-scanner
       try {
         const QS = (await import('qr-scanner')).default;
         const res = await QS.scanImage(file, { returnDetailedScanResult: true });
         const text = typeof res === 'string' ? res : (res as any)?.data ?? String(res);
-        log('✅ QS 파일: ' + text.slice(0, 80));
+        log('✅ qr-scanner 파일: ' + text.slice(0, 80));
         handleResult(text);
       } catch(_2) {
         log('❌ QR코드를 찾지 못했습니다');
@@ -1357,9 +1385,8 @@ const ScanScreen = ({ onBack, onSaved }: {
         <video ref={videoRef}
           style={{position:'absolute',top:0,left:0,width:'100%',height:'100%',objectFit:'cover',display:'block',background:'#111'}}
           muted playsInline autoPlay />
-
         {phase==='scanning' && (
-          <div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',width:'72%',paddingTop:'72%',pointerEvents:'none'}}>
+          <div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-60%)',width:'72%',paddingTop:'72%',pointerEvents:'none'}}>
             <div style={{position:'absolute',inset:0}}>
               {([
                 {top:0,left:0,borderTop:'3px solid #6366f1',borderLeft:'3px solid #6366f1'},
@@ -1378,8 +1405,6 @@ const ScanScreen = ({ onBack, onSaved }: {
             <p style={{color:'#facc15',fontSize:'15px'}}>⏳ 카메라 준비 중...</p>
           </div>
         )}
-
-        {/* 로그 오버레이 */}
         {showLog && (
           <div onClick={()=>setShowLog(false)} style={{
             position:'absolute',top:0,left:0,right:0,bottom:0,
@@ -1395,7 +1420,6 @@ const ScanScreen = ({ onBack, onSaved }: {
           </div>
         )}
       </div>
-
       {/* 컨트롤 패널 */}
       <div style={{flex:'0 0 auto',background:'#0f172a',padding:'6px 10px',display:'flex',flexDirection:'column',gap:'5px',borderTop:'1px solid #1e293b'}}>
         {phase==='error' && (
