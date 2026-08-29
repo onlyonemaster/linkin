@@ -1995,7 +1995,7 @@ const ShoppingScreen = ({ products, viewKey, onRefresh }: { products: Product[];
   const groupedForList = [
     { key: 'html', label: 'HTML 위젯', items: products.filter((p) => p.displayType === 'html') },
     { key: 'featured', label: '인기 상품 (가로형)', items: products.filter((p) => p.displayType === 'featured') },
-    { key: 'list', label: '전체 상품 (세로형)', items: products.filter((p) => p.displayType === 'list') },
+    { key: 'list', label: '리스트형', items: products.filter((p) => p.displayType === 'list') },
   ];
 
   return (

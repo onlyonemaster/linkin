@@ -35,7 +35,12 @@
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; }
+  /* 전체 글자 크기를 약 2pt(≈2.67px) 키움: 16px 기준 → 18.5px.
+     Tailwind가 rem 단위를 쓰므로 루트 폰트만 키우면 앱 전반이 비례 확대된다. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: 18.5px;
+  }
   body {
     @apply bg-surface text-on-surface font-sans antialiased;
     font-family: var(--font-app, "Pretendard", "Manrope", ui-sans-serif, system-ui, sans-serif);
