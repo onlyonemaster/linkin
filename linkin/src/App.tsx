@@ -15,6 +15,7 @@ import { ko } from 'date-fns/locale';
 import { toPng } from 'html-to-image';
 import { useAuth } from './AuthContext';
 import { cn } from './lib/utils';
+import FontPicker from './components/FontPicker';
 
 // ─── API Client ────────────────────────────────────────────────────────────
 const BASE_URL = '/api';
@@ -333,7 +334,7 @@ const PWAInstallBanner = () => {
 };
 
 const BottomNav = ({ currentView, setView, isAdmin }: { currentView: View; setView: (v: View) => void; isAdmin: boolean }) => (
-  <nav className="fixed bottom-0 left-0 w-full bg-white pt-3 pb-8 px-2 flex justify-around items-center z-50 rounded-t-3xl shadow-[0_-10px_30px_rgba(0,0,0,0.08)] border-t border-surface-container-low">
+  <nav className="fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-lg pt-3 pb-8 px-2 flex justify-around items-center z-50 rounded-t-[2rem] shadow-[0_-8px_28px_-8px_rgba(0,96,103,0.14)] border-t border-outline-variant/40">
     {[
       { id: 'home', icon: Home, label: '홈' },
       { id: 'create', icon: Plus, label: '만들기' },
@@ -405,16 +406,16 @@ const LoginScreen = ({ sponsorUid = '' }: { sponsorUid?: string }) => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-surface space-y-8">
       <div className="flex flex-col items-center space-y-4">
-        <div className="w-20 h-20 rounded-3xl overflow-hidden shadow-xl ring-1 ring-black/5 bg-white">
+        <div className="w-20 h-20 rounded-[1.75rem] overflow-hidden shadow-soft-lg ring-1 ring-primary/10 bg-white">
           <img src="/icons/icon-192x192.png" alt="LinkIn" className="w-full h-full object-cover" />
         </div>
         <div className="text-center space-y-1">
-          <h1 className="text-2xl font-extrabold tracking-tight text-primary">LinkIn</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight text-primary">LinkIn</h1>
           <p className="text-xs text-on-surface-variant">링크 저장, QR 관리, 그리고 당신의 일기</p>
         </div>
       </div>
 
-      <div className="w-full max-w-sm bg-white p-8 rounded-[2rem] shadow-sm border border-outline-variant space-y-6">
+      <div className="w-full max-w-sm bg-white p-8 rounded-[2rem] shadow-soft-lg border border-outline-variant/50 space-y-6">
         {sponsorUid && (
           <div className="p-3 rounded-2xl bg-primary/5 border border-primary/20 text-center">
             <p className="text-[11px] font-bold text-primary">🎁 공유 링크로 가입 중</p>
@@ -2218,7 +2219,7 @@ const SettingsScreen = ({ user, onBack, viewKey, setView }: { user: any; onBack:
 
   return (
     <motion.div key={viewKey} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} className="pb-32">
-      <header className="fixed top-0 w-full bg-[#007B83] z-50 flex items-center px-6 py-4 gap-4 text-white shadow-md">
+      <header className="fixed top-0 w-full bg-gradient-to-r from-primary to-primary-container z-50 flex items-center px-6 py-4 gap-4 text-white shadow-soft">
         <button onClick={onBack} className="p-2 rounded-full hover:bg-white/10 transition-colors text-white"><ArrowLeft size={24} /></button>
         <h1 className="text-xl font-extrabold tracking-tight">설정</h1>
       </header>
@@ -2254,6 +2255,9 @@ const SettingsScreen = ({ user, onBack, viewKey, setView }: { user: any; onBack:
             </div>
             <ChevronRight size={18} className="text-outline" />
           </button>
+
+          {/* 글꼴(폰트) 선택 */}
+          <div className="pt-1"><FontPicker /></div>
           <button onClick={handleLogout} className="w-full p-5 bg-red-50 text-red-600 rounded-2xl shadow-sm flex items-center justify-between group">
             <div className="flex items-center gap-4">
               <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center"><LogOut size={20} /></div>
@@ -2263,7 +2267,7 @@ const SettingsScreen = ({ user, onBack, viewKey, setView }: { user: any; onBack:
           </button>
         </section>
         <div className="text-center py-10">
-          <p className="text-[10px] font-bold text-outline uppercase tracking-widest">LinkIn v2.0.0 · MySQL Edition</p>
+          <p className="text-[10px] font-bold text-outline uppercase tracking-widest">LinkIn · 링크 & QR 다이어리</p>
         </div>
       </main>
     </motion.div>
@@ -2566,7 +2570,7 @@ const PricingScreen = ({ onBack, viewKey }: { onBack: () => void; viewKey: strin
 
   return (
     <motion.div key={viewKey} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="pb-32">
-      <header className="fixed top-0 w-full bg-[#007B83] z-50 flex items-center px-6 py-4 gap-4 text-white shadow-md">
+      <header className="fixed top-0 w-full bg-gradient-to-r from-primary to-primary-container z-50 flex items-center px-6 py-4 gap-4 text-white shadow-soft">
         <button onClick={onBack} className="p-2 rounded-full hover:bg-white/10 transition-colors text-white"><ArrowLeft size={24} /></button>
         <h1 className="text-xl font-extrabold tracking-tight">요금제 선택</h1>
       </header>
