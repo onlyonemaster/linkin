@@ -16,6 +16,8 @@ import { toPng } from 'html-to-image';
 import { useAuth } from './AuthContext';
 import { cn } from './lib/utils';
 import FontPicker from './components/FontPicker';
+import ShopPreview from './components/ShopPreview';
+import PhoneMock from './components/PhoneMock';
 
 // ─── API Client ────────────────────────────────────────────────────────────
 const BASE_URL = '/api';
@@ -1989,117 +1991,132 @@ const ShoppingScreen = ({ products, viewKey, onRefresh }: { products: Product[];
     } catch { }
   };
 
+  // 상품 목록을 표시 순서/유형별로 그룹화 (왼쪽 설정 패널의 관리 리스트용)
+  const groupedForList = [
+    { key: 'html', label: 'HTML 위젯', items: products.filter((p) => p.displayType === 'html') },
+    { key: 'featured', label: '인기 상품 (가로형)', items: products.filter((p) => p.displayType === 'featured') },
+    { key: 'list', label: '전체 상품 (세로형)', items: products.filter((p) => p.displayType === 'list') },
+  ];
+
   return (
-    <motion.div key={viewKey} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="pb-32 bg-[#C1D6CC]/30 min-h-screen">
-      <header className="fixed top-0 w-full bg-[#007B83] z-50 px-6 py-4 text-white shadow-md flex justify-between items-center">
+    <motion.div key={viewKey} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="pb-32 bg-surface min-h-screen">
+      <header className="fixed top-0 w-full bg-gradient-to-r from-primary to-primary-container z-50 px-6 py-4 text-white shadow-soft flex justify-between items-center">
         <h1 className="text-2xl font-extrabold tracking-tight flex items-center gap-2"><ShoppingBag size={28} /> 쇼핑</h1>
         <div className="flex items-center gap-2">
-          <button onClick={handleSharePage} className="bg-white/10 text-white p-2 rounded-xl hover:bg-white/20 transition-all"><Share2 size={24} /></button>
+          <button onClick={handleSharePage} className="bg-white/15 text-white p-2 rounded-xl hover:bg-white/25 transition-all press"><Share2 size={22} /></button>
           {!isSponsored && (
-            <button onClick={() => setIsAdding(true)} className="bg-white text-primary p-2 rounded-xl shadow-sm hover:scale-105 transition-all"><Plus size={24} /></button>
+            <button onClick={() => setIsAdding(true)} className="bg-white text-primary px-4 py-2 rounded-xl shadow-sm font-bold text-sm flex items-center gap-1 press"><Plus size={18} /> 상품 추가</button>
           )}
         </div>
       </header>
 
-      <main className="pt-24 space-y-8">
+      <main className="pt-24">
         {isSponsored && (
-          <div className="px-6 pt-4">
-            <div className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-3xl p-5 shadow-md space-y-2">
+          <div className="px-6 pt-2 pb-4 max-w-6xl mx-auto">
+            <div className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-3xl p-5 shadow-soft space-y-2">
               <p className="text-sm font-bold">🎁 공유받은 쇼핑 보관함</p>
               <p className="text-[11px] opacity-90">초대자의 상품 리스트를 그대로 이용 중입니다. 직접 관리하려면 유료 요금제를 구독하세요.</p>
             </div>
           </div>
         )}
-        <section className="px-6 pt-4">
-          <div className="bg-white rounded-[2.5rem] p-8 shadow-sm border border-white flex flex-col items-center text-center space-y-4 relative group">
-            {!isSponsored && <button onClick={() => setIsEditingSettings(true)} className="absolute top-4 right-4 p-2 bg-surface-container-low text-outline rounded-full opacity-0 group-hover:opacity-100 transition-opacity"><Edit size={16} /></button>}
-            <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center overflow-hidden border-4 border-white shadow-md">
-              {shopSettings.shopIcon ? <img src={shopSettings.shopIcon} alt="Shop Icon" className="w-full h-full object-cover" referrerPolicy="no-referrer" /> : <ShoppingBag size={32} className="text-primary" />}
+
+        {/* ── 데스크톱: 왼쪽 설정 패널 + 오른쪽 폰 미리보기 (litt.ly 반대 배치) ── */}
+        <div className="lg:grid lg:grid-cols-[1fr_360px] lg:gap-8 lg:items-start max-w-6xl mx-auto lg:px-6">
+
+          {/* 왼쪽: 설정/관리 패널 (데스크톱 전용) */}
+          <div className="hidden lg:block space-y-6">
+            {/* 쇼핑몰 정보 설정 카드 */}
+            <div className="bg-white rounded-3xl shadow-soft p-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-black flex items-center gap-2"><ShoppingBag size={18} className="text-primary" /> 쇼핑몰 정보</h3>
+                {!isSponsored && (
+                  <button onClick={() => setIsEditingSettings(true)} className="text-xs font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-lg press flex items-center gap-1"><Edit size={13} /> 편집</button>
+                )}
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center overflow-hidden shrink-0">
+                  {shopSettings.shopIcon ? <img src={shopSettings.shopIcon} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" /> : <ShoppingBag size={24} className="text-primary" />}
+                </div>
+                <div className="min-w-0">
+                  <p className="font-bold text-sm truncate">{shopSettings.shopName || '나의 쇼핑 보관함'}</p>
+                  <p className="text-xs text-on-surface-variant line-clamp-2">{shopSettings.shopNotice}</p>
+                </div>
+              </div>
             </div>
-            <div className="space-y-1">
-              <h2 className="text-2xl font-black tracking-tight text-on-surface">{shopSettings.shopName}</h2>
-              <p className="text-sm text-outline font-medium">{shopSettings.shopNotice}</p>
+
+            {/* 상품(카테고리) 관리 리스트 */}
+            <div className="bg-white rounded-3xl shadow-soft p-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-black flex items-center gap-2"><Tag size={18} className="text-primary" /> 상품 관리</h3>
+                {!isSponsored && (
+                  <button onClick={() => setIsAdding(true)} className="text-xs font-bold text-white bg-primary px-3 py-1.5 rounded-lg shadow-sm press flex items-center gap-1"><Plus size={13} /> 상품 추가</button>
+                )}
+              </div>
+
+              {products.length === 0 ? (
+                <div className="py-10 text-center space-y-3">
+                  <div className="w-14 h-14 bg-surface-container-low rounded-full flex items-center justify-center mx-auto text-outline"><ShoppingCart size={26} /></div>
+                  <p className="text-xs text-outline">등록된 상품이 없습니다.<br />오른쪽 미리보기를 보며 상품을 추가해보세요!</p>
+                </div>
+              ) : (
+                <div className="space-y-5">
+                  {groupedForList.filter((g) => g.items.length > 0).map((group) => (
+                    <div key={group.key} className="space-y-2">
+                      <p className="text-[11px] font-black text-outline uppercase tracking-wide px-1">{group.label} · {group.items.length}</p>
+                      <div className="space-y-2">
+                        {group.items.map((product) => (
+                          <div key={product.id} className="flex items-center gap-3 bg-surface-container-low rounded-2xl p-2.5 group/item">
+                            <div className="w-12 h-12 rounded-xl overflow-hidden bg-white shrink-0 flex items-center justify-center">
+                              {product.displayType === 'html'
+                                ? <QrIcon size={20} className="text-outline" />
+                                : <img src={product.image} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" />}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="text-xs font-bold line-clamp-1">{product.displayType === 'html' ? 'HTML 위젯' : product.title}</p>
+                              {product.price && <p className="text-[11px] text-primary font-bold">{product.price}</p>}
+                            </div>
+                            <div className="flex items-center gap-1 shrink-0">
+                              {!isSponsored && <button onClick={() => handleEdit(product)} className="p-1.5 text-blue-500 hover:bg-blue-50 rounded-lg"><Edit size={14} /></button>}
+                              {!isSponsored && <button onClick={() => handleDelete(product.id)} className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg"><Trash2 size={14} /></button>}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
-        </section>
 
-        {products.filter((p) => p.displayType === 'html').length > 0 && (
-          <section className="space-y-4">
-            <div className="px-6"><h3 className="text-lg font-black text-on-surface">추천 상품 (HTML)</h3></div>
-            <div className="flex overflow-x-auto gap-4 px-6 pb-4 no-scrollbar">
-              {products.filter((p) => p.displayType === 'html').map((product) => (
-                <div key={product.id} className="relative group shrink-0">
-                  {!isSponsored && (
-                    <div className="absolute -top-2 -right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                      <button onClick={() => handleEdit(product)} className="p-1.5 bg-blue-500 text-white rounded-full shadow-lg"><Edit size={12} /></button>
-                      <button onClick={() => handleDelete(product.id)} className="p-1.5 bg-red-500 text-white rounded-full shadow-lg"><Trash2 size={12} /></button>
-                    </div>
-                  )}
-                  <div className="bg-white rounded-2xl overflow-hidden shadow-sm" dangerouslySetInnerHTML={{ __html: product.htmlCode || '' }} />
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {products.filter((p) => p.displayType === 'featured').length > 0 && (
-          <section className="space-y-4">
-            <div className="px-6"><h3 className="text-lg font-black text-on-surface">인기 상품</h3></div>
-            <div className="flex overflow-x-auto gap-4 px-6 pb-4 no-scrollbar">
-              {products.filter((p) => p.displayType === 'featured').map((product) => (
-                <div key={product.id} className="w-[160px] shrink-0 bg-white rounded-[2rem] shadow-sm overflow-hidden flex flex-col group relative border border-white">
-                  <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                    <button onClick={() => handleShare(product)} className="p-1.5 bg-white/80 text-primary rounded-full shadow-sm"><Share2 size={12} /></button>
-                    {!isSponsored && <button onClick={() => handleEdit(product)} className="p-1.5 bg-white/80 text-blue-500 rounded-full shadow-sm"><Edit size={12} /></button>}
-                    {!isSponsored && <button onClick={() => handleDelete(product.id)} className="p-1.5 bg-white/80 text-red-500 rounded-full shadow-sm"><Trash2 size={12} /></button>}
-                  </div>
-                  <div className="aspect-[4/5] bg-surface-container-low relative overflow-hidden">
-                    <img src={product.image} alt={product.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                  </div>
-                  <div className="p-4 flex-1 flex flex-col justify-between space-y-2">
-                    <h4 className="text-xs font-bold line-clamp-2 leading-tight h-8">{product.title}</h4>
-                    <p className="text-primary font-black text-base">{product.price}</p>
-                    <a href={product.url} target="_blank" rel="noopener noreferrer" className="w-full bg-primary/10 text-primary py-2 rounded-xl text-[10px] font-bold text-center">상세보기</a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {products.filter((p) => p.displayType === 'list').length > 0 && (
-          <section className="px-6 space-y-4">
-            <h3 className="text-lg font-black text-on-surface">전체 상품</h3>
-            <div className="space-y-3">
-              {products.filter((p) => p.displayType === 'list').map((product) => (
-                <div key={product.id} className="bg-white rounded-3xl shadow-sm p-3 flex gap-4 group relative border border-white">
-                  <div className="absolute -top-2 -right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                    <button onClick={() => handleShare(product)} className="p-1.5 bg-white text-primary rounded-full shadow-lg border"><Share2 size={12} /></button>
-                    {!isSponsored && <button onClick={() => handleEdit(product)} className="p-1.5 bg-white text-blue-500 rounded-full shadow-lg border"><Edit size={12} /></button>}
-                    {!isSponsored && <button onClick={() => handleDelete(product.id)} className="p-1.5 bg-white text-red-500 rounded-full shadow-lg border"><Trash2 size={12} /></button>}
-                  </div>
-                  <div className="w-24 h-24 rounded-2xl overflow-hidden bg-surface-container-low shrink-0">
-                    <img src={product.image} alt={product.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                  </div>
-                  <div className="flex-1 flex flex-col justify-center py-1 space-y-2">
-                    <h4 className="text-sm font-bold line-clamp-2">{product.title}</h4>
-                    <div className="flex items-center justify-between">
-                      <p className="text-primary font-black text-lg">{product.price}</p>
-                      <a href={product.url} target="_blank" rel="noopener noreferrer" className="bg-primary text-white px-4 py-2 rounded-xl text-[10px] font-bold shadow-sm">구매하기</a>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {products.length === 0 && (
-          <div className="py-20 text-center space-y-4 px-6">
-            <div className="w-20 h-20 bg-surface-container-low rounded-full flex items-center justify-center mx-auto text-outline"><ShoppingCart size={40} /></div>
-            <p className="text-sm text-outline">등록된 상품이 없습니다.<br />레퍼럴 링크를 등록해보세요!</p>
+          {/* 오른쪽: 폰 목업 미리보기 (데스크톱 전용, sticky) */}
+          <div className="hidden lg:block lg:sticky lg:top-24">
+            <p className="text-center text-xs font-bold text-on-surface-variant mb-3">실시간 미리보기</p>
+            <PhoneMock url={`litt.ly/${user?.username || user?.uid || 'me'}`}>
+              <ShopPreview
+                products={products}
+                shopSettings={shopSettings}
+                isSponsored={isSponsored}
+                editable={false}
+                onShareProduct={handleShare}
+              />
+            </PhoneMock>
           </div>
-        )}
+
+          {/* 모바일: 기존과 동일한 단일 컬럼 실제 화면 */}
+          <div className="lg:hidden">
+            <ShopPreview
+              products={products}
+              shopSettings={shopSettings}
+              isSponsored={isSponsored}
+              editable={true}
+              onEditSettings={() => setIsEditingSettings(true)}
+              onEditProduct={handleEdit}
+              onDeleteProduct={handleDelete}
+              onShareProduct={handleShare}
+            />
+          </div>
+        </div>
       </main>
 
       {/* Add/Edit Product Modal */}
