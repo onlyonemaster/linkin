@@ -582,19 +582,17 @@ const PublicShopScreen = ({ uid }: { uid: string }) => {
   );
 
   const { owner, settings, products: list } = data;
-  const featured = list.filter((p: any) => p.displayType === 'featured');
-  const htmls = list.filter((p: any) => p.displayType === 'html');
 
   return (
     <>
     <PWAInstallBanner />
-    <div className="pb-32 bg-[#C1D6CC]/30 min-h-screen">
-      <header className="fixed top-0 w-full bg-[#007B83] z-50 px-6 py-4 text-white shadow-md flex justify-between items-center">
+    <div className="pb-32 bg-surface min-h-screen">
+      <header className="fixed top-0 w-full bg-gradient-to-r from-primary to-primary-container z-50 px-6 py-4 text-white shadow-soft flex justify-between items-center">
         <h1 className="text-xl font-extrabold tracking-tight flex items-center gap-2">
           <ShoppingBag size={24} /> {settings.shopName || '쇼핑'}
         </h1>
         <div className="flex gap-2">
-          <button onClick={() => goLogin(true)} className="bg-white text-[#007B83] px-3 py-1.5 rounded-full text-xs font-bold shadow-sm">회원가입</button>
+          <button onClick={() => goLogin(true)} className="bg-white text-primary px-3 py-1.5 rounded-full text-xs font-bold shadow-sm press">회원가입</button>
           <button onClick={() => goLogin(false)} className="bg-white/20 text-white px-3 py-1.5 rounded-full text-xs font-bold border border-white/30">로그인</button>
         </div>
       </header>
@@ -621,45 +619,16 @@ const PublicShopScreen = ({ uid }: { uid: string }) => {
           <button onClick={() => goLogin(true)} className="w-full bg-white text-orange-600 py-3 rounded-2xl font-bold text-sm shadow-sm">무료 회원가입</button>
         </div>
 
-        {htmls.length > 0 && (
-          <div className="space-y-2">
-            <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest">추천</p>
-            <div className="flex gap-3 overflow-x-auto pb-2 -mx-6 px-6">
-              {htmls.map((product: any) => (
-                <div key={product.id} className="shrink-0 bg-white rounded-2xl overflow-hidden shadow-sm" dangerouslySetInnerHTML={{ __html: product.htmlCode || '' }} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {featured.length > 0 ? (
-          <div className="space-y-3">
-            <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest">찜한 상품 ({featured.length})</p>
-            <div className="grid grid-cols-2 gap-3">
-              {featured.map((product: any) => (
-                <a key={product.id} href={product.url} target="_blank" rel="noopener noreferrer" className="bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant active:scale-[0.98] transition-transform">
-                  <div className="aspect-square bg-surface-container-low overflow-hidden">
-                    {product.image ? (
-                      <img src={product.image} alt={product.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-outline"><ShoppingBag size={40} /></div>
-                    )}
-                  </div>
-                  <div className="p-3 space-y-1">
-                    <p className="text-xs font-bold line-clamp-2 min-h-[32px]">{product.title}</p>
-                    <p className="text-sm font-black text-primary">{product.price}</p>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        ) : htmls.length === 0 && (
-          <div className="py-16 text-center space-y-3">
-            <ShoppingBag size={48} className="text-outline/30 mx-auto" />
-            <p className="text-sm text-on-surface-variant">아직 등록된 상품이 없어요.</p>
-          </div>
-        )}
-
+        {/* 상품 목록: 관리 화면과 동일한 ShopPreview 재사용 (인기=슬라이드, 리스트형 포함) */}
+        <div className="-mx-6">
+          <ShopPreview
+            products={list}
+            shopSettings={settings}
+            isSponsored={false}
+            editable={false}
+            showProfile={false}
+          />
+        </div>
         <div className="bg-white rounded-3xl p-5 shadow-sm border border-outline-variant space-y-3 text-center">
           <p className="text-sm font-bold">LinkIn에서 나만의 쇼핑 보관함을 만들어보세요</p>
           <div className="grid grid-cols-2 gap-3">

@@ -24,6 +24,8 @@ interface ShopPreviewProps {
   isSponsored: boolean;
   /** 편집 컨트롤(수정/삭제 버튼, 설정 편집)을 표시할지. 미리보기(공개형)에서는 false */
   editable?: boolean;
+  /** 상단 쇼핑몰 프로필 카드 표시 여부(공개 페이지는 자체 프로필이 있어 false로 숨김) */
+  showProfile?: boolean;
   onEditSettings?: () => void;
   onEditProduct?: (p: Product) => void;
   onDeleteProduct?: (id: string) => void;
@@ -40,6 +42,7 @@ export default function ShopPreview({
   shopSettings,
   isSponsored,
   editable = false,
+  showProfile = true,
   onEditSettings,
   onEditProduct,
   onDeleteProduct,
@@ -52,6 +55,7 @@ export default function ShopPreview({
   return (
     <div className="space-y-8">
       {/* 쇼핑몰 프로필 카드 */}
+      {showProfile && (
       <section className="px-5 pt-4">
         <div className="bg-white rounded-[2rem] p-7 shadow-soft border border-white flex flex-col items-center text-center space-y-3 relative group">
           {editable && !isSponsored && onEditSettings && (
@@ -75,6 +79,7 @@ export default function ShopPreview({
           </div>
         </div>
       </section>
+      )}
 
       {/* HTML 위젯 */}
       {htmlItems.length > 0 && (
