@@ -1,0 +1,87 @@
+/* ───────────────────────────────────────────────────────────────
+   LinkIn - Design System (litt.ly benchmark: soft, rounded, clean)
+   여러 폰트를 미리 로드해 두고 --font-app 변수로 실시간 전환한다.
+   ─────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Gowun+Dodum&family=Gothic+A1:wght@400;500;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Gothic:wght@400;700;800&family=Jua&family=Manrope:wght@400;500;600;700;800&display=swap');
+/* Pretendard(웹폰트 CDN) - 한글 기본 폰트 */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+@import "tailwindcss";
+
+@theme {
+  /* 폰트: --font-app 변수로 런타임 전환, 미지정 시 Pretendard */
+  --font-sans: var(--font-app, "Pretendard", "Manrope", ui-sans-serif, system-ui, sans-serif);
+
+  /* ── litt.ly 벤치마크: 밝고 부드러운 파스텔 톤 ────────────── */
+  --color-primary: #00a3ad;
+  --color-primary-container: #d3f1f3;
+  --color-secondary: #5b7d80;
+  --color-secondary-container: #dcf2f4;
+  --color-tertiary: #ff8a5c;
+  --color-tertiary-container: #ffe6d9;
+
+  /* 서피스: 아주 옅은 민트-그레이 배경으로 산뜻하게 */
+  --color-surface: #f7fbfb;
+  --color-surface-container-low: #eef5f5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-highest: #e3ecec;
+
+  --color-on-surface: #1a2224;
+  --color-on-surface-variant: #556063;
+  --color-outline: #8a9698;
+  --color-outline-variant: #d3dcdd;
+
+  /* 부드러운 라운딩/그림자 규격 */
+  --radius-app: 1.5rem;
+}
+
+@layer base {
+  /* 전체 글자 크기를 약 2pt(≈2.67px) 키움: 16px 기준 → 18.5px.
+     Tailwind가 rem 단위를 쓰므로 루트 폰트만 키우면 앱 전반이 비례 확대된다. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: 18.5px;
+  }
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+    font-family: var(--font-app, "Pretendard", "Manrope", ui-sans-serif, system-ui, sans-serif);
+    letter-spacing: -0.01em;             /* 한글 가독성: 살짝 좁게 */
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* 앱 전역에 폰트 변수 상속 강제 (Tailwind utility보다 확실히 적용) */
+  body, button, input, textarea, select {
+    font-family: var(--font-app, "Pretendard", "Manrope", ui-sans-serif, system-ui, sans-serif);
+  }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+}
+
+/* ── 폰트 미리보기용 유틸(설정 화면에서 사용) ────────────── */
+.font-pretendard { font-family: "Pretendard", sans-serif; }
+.font-notosans   { font-family: "Noto Sans KR", sans-serif; }
+.font-gothica1   { font-family: "Gothic A1", sans-serif; }
+.font-plexkr     { font-family: "IBM Plex Sans KR", sans-serif; }
+.font-nanum      { font-family: "Nanum Gothic", sans-serif; }
+.font-gowun      { font-family: "Gowun Dodum", sans-serif; }
+.font-jua        { font-family: "Jua", sans-serif; }
+.font-manrope    { font-family: "Manrope", sans-serif; }
+
+/* Glassmorphism */
+.glass {
+  @apply backdrop-blur-xl bg-white/80 dark:bg-zinc-950/80;
+}
+
+/* 부드러운 카드 그림자 (litt.ly 스타일 - 은은하게) */
+.shadow-soft   { box-shadow: 0 4px 20px -6px rgba(0, 96, 103, 0.12); }
+.shadow-soft-lg{ box-shadow: 0 12px 40px -12px rgba(0, 96, 103, 0.18); }
+
+/* 버튼/카드 눌림 상호작용 */
+.press { transition: transform .12s ease, box-shadow .12s ease; }
+.press:active { transform: scale(0.97); }
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
