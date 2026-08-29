@@ -365,7 +365,10 @@ const BottomNav = ({ currentView, setView, isAdmin }: { currentView: View; setVi
 const LoginScreen = ({ sponsorUid = '' }: { sponsorUid?: string }) => {
   const { setUser } = useAuth();
   const [error, setError] = useState<string | null>(null);
-  const [isSignUp, setIsSignUp] = useState(!!sponsorUid);
+  // 초기 모드: URL의 signup 파라미터를 우선 반영 (로그인 버튼 클릭 시 로그인 화면으로)
+  const [isSignUp, setIsSignUp] = useState(
+    new URLSearchParams(window.location.search).get('signup') === '1'
+  );
   // 공통
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
