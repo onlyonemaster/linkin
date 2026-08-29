@@ -613,12 +613,6 @@ const PublicShopScreen = ({ uid }: { uid: string }) => {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-orange-400 to-orange-500 text-white rounded-3xl p-5 shadow-md space-y-3">
-          <p className="text-sm font-bold">🎁 지금 가입하면 이 쇼핑 보관함을 그대로 이용할 수 있어요</p>
-          <p className="text-[11px] opacity-90">무료 회원도 초대자의 상품 리스트를 계속 볼 수 있습니다. 직접 관리하고 싶으면 요금제를 구독하세요.</p>
-          <button onClick={() => goLogin(true)} className="w-full bg-white text-orange-600 py-3 rounded-2xl font-bold text-sm shadow-sm">무료 회원가입</button>
-        </div>
-
         {/* 상품 목록: 관리 화면과 동일한 ShopPreview 재사용 (인기=슬라이드, 리스트형 포함) */}
         <div className="-mx-6">
           <ShopPreview
